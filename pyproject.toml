@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tamarillo-guardrails"
+version = "0.2.0"
+description = "Apache-2.0, zero-trust_remote_code drop-in adapters and reproducible training recipes for Tamarillo AI agent security, RAG groundedness, and observability models."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "transformers>=4.48.0",
+    "huggingface_hub>=0.25.0",
+]
+
+[project.optional-dependencies]
+onnx = ["onnxruntime>=1.18.0"]
+torch = ["torch>=2.1.0"]
+presidio = ["presidio-analyzer>=2.2.0"]
+litellm = ["litellm>=1.50.0"]
+all = ["onnxruntime>=1.18.0", "torch>=2.1.0", "presidio-analyzer>=2.2.0", "litellm>=1.50.0"]
+
+[project.urls]
+Homepage = "https://huggingface.co/Tamarillo"
+Repository = "https://github.com/duoi-bt/tamarillo-guardrails"
+
+[tool.setuptools.packages.find]
+where = ["src"]
