@@ -56,6 +56,7 @@ print(res.consistent_score, [(s.text, s.max_prob) for s in res.hallucinated_span
 | Adapter | File | What It Solves |
 |---|---|---|
 | **RAG Groundedness (PyTorch / ONNX)** | [`src/tamarillo_guardrails/groundedness.py`](src/tamarillo_guardrails/groundedness.py) | Zero-`trust_remote_code` token-span verifier replacing `vectara/hhem` with ONNX CPU & browser support |
+| **Surgical Injection Span Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/injection_span.py`](src/tamarillo_guardrails/injection_span.py) | Top-4 LME + contiguous BIO span sanitizer (`Tamarillo/injection-span-guard-{small,base}` v2 & `tiny-en` v1) |
 | **Microsoft Presidio PII + Secrets** | [`src/tamarillo_guardrails/presidio.py`](src/tamarillo_guardrails/presidio.py) | Commercial Apache-2.0 8K-context `EntityRecognizer` covering 21 PII/PHI + API key/token classes (`Tamarillo/pii-secrets-guard`) |
 | **LiteLLM Local Guardrail** | [`src/tamarillo_guardrails/litellm_guardrail.py`](src/tamarillo_guardrails/litellm_guardrail.py) | Drop-in `CustomGuardrail` pre-call firewall replacing archived `llm-guard` (PII + injection + toxicity + gibberish) |
 | **8K Extractive Prompt Compressor** | [`src/tamarillo_guardrails/prompt_compressor.py`](src/tamarillo_guardrails/prompt_compressor.py) | Standalone Apache-2.0 extractive `compress_prompt()` helper (`Tamarillo/prompt-compressor-{tiny-en,small}`, PyTorch & zero-PyTorch ONNX) |
@@ -90,7 +91,7 @@ print(comp.compress_prompt("Routine log passed. Critical alert: checkout-svc OOM
 
 1. **Extractive Prompt Compressor (NEW):** `Tamarillo/prompt-compressor-{tiny-en,small}`
 2. **RAG Groundedness (v2):** `Tamarillo/groundedness-guard-{tiny-en,small,base}`
-3. **Prompt Injection Span Guard:** `Tamarillo/injection-span-guard-{tiny-en,small,base}`
+3. **Prompt Injection Span Guard (`small`/`base` v2, `tiny-en` v1):** `Tamarillo/injection-span-guard-{tiny-en,small,base}` — `base` v2 jumps `+11.7` pts on strictly OOD `BIPIA` AUC (`0.638`), halves `BIPIA` Clean FPR (`0.159`), more than doubles `BIPIA` Span IoU (`0.175`), and lifts `deepset` to `0.964`; `small` v2 cuts `NotInject` FPR (`0.130`), jumps `+8.9` pts on `LC 3.2K` (`0.864`), matches `base` on `deepset` (`0.964`), and ships a 100%-parity `256 MB` Gather-INT8 ONNX (`24.5 ms` CPU @ 64 tok).
 4. **PII & Developer Secrets Guard:** `Tamarillo/pii-secrets-guard-{tiny-en,small,base}`
 5. **Zero-Shot Policy NLI Guard:** `Tamarillo/zeroshot-policy-guard-{tiny-en,small,base}`
 6. **Response Safety Guard:** `Tamarillo/response-safety-guard-{tiny-en,small,base}`
@@ -105,6 +106,7 @@ print(comp.compress_prompt("Routine log passed. Critical alert: checkout-svc OOM
 ## Reproducible Training & Evaluation Scripts
 
 - [`training/groundedness_v2/`](training/groundedness_v2/): Full `groundedness-guard` v2 (`CORTEX-LS-SpanKD`) data builder, context-ablation counterfactual generator, distillation trainer, ONNX parity exporter, and 7-suite + PsiloQA Span-F1 evaluators.
+- [`training/injection_span_v2/`](training/injection_span_v2/): Full `injection-span-guard` v2 real Nemotron IPI extractor + `Qwen3-8B` inline indirect-injection synthesizer, Soft-Dice + Top-4 LME + Paired Counterfactual + `CORTEX-LS-SpanKD` trainer, Gather-INT8 ONNX exporter, and 6-suite zero-shot OOD evaluator.
 - [`training/prompt_compressor/`](training/prompt_compressor/): Self-gating EOS-verified corpus v3 synthesizer (`Qwen/Qwen3-8B`), `prompt-compressor-{small,tiny-en}` trainer/distiller, ONNX parity exporter, and 5-suite `Phi-4-mini-instruct` Reader-QA evaluator.
 
 ## License
