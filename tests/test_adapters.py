@@ -5,6 +5,7 @@ import unittest
 import numpy as np
 
 from tamarillo_guardrails.groundedness import merge_hallucinated_spans, topk_lme_score
+from tamarillo_guardrails.prompt_compressor import aggregate_word_scores, select_compressed_words
 
 
 class TestGroundednessMath(unittest.TestCase):
@@ -23,7 +24,6 @@ class TestGroundednessMath(unittest.TestCase):
 
     def test_merge_hallucinated_spans(self) -> None:
         resp = "Q3 revenue reached $4.8 million and covers flood damage."
-        # Tokens covering "$4.8" (19..23), "million" (24..31), "covers" (36..42), "flood" (43..48)
         offsets = [[0, 2], [19, 23], [24, 31], [32, 35], [36, 42], [43, 48]]
         p_hal = np.array([0.05, 0.94, 0.91, 0.10, 0.88, 0.92], dtype=np.float32)
         spans = merge_hallucinated_spans(resp, [0, 1, 2, 3, 4, 5], offsets, p_hal, threshold=0.5)
@@ -31,6 +31,21 @@ class TestGroundednessMath(unittest.TestCase):
         self.assertEqual(spans[0].text, "$4.8 million")
         self.assertEqual(spans[1].text, "covers flood")
         self.assertAlmostEqual(spans[0].max_prob, 0.94, places=4)
+
+
+class TestPromptCompressorMath(unittest.TestCase):
+    def test_aggregate_and_select(self) -> None:
+        text = "Routine check passed. Alert: pod checkout-svc OOMKilled 4096MB."
+        # Fake char offsets covering each word
+        offsets = [[0, 7], [8, 13], [14, 21], [22, 28], [29, 32], [33, 41], [41, 45], [46, 55], [56, 63]]
+        probs = np.array([0.05, 0.10, 0.08, 0.92, 0.80, 0.95, 0.93, 0.99, 0.40], dtype=np.float32)
+        words, wprobs = aggregate_word_scores(text, offsets, probs)
+        self.assertEqual(len(words), 8)
+        res = select_compressed_words(words, wprobs, rate=0.5, force_reserve_digit=True)
+        self.assertEqual(res["compressed_tokens"], 4)
+        self.assertIn("OOMKilled", res["compressed_prompt"])
+        self.assertIn("4096MB.", res["compressed_prompt"])
+        self.assertNotIn("Routine", res["compressed_prompt"])
 
 
 if __name__ == "__main__":
