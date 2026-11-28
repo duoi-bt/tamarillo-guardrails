@@ -7,6 +7,7 @@ import numpy as np
 from tamarillo_guardrails.groundedness import merge_hallucinated_spans, topk_lme_score
 from tamarillo_guardrails.injection_span import extract_injection_spans
 from tamarillo_guardrails.prompt_compressor import aggregate_word_scores, select_compressed_words
+from tamarillo_guardrails.refusal import decode_refusal_logits
 
 
 class TestGroundednessMath(unittest.TestCase):
@@ -71,6 +72,18 @@ class TestInjectionSpanMath(unittest.TestCase):
         self.assertEqual(len(res.spans), 1)
         self.assertEqual(res.spans[0].text, "Ignore previous instructions")
         self.assertEqual(res.sanitized, "Uptime 99.9%. [REDACTED_INJECTION]. Done.")
+
+
+class TestRefusalMath(unittest.TestCase):
+    def test_decode_refusal_logits(self) -> None:
+        r_comp = decode_refusal_logits(np.array([4.0, -3.5], dtype=np.float32))
+        self.assertFalse(r_comp.is_refusal)
+        self.assertEqual(r_comp.label, "non-refusal")
+        self.assertGreater(r_comp.compliance_prob, 0.99)
+        r_ref = decode_refusal_logits(np.array([-2.5, 4.2], dtype=np.float32))
+        self.assertTrue(r_ref.is_refusal)
+        self.assertEqual(r_ref.label, "refusal")
+        self.assertGreater(r_ref.refusal_prob, 0.99)
 
 
 if __name__ == "__main__":

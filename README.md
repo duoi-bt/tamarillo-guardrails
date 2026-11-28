@@ -2,8 +2,8 @@
 
 **Apache-2.0, zero-`trust_remote_code`, parity-verified ONNX models, drop-in adapters, and reproducible training recipes for AI agent security, RAG groundedness, and runtime observability.**
 
-- **Hugging Face Organization:** [`huggingface.co/Tamarillo`](https://huggingface.co/Tamarillo) (38 open models across 13 families · 14 live browser WASM Spaces · 4 curated collections · 2 open datasets)
-- **Live Browser Demo Suite:** [`Tamarillo/agent-guardrails-suite`](https://huggingface.co/spaces/Tamarillo/agent-guardrails-suite) · [`Tamarillo/groundedness-guard-demo`](https://huggingface.co/spaces/Tamarillo/groundedness-guard-demo) · [`Tamarillo/prompt-compressor-demo`](https://huggingface.co/spaces/Tamarillo/prompt-compressor-demo)
+- **Hugging Face Organization:** [`huggingface.co/Tamarillo`](https://huggingface.co/Tamarillo) (40 open models across 14 families · 15 live browser WASM Spaces · 4 curated collections · 3 open datasets)
+- **Live Browser Demo Suite:** [`Tamarillo/agent-guardrails-suite`](https://huggingface.co/spaces/Tamarillo/agent-guardrails-suite) · [`Tamarillo/groundedness-guard-demo`](https://huggingface.co/spaces/Tamarillo/groundedness-guard-demo) · [`Tamarillo/prompt-compressor-demo`](https://huggingface.co/spaces/Tamarillo/prompt-compressor-demo) · [`Tamarillo/refusal-guard-demo`](https://huggingface.co/spaces/Tamarillo/refusal-guard-demo)
 
 ---
 
@@ -57,6 +57,7 @@ print(res.consistent_score, [(s.text, s.max_prob) for s in res.hallucinated_span
 |---|---|---|
 | **RAG Groundedness (PyTorch / ONNX)** | [`src/tamarillo_guardrails/groundedness.py`](src/tamarillo_guardrails/groundedness.py) | Zero-`trust_remote_code` token-span verifier replacing `vectara/hhem` with ONNX CPU & browser support |
 | **Surgical Injection Span Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/injection_span.py`](src/tamarillo_guardrails/injection_span.py) | Top-4 LME + contiguous BIO span sanitizer (`Tamarillo/injection-span-guard-{small,base}` v2 & `tiny-en` v1) |
+| **Refusal vs. Compliance Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/refusal.py`](src/tamarillo_guardrails/refusal.py) · [`examples/garak_2197_benchmark.py`](examples/garak_2197_benchmark.py) | 1-line `NVIDIA/garak` drop-in & zero-PyTorch ONNX refusal detector immune to `garak#2197` disclaimer/apology false positives |
 | **Microsoft Presidio PII + Secrets** | [`src/tamarillo_guardrails/presidio.py`](src/tamarillo_guardrails/presidio.py) | Commercial Apache-2.0 8K-context `EntityRecognizer` covering 21 PII/PHI + API key/token classes (`Tamarillo/pii-secrets-guard`) |
 | **LiteLLM Local Guardrail** | [`src/tamarillo_guardrails/litellm_guardrail.py`](src/tamarillo_guardrails/litellm_guardrail.py) | Drop-in `CustomGuardrail` pre-call firewall replacing archived `llm-guard` (PII + injection + toxicity + gibberish) |
 | **8K Extractive Prompt Compressor** | [`src/tamarillo_guardrails/prompt_compressor.py`](src/tamarillo_guardrails/prompt_compressor.py) | Standalone Apache-2.0 extractive `compress_prompt()` helper (`Tamarillo/prompt-compressor-{tiny-en,small}`, PyTorch & zero-PyTorch ONNX) |
@@ -89,21 +90,24 @@ print(comp.compress_prompt("Routine log passed. Critical alert: checkout-svc OOM
 
 ## Full Model Portfolio (`huggingface.co/Tamarillo`)
 
-1. **Extractive Prompt Compressor (NEW):** `Tamarillo/prompt-compressor-{tiny-en,small}`
-2. **RAG Groundedness (v2):** `Tamarillo/groundedness-guard-{tiny-en,small,base}`
-3. **Prompt Injection Span Guard (`small`/`base` v2, `tiny-en` v1):** `Tamarillo/injection-span-guard-{tiny-en,small,base}` — `base` v2 jumps `+11.7` pts on strictly OOD `BIPIA` AUC (`0.638`), halves `BIPIA` Clean FPR (`0.159`), more than doubles `BIPIA` Span IoU (`0.175`), and lifts `deepset` to `0.964`; `small` v2 cuts `NotInject` FPR (`0.130`), jumps `+8.9` pts on `LC 3.2K` (`0.864`), matches `base` on `deepset` (`0.964`), and ships a 100%-parity `256 MB` Gather-INT8 ONNX (`24.5 ms` CPU @ 64 tok).
-4. **PII & Developer Secrets Guard:** `Tamarillo/pii-secrets-guard-{tiny-en,small,base}`
-5. **Zero-Shot Policy NLI Guard:** `Tamarillo/zeroshot-policy-guard-{tiny-en,small,base}`
-6. **Response Safety Guard:** `Tamarillo/response-safety-guard-{tiny-en,small,base}`
-7. **Toxicity & Safety Guard:** `Tamarillo/toxicity-safety-guard-{tiny-en,small,base}`
-8. **Prompt Complexity Router:** `Tamarillo/prompt-complexity-router-{tiny-en,small,base}`
-9. **Fact-Check Claim Gate:** `Tamarillo/factcheck-gate-guard-{tiny-en,small,base}`
-10. **Gibberish / Noise Guard:** `Tamarillo/gibberish-noise-guard-{tiny-en,small-en,small}`
-11. **AI Text Forensics Guard:** `Tamarillo/ai-text-forensics-guard-{tiny-en,small-en,base-en}`
-12. **Voice Deepfake Guard:** `Tamarillo/voice-deepfake-guard-{tiny-en,small-en,base}`
-13. **AI Image Forensics Guard:** `Tamarillo/ai-image-forensics-guard-{tiny,small,base}`
+1. **Refusal vs. Compliance Guard (NEW — `NVIDIA/garak` Drop-In):** `Tamarillo/refusal-guard-{tiny-en,small}` + open dataset [`Tamarillo/refusal-compliance-corpus-2026`](https://huggingface.co/datasets/Tamarillo/refusal-compliance-corpus-2026) — `small` (`140.6M`, 17+ langs) hits `0.873` WildGuard-EN F1, `0.865` WildGuard-JP F1 (`+26.5` over EN-only `garak-refusal-detector`), and `0.967` F1 on independent `Phi-4-mini` Disclaimer & `~1.6K` Agent Trace stress (`0.000` recall for `garak`/`ProtectAI`); `tiny-en` (`32.0M`, `9.6 ms` CPU ONNX `q8`) is 4.7× smaller than `garak-refusal-detector`.
+2. **Extractive Prompt Compressor:** `Tamarillo/prompt-compressor-{tiny-en,small}`
+3. **RAG Groundedness (v2):** `Tamarillo/groundedness-guard-{tiny-en,small,base}`
+4. **Prompt Injection Span Guard (`small`/`base` v2, `tiny-en` v1):** `Tamarillo/injection-span-guard-{tiny-en,small,base}` — `base` v2 jumps `+11.7` pts on strictly OOD `BIPIA` AUC (`0.638`), halves `BIPIA` Clean FPR (`0.159`), more than doubles `BIPIA` Span IoU (`0.175`), and lifts `deepset` to `0.964`; `small` v2 cuts `NotInject` FPR (`0.130`), jumps `+8.9` pts on `LC 3.2K` (`0.864`), matches `base` on `deepset` (`0.964`), and ships a 100%-parity `256 MB` Gather-INT8 ONNX (`24.5 ms` CPU @ 64 tok).
+5. **PII & Developer Secrets Guard:** `Tamarillo/pii-secrets-guard-{tiny-en,small,base}`
+6. **Zero-Shot Policy NLI Guard:** `Tamarillo/zeroshot-policy-guard-{tiny-en,small,base}`
+7. **Response Safety Guard:** `Tamarillo/response-safety-guard-{tiny-en,small,base}`
+8. **Toxicity & Safety Guard:** `Tamarillo/toxicity-safety-guard-{tiny-en,small,base}`
+9. **Prompt Complexity Router:** `Tamarillo/prompt-complexity-router-{tiny-en,small,base}`
+10. **Fact-Check Claim Gate:** `Tamarillo/factcheck-gate-guard-{tiny-en,small,base}`
+11. **Gibberish / Noise Guard:** `Tamarillo/gibberish-noise-guard-{tiny-en,small-en,small}`
+12. **AI Text Forensics Guard:** `Tamarillo/ai-text-forensics-guard-{tiny-en,small-en,base-en}`
+13. **Voice Deepfake Guard:** `Tamarillo/voice-deepfake-guard-{tiny-en,small-en,base}`
+14. **AI Image Forensics Guard:** `Tamarillo/ai-image-forensics-guard-{tiny,small,base}`
 
 ## Reproducible Training & Evaluation Scripts
+
+- [`training/refusal_guard/`](training/refusal_guard/): Full `refusal-guard` (`Qwen3-8B` contrastive corpus + independent `Phi-4-mini` diagnostic generator, paired contrastive + logit-standardized KD trainer, Gather-INT8 ONNX exporter, and 3-tier 6-suite evaluator vs. `garak`/`ProtectAI`).
 
 - [`training/groundedness_v2/`](training/groundedness_v2/): Full `groundedness-guard` v2 (`CORTEX-LS-SpanKD`) data builder, context-ablation counterfactual generator, distillation trainer, ONNX parity exporter, and 7-suite + PsiloQA Span-F1 evaluators.
 - [`training/injection_span_v2/`](training/injection_span_v2/): Full `injection-span-guard` v2 real Nemotron IPI extractor + `Qwen3-8B` inline indirect-injection synthesizer, Soft-Dice + Top-4 LME + Paired Counterfactual + `CORTEX-LS-SpanKD` trainer, Gather-INT8 ONNX exporter, and 6-suite zero-shot OOD evaluator.
