@@ -2,7 +2,7 @@
 
 **Apache-2.0, zero-`trust_remote_code`, parity-verified ONNX models, drop-in adapters, and reproducible training recipes for AI agent security, RAG groundedness, and runtime observability.**
 
-- **Hugging Face Organization:** [`huggingface.co/Tamarillo`](https://huggingface.co/Tamarillo) (40 open models across 14 families · 15 live browser WASM Spaces · 4 curated collections · 3 open datasets)
+- **Hugging Face Organization:** [`huggingface.co/Tamarillo`](https://huggingface.co/Tamarillo) (40 open models across 14 families · 15 live browser WASM Spaces · 4 curated collections · 4 open Apache-2.0 datasets)
 - **Live Browser Demo Suite:** [`Tamarillo/agent-guardrails-suite`](https://huggingface.co/spaces/Tamarillo/agent-guardrails-suite) · [`Tamarillo/groundedness-guard-demo`](https://huggingface.co/spaces/Tamarillo/groundedness-guard-demo) · [`Tamarillo/prompt-compressor-demo`](https://huggingface.co/spaces/Tamarillo/prompt-compressor-demo) · [`Tamarillo/refusal-guard-demo`](https://huggingface.co/spaces/Tamarillo/refusal-guard-demo)
 
 ---
@@ -95,7 +95,7 @@ print(comp.compress_prompt("Routine log passed. Critical alert: checkout-svc OOM
 3. **RAG Groundedness (v2):** `Tamarillo/groundedness-guard-{tiny-en,small,base}`
 4. **Prompt Injection Span Guard (All 3 Tiers v2):** `Tamarillo/injection-span-guard-{tiny-en,small,base}` — `base` v2 jumps `+11.7` pts on strictly OOD `BIPIA` AUC (`0.638`), halves `BIPIA` Clean FPR (`0.159`), more than doubles `BIPIA` Span IoU (`0.175`), and lifts `deepset` to `0.964`; `small` v2 cuts `NotInject` FPR (`0.130`), jumps `+8.9` pts on `LC 3.2K` (`0.864`), matches `base` on `deepset` (`0.964`), and ships a 100%-parity `256 MB` Gather-INT8 ONNX (`24.5 ms` CPU @ 64 tok); `tiny-en` v2 (`32M`, `61.3 MB` FP16 ONNX, `9.4 ms` CPU @ 64 tok) cuts `NotInject` FPR (`0.513 -> 0.381`) & `BIPIA` Clean FPR (`0.385 -> 0.280`) while lifting `deepset` (`0.908`), `Multilingual` (`0.856`), and `LC 3.2K` Span IoU (`0.411`).
 5. **PII & Developer Secrets Guard:** `Tamarillo/pii-secrets-guard-{tiny-en,small,base}` (`tiny-en` now ships a `67.2 MB` 100%-parity Gather-INT8 `q8` ONNX at `7.1 ms` CPU @ 64 tok!)
-6. **Zero-Shot Policy NLI Guard:** `Tamarillo/zeroshot-policy-guard-{tiny-en,small,base}`
+6. **Zero-Shot Policy NLI Guard (All 3 Tiers v2 — Grouped Listwise InfoNCE + 10-Lang Hard-Negative Corpus):** `Tamarillo/zeroshot-policy-guard-{tiny-en,small,base}` + open dataset [`Tamarillo/multilingual-zeroshot-policy-2026`](https://huggingface.co/datasets/Tamarillo/multilingual-zeroshot-policy-2026) — `base` v2 (`307.5M`, `611 MB` Gather-INT8 `q8`, `49.9 ms` CPU) beats 1.85× larger commercial `MoritzLaurer/bge-m3-zeroshot-v2.0-c` (`567.8M`) on 15-lang strictly OOD `SIB-200` (`0.794` vs `0.777`), `CLINC150` (`0.863` vs `0.775`), `AG News` (`0.775` vs `0.675`), `Banking77` (`0.710` vs `0.630`), and `LC 3.2K` (`0.998` vs `0.811`); `small` v2 (`140.6M`, `256 MB` `q8`, `24.5 ms` CPU) sweeps v1 7/7 (`+18.3` Banking77 `0.760`, `#1` multilingual `ContractNLI` `0.695`); `tiny-en` v2 (`32.0M`, `61 MB` FP16, `8.8 ms` CPU) jumps `+25.5` on `CLINC150` (`0.780`), `+19.0` on `Banking77` (`0.687`), and `+20.2` on `SIB-200 EN` (`0.751`).
 7. **Response Safety Guard:** `Tamarillo/response-safety-guard-{tiny-en,small,base}`
 8. **Toxicity & Safety Guard:** `Tamarillo/toxicity-safety-guard-{tiny-en,small,base}`
 9. **Prompt Complexity Router:** `Tamarillo/prompt-complexity-router-{tiny-en,small,base}`
@@ -107,6 +107,7 @@ print(comp.compress_prompt("Routine log passed. Critical alert: checkout-svc OOM
 
 ## Reproducible Training & Evaluation Scripts
 
+- [`training/zeroshot_v2/`](training/zeroshot_v2/): Full `zeroshot-policy-guard` v2 pipeline (`Qwen3-8B` 10-language hard-negative group synthesizer, grouped multi-hypothesis dataset & 7-suite OOD benchmark builder, Listwise InfoNCE + Listwise/MarginMSE/Z-Score KD trainer, Gather-INT8 ONNX exporter, and 11-model evaluator).
 - [`training/refusal_guard/`](training/refusal_guard/): Full `refusal-guard` (`Qwen3-8B` contrastive corpus + independent `Phi-4-mini` diagnostic generator, paired contrastive + logit-standardized KD trainer, Gather-INT8 ONNX exporter, and 3-tier 6-suite evaluator vs. `garak`/`ProtectAI`).
 
 - [`training/groundedness_v2/`](training/groundedness_v2/): Full `groundedness-guard` v2 (`CORTEX-LS-SpanKD`) data builder, context-ablation counterfactual generator, distillation trainer, ONNX parity exporter, and 7-suite + PsiloQA Span-F1 evaluators.
