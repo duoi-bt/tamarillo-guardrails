@@ -2,7 +2,7 @@
 
 **Apache-2.0, zero-`trust_remote_code`, parity-verified ONNX models, drop-in adapters, and reproducible training recipes for AI agent security, RAG groundedness, and runtime observability.**
 
-- **Hugging Face Organization:** [`huggingface.co/Tamarillo`](https://huggingface.co/Tamarillo) (40 open models across 14 families · 15 live browser WASM Spaces · 4 curated collections · 4 open Apache-2.0 datasets)
+- **Hugging Face Organization:** [`huggingface.co/Tamarillo`](https://huggingface.co/Tamarillo) (40 open models across 14 families · 15 live browser WASM Spaces · 4 curated collections · 5 open Apache-2.0 datasets)
 - **Live Browser Demo Suite:** [`Tamarillo/agent-guardrails-suite`](https://huggingface.co/spaces/Tamarillo/agent-guardrails-suite) · [`Tamarillo/groundedness-guard-demo`](https://huggingface.co/spaces/Tamarillo/groundedness-guard-demo) · [`Tamarillo/prompt-compressor-demo`](https://huggingface.co/spaces/Tamarillo/prompt-compressor-demo) · [`Tamarillo/refusal-guard-demo`](https://huggingface.co/spaces/Tamarillo/refusal-guard-demo)
 
 ---
@@ -101,12 +101,13 @@ print(comp.compress_prompt("Routine log passed. Critical alert: checkout-svc OOM
 9. **Prompt Complexity Router:** `Tamarillo/prompt-complexity-router-{tiny-en,small,base}`
 10. **Fact-Check Claim Gate:** `Tamarillo/factcheck-gate-guard-{tiny-en,small,base}`
 11. **Gibberish / Noise Guard:** `Tamarillo/gibberish-noise-guard-{tiny-en,small-en,small}`
-12. **AI Text Forensics Guard:** `Tamarillo/ai-text-forensics-guard-{tiny-en,small-en,base-en}`
+12. **AI Text Forensics Guard (All 3 Tiers v2 — Humanizer-Robust & Low-ESL-FPR):** `Tamarillo/ai-text-forensics-guard-{tiny-en,small-en,base-en}` + open dataset [`Tamarillo/ai-text-forensics-2026`](https://huggingface.co/datasets/Tamarillo/ai-text-forensics-2026) — sweeps #1/#2/#3 on 2nd-pass adversarial humanized unseen `Phi-4-mini` AI vs. 1,200 IELTS ESL human essays (`base-en` `0.995` AUC / `0.947` F1, `small-en` `0.993` / `0.937`, `tiny-en` `0.990` / `0.914` vs. `desklib` `0.587` F1); cuts IELTS ESL human FPR@0.50 to `4.3% / 5.2% / 7.0%` (up to 11.5× lower than `desklib`'s `49.5%`, zero IELTS train leakage); lifts 2nd-pass humanizer TPR@5%FPR by `+14` to `+78` pts (`0.20 -> 0.98` on `tiny-en`), with `61.3 MB` FP16 / `67.2 MB` Gather-INT8 (`8.6 ms` CPU) ONNX on `tiny-en`.
 13. **Voice Deepfake Guard:** `Tamarillo/voice-deepfake-guard-{tiny-en,small-en,base}`
 14. **AI Image Forensics Guard:** `Tamarillo/ai-image-forensics-guard-{tiny,small,base}`
 
 ## Reproducible Training & Evaluation Scripts
 
+- [`training/ai_text_forensics_v2/`](training/ai_text_forensics_v2/): Full `ai-text-forensics-guard` v2 pipeline (`Qwen3-8B` clean + 2nd-pass adversarial humanizer & independent `Phi-4-mini` OOD synthesizer, pre-2022 domain-deconfounded dataset builder, paired KL + OOM-safe Z-score/MarginMSE KD trainer, Gather-INT8/FP16 ONNX exporter, and 10-model 9-suite evaluator).
 - [`training/zeroshot_v2/`](training/zeroshot_v2/): Full `zeroshot-policy-guard` v2 pipeline (`Qwen3-8B` 10-language hard-negative group synthesizer, grouped multi-hypothesis dataset & 7-suite OOD benchmark builder, Listwise InfoNCE + Listwise/MarginMSE/Z-Score KD trainer, Gather-INT8 ONNX exporter, and 11-model evaluator).
 - [`training/refusal_guard/`](training/refusal_guard/): Full `refusal-guard` (`Qwen3-8B` contrastive corpus + independent `Phi-4-mini` diagnostic generator, paired contrastive + logit-standardized KD trainer, Gather-INT8 ONNX exporter, and 3-tier 6-suite evaluator vs. `garak`/`ProtectAI`).
 
