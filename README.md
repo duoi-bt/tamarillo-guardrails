@@ -99,7 +99,7 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 
 ## Reproducible Training & Evaluation Scripts
 
-All reproducible v2 training, synthetic data generation, ONNX parity export, and multi-suite evaluation pipelines live under [`training/`](training/), including `training/prompt_compressor_v2/`, `training/factcheck_gate_v2/`, `training/voice_deepfake_v2/`, `training/ai_image_forensics_v2/`, `training/toxicity_safety_v2/`, `training/prompt_complexity_v2/`, `training/response_safety_v2/`, `training/pii_secrets_v2/`, `training/ai_text_forensics_v2/`, `training/zeroshot_v2/`, `training/injection_span_v2/`, `training/groundedness_v2/`, and `training/refusal_guard/`.
+All reproducible v2 training, synthetic data generation, ONNX parity export, and multi-suite evaluation pipelines live under [`training/`](training/), including `training/prompt_compressor_v2/`, `training/factcheck_gate_v2/`, `training/voice_deepfake_v2/`, `training/ai_image_forensics_v2/`, `training/toxicity_safety_v2/`, `training/prompt_router_v2/`, `training/response_safety_v2/`, `training/pii_secrets_v2/`, `training/ai_text_forensics_v2/`, `training/zeroshot_v2/`, `training/injection_span_v2/`, `training/groundedness_v2/`, and `training/refusal_guard/`.
 
 ## License
 
