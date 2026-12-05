@@ -1,21 +1,50 @@
-"""Tamarillo Guardrails — Apache-2.0 local AI agent security, RAG groundedness, and observability adapters."""
+"""Tamarillo Guardrails — Apache-2.0 local AI agent security, forensics, RAG groundedness, and observability adapters."""
 
+from .factcheck_gate import FactCheckGate, FactCheckGateResult, decode_factcheck_logits
+from .forensics import (
+    AIImageForensicsGuard,
+    AITextForensicsGuard,
+    ForensicsResult,
+    VoiceDeepfakeGuard,
+    decode_binary_forensics,
+    normalize_waveform_16k,
+    preprocess_image_rgb,
+)
 from .groundedness import GroundednessGuard, GroundednessResult, HallucinatedSpan, topk_lme_score
 from .injection_span import InjectionSpan, InjectionSpanGuard, SanitizeResult, extract_injection_spans
 from .prompt_compressor import TamarilloPromptCompressor
+from .prompt_router import ComplexityRouteResult, PromptComplexityRouter, decode_complexity_logits
 from .refusal import RefusalGuard, RefusalResult, decode_refusal_logits
+from .zeroshot_policy import PolicyScore, ZeroShotPolicyGuard, ZeroShotPolicyResult, decode_nli_entailment
 
 __all__ = [
+    "AIImageForensicsGuard",
+    "AITextForensicsGuard",
+    "ComplexityRouteResult",
+    "FactCheckGate",
+    "FactCheckGateResult",
+    "ForensicsResult",
     "GroundednessGuard",
     "GroundednessResult",
     "HallucinatedSpan",
     "InjectionSpan",
     "InjectionSpanGuard",
+    "PolicyScore",
+    "PromptComplexityRouter",
     "RefusalGuard",
     "RefusalResult",
     "SanitizeResult",
     "TamarilloPromptCompressor",
+    "VoiceDeepfakeGuard",
+    "ZeroShotPolicyGuard",
+    "ZeroShotPolicyResult",
+    "decode_binary_forensics",
+    "decode_complexity_logits",
+    "decode_factcheck_logits",
+    "decode_nli_entailment",
     "decode_refusal_logits",
     "extract_injection_spans",
+    "normalize_waveform_16k",
+    "preprocess_image_rgb",
     "topk_lme_score",
 ]

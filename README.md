@@ -66,10 +66,14 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 
 ---
 
-## Drop-In Ecosystem Adapters
+## Drop-In Ecosystem Adapters (`v0.3.0`)
 
 | Adapter | File | What It Solves |
 |---|---|---|
+| **Prompt Complexity Router (PyTorch / ONNX)** | [`src/tamarillo_guardrails/prompt_router.py`](src/tamarillo_guardrails/prompt_router.py) | Calibrated `EASY`/`MEDIUM`/`HARD` LLM router (`Tamarillo/prompt-complexity-router` v2) with `route_model()` helper |
+| **Fact-Check Claim Gate (PyTorch / ONNX)** | [`src/tamarillo_guardrails/factcheck_gate.py`](src/tamarillo_guardrails/factcheck_gate.py) | Calibrated `FACTCHECK_NEEDED` routing gate (`Tamarillo/factcheck-gate-guard` v2; 0.42%–0.83% code/math FPR) |
+| **Zero-Shot Policy NLI Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/zeroshot_policy.py`](src/tamarillo_guardrails/zeroshot_policy.py) | 1-line drop-in multi-policy classifier (`Tamarillo/zeroshot-policy-guard` v2) |
+| **Multimodal AI Forensics (Text / Image / Voice)** | [`src/tamarillo_guardrails/forensics.py`](src/tamarillo_guardrails/forensics.py) | Zero-PyTorch ONNX `AITextForensicsGuard`, `AIImageForensicsGuard` (`44 MB` FP16), and `VoiceDeepfakeGuard` (`23 ms` INT8) |
 | **RAG Groundedness (PyTorch / ONNX)** | [`src/tamarillo_guardrails/groundedness.py`](src/tamarillo_guardrails/groundedness.py) | Zero-`trust_remote_code` token-span verifier replacing `vectara/hhem` with ONNX CPU & browser support |
 | **Surgical Injection Span Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/injection_span.py`](src/tamarillo_guardrails/injection_span.py) | Top-4 LME + contiguous BIO span sanitizer (`Tamarillo/injection-span-guard-{tiny-en,small,base}` v2) |
 | **Refusal vs. Compliance Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/refusal.py`](src/tamarillo_guardrails/refusal.py) · [`examples/garak_2197_benchmark.py`](examples/garak_2197_benchmark.py) | 1-line `NVIDIA/garak` drop-in & zero-PyTorch ONNX refusal detector immune to `garak#2197` disclaimer/apology false positives |
