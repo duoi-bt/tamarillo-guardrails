@@ -15,10 +15,10 @@ UNIQUE_3Z = ("ood_openfake_core", "ood_openfake_reddit", "ood_synthbuster")
 
 # (label, color, is_v2, dx_a, dy_a, dx_b, dy_b)
 DISPLAY_CFG = {
-    "tamarillo-v2-tiny": ("Tamarillo v2 tiny (22.1M, 224px)", "#ef4444", True, 10, 14, 10, 14),
+    "tamarillo-v2-tiny": ("Tamarillo v2.1 tiny (21.8M, 384px)", "#ef4444", True, 10, -10, 10, -12),
     "tamarillo-v2-small": ("Tamarillo v2 small (92.9M, 224px)", "#f97316", True, -206, 16, 10, -10),
     "tamarillo-v2-base": ("Tamarillo v2 base (93.2M, 384px)", "#eab308", True, -206, -12, -214, -10),
-    "commfor-vit-22m": ("CommunityForensics-ViT (21.8M)", "#38bdf8", False, 10, -12, 10, 4),
+    "commfor-vit-22m": ("CommunityForensics-ViT (21.8M)", "#38bdf8", False, 10, 14, 10, 14),
     "ateeqq-siglip-93m": ("Ateeqq SigLIP (92.9M, no ONNX)", "#a78bfa", False, -188, -2, 10, 14),
     "organika-sdxl-87m": ("Organika SDXL (86.8M, NC)", "#94a3b8", False, -172, -10, 10, -10),
     "umm-maybe-86m": ("umm-maybe (86.8M, no ONNX)", "#64748b", False, -175, 16, 10, 14),
@@ -106,7 +106,7 @@ def main() -> None:
         lines.append(f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" fill="{"#f8fafc" if is_v2 else "#cbd5e1"}" font-family="system-ui,sans-serif" font-size="9.0" font-weight="{"700" if is_v2 else "500"}">{label} [{eer:.1f}%]</text>')
 
     lines.append(f'<text x="{x_right + pw / 2:.1f}" y="{mt - 22:.1f}" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700">B. 4-Suite Zero-Touch OOD AUC vs. CPU ONNX Latency</text>')
-    lines.append(f'<text x="{x_right + pw / 2:.1f}" y="{mt - 7:.1f}" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="9.8">Same-machine 4-thread x86 CPU FP32 ONNX (bs=1 p50 ms)</text>')
+    lines.append(f'<text x="{x_right + pw / 2:.1f}" y="{mt - 7:.1f}" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="9.8">4-thread x86 Xeon (a2-highgpu-1g) CPU FP32 ONNX (bs=1 p50 ms)</text>')
     for yv in [0.65, 0.70, 0.75, 0.80, 0.85, 0.90]:
         yy = sy(yv)
         lines.append(f'<line x1="{x_right:.1f}" y1="{yy:.1f}" x2="{x_right + pw:.1f}" y2="{yy:.1f}" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>')

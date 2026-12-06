@@ -1,0 +1,4122 @@
+{
+  "suites_4z": [
+    "ood_openfake_core",
+    "ood_openfake_reddit",
+    "ood_synthbuster",
+    "ood_social_recompressed"
+  ],
+  "suites_all5": [
+    "ood_openfake_core",
+    "ood_openfake_reddit",
+    "ood_synthbuster",
+    "ood_social_recompressed",
+    "eval_commfor_comp",
+    "ood_shuttle3_2026"
+  ],
+  "models": {
+    "tamarillo-v2-tiny": {
+      "repo_or_path": "/mnt/disks/gcs/runs/tamarillo-lab-v3/outputs/5d1316c37b90/vit_small_fkd_384",
+      "params_m": 21.81,
+      "z4_mean_eer": 0.25485,
+      "z4_mean_auc": 0.80783,
+      "all5_mean_eer": 0.21503,
+      "all5_mean_auc": 0.84337,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.314,
+          "roc_auc": 0.7391,
+          "tpr_at_5fpr": 0.415,
+          "tpr_at_1fpr": 0.182,
+          "bal_acc_050": 0.673,
+          "fake_rec_050": 0.384,
+          "real_fpr_050": 0.038,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.8181,
+              "rec_050": 0.3755,
+              "mean_p": 0.3925
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.3416,
+              "rec_050": 0.0359,
+              "mean_p": 0.0404
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.9167,
+              "rec_050": 0.7174,
+              "mean_p": 0.6985
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.7552,
+              "rec_050": 0.25,
+              "mean_p": 0.2632
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.8628,
+              "rec_050": 0.475,
+              "mean_p": 0.4658
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.8538,
+              "rec_050": 0.6818,
+              "mean_p": 0.6545
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.9475,
+              "rec_050": 0.72,
+              "mean_p": 0.738
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.7935,
+              "rec_050": 0.4,
+              "mean_p": 0.3892
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.7944,
+              "rec_050": 0.45,
+              "mean_p": 0.5059
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.6804,
+              "rec_050": 0.3333,
+              "mean_p": 0.3097
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.9843,
+              "rec_050": 0.875,
+              "mean_p": 0.8839
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.716,
+              "rec_050": 0.1538,
+              "mean_p": 0.2368
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.31563,
+          "roc_auc": 0.7555,
+          "tpr_at_5fpr": 0.35,
+          "tpr_at_1fpr": 0.195,
+          "bal_acc_050": 0.66312,
+          "fake_rec_050": 0.39875,
+          "real_fpr_050": 0.0725
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.1115,
+          "roc_auc": 0.95115,
+          "tpr_at_5fpr": 0.828,
+          "tpr_at_1fpr": 0.622,
+          "bal_acc_050": 0.767,
+          "fake_rec_050": 0.544,
+          "real_fpr_050": 0.01,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.965,
+              "rec_050": 0.59,
+              "mean_p": 0.5864
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.9175,
+              "rec_050": 0.355,
+              "mean_p": 0.3543
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.9598,
+              "rec_050": 0.6193,
+              "mean_p": 0.6232
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.9867,
+              "rec_050": 0.6497,
+              "mean_p": 0.6407
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.958,
+              "rec_050": 0.6119,
+              "mean_p": 0.6007
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.8576,
+              "rec_050": 0.1364,
+              "mean_p": 0.139
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.8816,
+              "rec_050": 0.4231,
+              "mean_p": 0.3791
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.9939,
+              "rec_050": 0.8636,
+              "mean_p": 0.8298
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.27829,
+          "roc_auc": 0.78557,
+          "tpr_at_5fpr": 0.352,
+          "tpr_at_1fpr": 0.126,
+          "bal_acc_050": 0.71221,
+          "fake_rec_050": 0.583,
+          "real_fpr_050": 0.15857,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.8263,
+              "rec_050": 0.6269,
+              "mean_p": 0.5974
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.4612,
+              "rec_050": 0.1504,
+              "mean_p": 0.1614
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.8639,
+              "rec_050": 0.6875,
+              "mean_p": 0.6684
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.8382,
+              "rec_050": 0.66,
+              "mean_p": 0.6354
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.7592,
+              "rec_050": 0.5,
+              "mean_p": 0.5233
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.9137,
+              "rec_050": 0.8101,
+              "mean_p": 0.7812
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.8741,
+              "rec_050": 0.8028,
+              "mean_p": 0.7781
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.8273,
+              "rec_050": 0.6,
+              "mean_p": 0.5827
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.7801,
+              "rec_050": 0.5102,
+              "mean_p": 0.5128
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.808,
+              "rec_050": 0.5789,
+              "mean_p": 0.5844
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.7296,
+              "rec_050": 0.35,
+              "mean_p": 0.3395
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.8535,
+              "rec_050": 0.625,
+              "mean_p": 0.6562
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.7218,
+              "rec_050": 0.5333,
+              "mean_p": 0.5074
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.815,
+              "rec_050": 0.6667,
+              "mean_p": 0.6425
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.8382,
+              "rec_050": 0.6364,
+              "mean_p": 0.5773
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.2695,
+          "roc_auc": 0.82892,
+          "tpr_at_5fpr": 0.469,
+          "tpr_at_1fpr": 0.29,
+          "bal_acc_050": 0.7245,
+          "fake_rec_050": 0.679,
+          "real_fpr_050": 0.23,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.9605,
+              "rec_050": 0.9417,
+              "mean_p": 0.941
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.7614,
+              "rec_050": 0.55,
+              "mean_p": 0.5471
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.8945,
+              "rec_050": 0.8,
+              "mean_p": 0.7972
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.859,
+              "rec_050": 0.7356,
+              "mean_p": 0.7366
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.7994,
+              "rec_050": 0.5909,
+              "mean_p": 0.5951
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.6497,
+              "rec_050": 0.3167,
+              "mean_p": 0.3528
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.9468,
+              "rec_050": 0.9333,
+              "mean_p": 0.9148
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.7957,
+              "rec_050": 0.6167,
+              "mean_p": 0.5762
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.9779,
+              "rec_050": 0.9833,
+              "mean_p": 0.979
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.6459,
+              "rec_050": 0.1833,
+              "mean_p": 0.2254
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.5597,
+              "rec_050": 0.25,
+              "mean_p": 0.2735
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.8327,
+              "rec_050": 0.7288,
+              "mean_p": 0.6972
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.98,
+              "rec_050": 0.98,
+              "mean_p": 0.9698
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.8153,
+              "rec_050": 0.6667,
+              "mean_p": 0.6344
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.00125,
+          "roc_auc": 0.99999,
+          "tpr_at_5fpr": 1.0,
+          "tpr_at_1fpr": 1.0,
+          "bal_acc_050": 0.9975,
+          "fake_rec_050": 1.0,
+          "real_fpr_050": 0.005
+        }
+      },
+      "elapsed_s": 147.8
+    },
+    "tamarillo-v2-small": {
+      "repo_or_path": "/mnt/disks/gcs/runs/tamarillo-lab-v3/outputs/e6f528ce4255/model_small_v2",
+      "params_m": 92.89,
+      "z4_mean_eer": 0.22789,
+      "z4_mean_auc": 0.84974,
+      "all5_mean_eer": 0.19064,
+      "all5_mean_auc": 0.87928,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.2485,
+          "roc_auc": 0.83057,
+          "tpr_at_5fpr": 0.515,
+          "tpr_at_1fpr": 0.238,
+          "bal_acc_050": 0.755,
+          "fake_rec_050": 0.593,
+          "real_fpr_050": 0.083,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.8971,
+              "rec_050": 0.6914,
+              "mean_p": 0.6672
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.6153,
+              "rec_050": 0.2308,
+              "mean_p": 0.255
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.929,
+              "rec_050": 0.7826,
+              "mean_p": 0.7595
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.8109,
+              "rec_050": 0.5089,
+              "mean_p": 0.4972
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.8766,
+              "rec_050": 0.6625,
+              "mean_p": 0.6518
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.8795,
+              "rec_050": 0.7045,
+              "mean_p": 0.6791
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.9519,
+              "rec_050": 0.84,
+              "mean_p": 0.8143
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.8682,
+              "rec_050": 0.6,
+              "mean_p": 0.585
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.888,
+              "rec_050": 0.8,
+              "mean_p": 0.7742
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.7062,
+              "rec_050": 0.5,
+              "mean_p": 0.3926
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.9736,
+              "rec_050": 0.9375,
+              "mean_p": 0.9214
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.844,
+              "rec_050": 0.5385,
+              "mean_p": 0.5093
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.29437,
+          "roc_auc": 0.78458,
+          "tpr_at_5fpr": 0.3375,
+          "tpr_at_1fpr": 0.16,
+          "bal_acc_050": 0.68312,
+          "fake_rec_050": 0.475,
+          "real_fpr_050": 0.10875
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.107,
+          "roc_auc": 0.96166,
+          "tpr_at_5fpr": 0.825,
+          "tpr_at_1fpr": 0.734,
+          "bal_acc_050": 0.8115,
+          "fake_rec_050": 0.623,
+          "real_fpr_050": 0.0,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.9759,
+              "rec_050": 0.665,
+              "mean_p": 0.6505
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.9243,
+              "rec_050": 0.42,
+              "mean_p": 0.4098
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.9794,
+              "rec_050": 0.7005,
+              "mean_p": 0.6798
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.998,
+              "rec_050": 0.8757,
+              "mean_p": 0.8468
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.965,
+              "rec_050": 0.597,
+              "mean_p": 0.5873
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.846,
+              "rec_050": 0.1591,
+              "mean_p": 0.1893
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.9066,
+              "rec_050": 0.3077,
+              "mean_p": 0.3445
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.9966,
+              "rec_050": 0.8182,
+              "mean_p": 0.7394
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.26171,
+          "roc_auc": 0.82215,
+          "tpr_at_5fpr": 0.449,
+          "tpr_at_1fpr": 0.186,
+          "bal_acc_050": 0.741,
+          "fake_rec_050": 0.712,
+          "real_fpr_050": 0.23,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.8731,
+              "rec_050": 0.806,
+              "mean_p": 0.7645
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.6074,
+              "rec_050": 0.3982,
+              "mean_p": 0.3872
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.8513,
+              "rec_050": 0.7411,
+              "mean_p": 0.7109
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.8558,
+              "rec_050": 0.74,
+              "mean_p": 0.7178
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.7354,
+              "rec_050": 0.5213,
+              "mean_p": 0.5349
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.9796,
+              "rec_050": 0.9873,
+              "mean_p": 0.9706
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.926,
+              "rec_050": 0.9014,
+              "mean_p": 0.8602
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.8192,
+              "rec_050": 0.7,
+              "mean_p": 0.6583
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.8204,
+              "rec_050": 0.7143,
+              "mean_p": 0.6716
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.8684,
+              "rec_050": 0.8158,
+              "mean_p": 0.76
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.6663,
+              "rec_050": 0.4,
+              "mean_p": 0.4187
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.9276,
+              "rec_050": 0.9375,
+              "mean_p": 0.856
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.7968,
+              "rec_050": 0.6667,
+              "mean_p": 0.6788
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.8021,
+              "rec_050": 0.7333,
+              "mean_p": 0.6436
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.8501,
+              "rec_050": 0.6364,
+              "mean_p": 0.6859
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.221,
+          "roc_auc": 0.87704,
+          "tpr_at_5fpr": 0.576,
+          "tpr_at_1fpr": 0.394,
+          "bal_acc_050": 0.7745,
+          "fake_rec_050": 0.8,
+          "real_fpr_050": 0.251,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.9282,
+              "rec_050": 0.925,
+              "mean_p": 0.8828
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.8522,
+              "rec_050": 0.775,
+              "mean_p": 0.7425
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.9229,
+              "rec_050": 0.875,
+              "mean_p": 0.8623
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.8775,
+              "rec_050": 0.7931,
+              "mean_p": 0.7833
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.864,
+              "rec_050": 0.7576,
+              "mean_p": 0.7442
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.8127,
+              "rec_050": 0.6833,
+              "mean_p": 0.6897
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.973,
+              "rec_050": 0.9833,
+              "mean_p": 0.965
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.8713,
+              "rec_050": 0.7167,
+              "mean_p": 0.7556
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.9755,
+              "rec_050": 0.9667,
+              "mean_p": 0.9621
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.7579,
+              "rec_050": 0.5333,
+              "mean_p": 0.5551
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.6135,
+              "rec_050": 0.3833,
+              "mean_p": 0.4028
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.9323,
+              "rec_050": 0.9153,
+              "mean_p": 0.8885
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.9552,
+              "rec_050": 0.94,
+              "mean_p": 0.9234
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.9098,
+              "rec_050": 0.8667,
+              "mean_p": 0.8456
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.01125,
+          "roc_auc": 0.99967,
+          "tpr_at_5fpr": 1.0,
+          "tpr_at_1fpr": 0.99,
+          "bal_acc_050": 0.9875,
+          "fake_rec_050": 0.9925,
+          "real_fpr_050": 0.0175
+        }
+      },
+      "elapsed_s": 106.1
+    },
+    "tamarillo-v2-base": {
+      "repo_or_path": "/mnt/disks/gcs/runs/tamarillo-lab-v3/outputs/1c7c4343113b/model_base_v2",
+      "params_m": 93.18,
+      "z4_mean_eer": 0.19336,
+      "z4_mean_auc": 0.87604,
+      "all5_mean_eer": 0.16361,
+      "all5_mean_auc": 0.89882,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.21,
+          "roc_auc": 0.85273,
+          "tpr_at_5fpr": 0.55,
+          "tpr_at_1fpr": 0.263,
+          "bal_acc_050": 0.7135,
+          "fake_rec_050": 0.463,
+          "real_fpr_050": 0.036,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.9221,
+              "rec_050": 0.5242,
+              "mean_p": 0.5199
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.5885,
+              "rec_050": 0.0821,
+              "mean_p": 0.0844
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.9575,
+              "rec_050": 0.7319,
+              "mean_p": 0.7167
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.8777,
+              "rec_050": 0.3036,
+              "mean_p": 0.3558
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.9104,
+              "rec_050": 0.6,
+              "mean_p": 0.5945
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.8999,
+              "rec_050": 0.6364,
+              "mean_p": 0.6388
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.9726,
+              "rec_050": 0.8,
+              "mean_p": 0.8006
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.9147,
+              "rec_050": 0.5,
+              "mean_p": 0.5366
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.9021,
+              "rec_050": 0.65,
+              "mean_p": 0.6935
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.7344,
+              "rec_050": 0.2778,
+              "mean_p": 0.21
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.9906,
+              "rec_050": 0.875,
+              "mean_p": 0.8923
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.886,
+              "rec_050": 0.3846,
+              "mean_p": 0.3965
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.265,
+          "roc_auc": 0.80246,
+          "tpr_at_5fpr": 0.3975,
+          "tpr_at_1fpr": 0.16625,
+          "bal_acc_050": 0.67188,
+          "fake_rec_050": 0.39125,
+          "real_fpr_050": 0.0475
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.0955,
+          "roc_auc": 0.97325,
+          "tpr_at_5fpr": 0.867,
+          "tpr_at_1fpr": 0.794,
+          "bal_acc_050": 0.809,
+          "fake_rec_050": 0.618,
+          "real_fpr_050": 0.0,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.9785,
+              "rec_050": 0.58,
+              "mean_p": 0.5865
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.9385,
+              "rec_050": 0.39,
+              "mean_p": 0.3778
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.9871,
+              "rec_050": 0.6904,
+              "mean_p": 0.7046
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.9998,
+              "rec_050": 0.9209,
+              "mean_p": 0.8899
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.9843,
+              "rec_050": 0.6493,
+              "mean_p": 0.6383
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.9059,
+              "rec_050": 0.1364,
+              "mean_p": 0.1625
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.9495,
+              "rec_050": 0.5,
+              "mean_p": 0.4421
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 1.0,
+              "rec_050": 0.8636,
+              "mean_p": 0.8516
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.20293,
+          "roc_auc": 0.8757,
+          "tpr_at_5fpr": 0.491,
+          "tpr_at_1fpr": 0.202,
+          "bal_acc_050": 0.79443,
+          "fake_rec_050": 0.736,
+          "real_fpr_050": 0.14714,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.916,
+              "rec_050": 0.8433,
+              "mean_p": 0.8011
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.7505,
+              "rec_050": 0.4248,
+              "mean_p": 0.4448
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.903,
+              "rec_050": 0.7857,
+              "mean_p": 0.7665
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.9006,
+              "rec_050": 0.8,
+              "mean_p": 0.7568
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.7965,
+              "rec_050": 0.5426,
+              "mean_p": 0.5395
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.9795,
+              "rec_050": 0.9873,
+              "mean_p": 0.9716
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.9326,
+              "rec_050": 0.8451,
+              "mean_p": 0.8351
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.8603,
+              "rec_050": 0.6571,
+              "mean_p": 0.6445
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.862,
+              "rec_050": 0.6735,
+              "mean_p": 0.6448
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.9209,
+              "rec_050": 0.8421,
+              "mean_p": 0.8187
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.7777,
+              "rec_050": 0.55,
+              "mean_p": 0.5294
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.9304,
+              "rec_050": 0.875,
+              "mean_p": 0.8472
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.8438,
+              "rec_050": 0.7333,
+              "mean_p": 0.7035
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.8557,
+              "rec_050": 0.8667,
+              "mean_p": 0.7764
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.9453,
+              "rec_050": 0.9091,
+              "mean_p": 0.872
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.207,
+          "roc_auc": 0.88884,
+          "tpr_at_5fpr": 0.626,
+          "tpr_at_1fpr": 0.439,
+          "bal_acc_050": 0.8035,
+          "fake_rec_050": 0.754,
+          "real_fpr_050": 0.147,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.9808,
+              "rec_050": 0.9667,
+              "mean_p": 0.9551
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.8301,
+              "rec_050": 0.55,
+              "mean_p": 0.5463
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.9488,
+              "rec_050": 0.9,
+              "mean_p": 0.8796
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.9285,
+              "rec_050": 0.8161,
+              "mean_p": 0.8105
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.8444,
+              "rec_050": 0.6515,
+              "mean_p": 0.6376
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.7725,
+              "rec_050": 0.55,
+              "mean_p": 0.5408
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.9927,
+              "rec_050": 0.9833,
+              "mean_p": 0.9833
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.8802,
+              "rec_050": 0.7,
+              "mean_p": 0.6817
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.9917,
+              "rec_050": 1.0,
+              "mean_p": 0.9896
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.7159,
+              "rec_050": 0.3,
+              "mean_p": 0.3212
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.6203,
+              "rec_050": 0.3,
+              "mean_p": 0.2911
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.9616,
+              "rec_050": 0.9322,
+              "mean_p": 0.9105
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.9856,
+              "rec_050": 1.0,
+              "mean_p": 0.9782
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.9214,
+              "rec_050": 0.8,
+              "mean_p": 0.7797
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.00125,
+          "roc_auc": 0.99997,
+          "tpr_at_5fpr": 1.0,
+          "tpr_at_1fpr": 1.0,
+          "bal_acc_050": 0.9975,
+          "fake_rec_050": 1.0,
+          "real_fpr_050": 0.005
+        }
+      },
+      "elapsed_s": 155.1
+    },
+    "tamarillo-v1-tiny": {
+      "repo_or_path": "Tamarillo/ai-image-forensics-guard-tiny",
+      "params_m": 22.06,
+      "z4_mean_eer": 0.30788,
+      "z4_mean_auc": 0.76118,
+      "all5_mean_eer": 0.25742,
+      "all5_mean_auc": 0.80431,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.3605,
+          "roc_auc": 0.69559,
+          "tpr_at_5fpr": 0.241,
+          "tpr_at_1fpr": 0.14,
+          "bal_acc_050": 0.63,
+          "fake_rec_050": 0.411,
+          "real_fpr_050": 0.151,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.7462,
+              "rec_050": 0.4461,
+              "mean_p": 0.4627
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.4392,
+              "rec_050": 0.1231,
+              "mean_p": 0.1436
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.8249,
+              "rec_050": 0.6159,
+              "mean_p": 0.6209
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.6758,
+              "rec_050": 0.3571,
+              "mean_p": 0.3672
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.7478,
+              "rec_050": 0.45,
+              "mean_p": 0.4804
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.8506,
+              "rec_050": 0.6818,
+              "mean_p": 0.6666
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.8471,
+              "rec_050": 0.56,
+              "mean_p": 0.5854
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.7191,
+              "rec_050": 0.3,
+              "mean_p": 0.3782
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.8004,
+              "rec_050": 0.55,
+              "mean_p": 0.5816
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.5044,
+              "rec_050": 0.2222,
+              "mean_p": 0.238
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.9165,
+              "rec_050": 0.75,
+              "mean_p": 0.7731
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.6729,
+              "rec_050": 0.3846,
+              "mean_p": 0.3787
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.30688,
+          "roc_auc": 0.76291,
+          "tpr_at_5fpr": 0.31125,
+          "tpr_at_1fpr": 0.12375,
+          "bal_acc_050": 0.66625,
+          "fake_rec_050": 0.435,
+          "real_fpr_050": 0.1025
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.1805,
+          "roc_auc": 0.90268,
+          "tpr_at_5fpr": 0.618,
+          "tpr_at_1fpr": 0.344,
+          "bal_acc_050": 0.7125,
+          "fake_rec_050": 0.44,
+          "real_fpr_050": 0.015,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.9451,
+              "rec_050": 0.55,
+              "mean_p": 0.5665
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.8184,
+              "rec_050": 0.3,
+              "mean_p": 0.3128
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.9238,
+              "rec_050": 0.4924,
+              "mean_p": 0.4983
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.933,
+              "rec_050": 0.5141,
+              "mean_p": 0.4858
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.9093,
+              "rec_050": 0.4403,
+              "mean_p": 0.4353
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.85,
+              "rec_050": 0.2273,
+              "mean_p": 0.2325
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.8935,
+              "rec_050": 0.2308,
+              "mean_p": 0.3073
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.9258,
+              "rec_050": 0.3182,
+              "mean_p": 0.4052
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.38364,
+          "roc_auc": 0.68355,
+          "tpr_at_5fpr": 0.166,
+          "tpr_at_1fpr": 0.06,
+          "bal_acc_050": 0.62743,
+          "fake_rec_050": 0.562,
+          "real_fpr_050": 0.30714,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.7327,
+              "rec_050": 0.6493,
+              "mean_p": 0.6357
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.4451,
+              "rec_050": 0.2389,
+              "mean_p": 0.2549
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.7616,
+              "rec_050": 0.6696,
+              "mean_p": 0.6541
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.6962,
+              "rec_050": 0.55,
+              "mean_p": 0.5632
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.6421,
+              "rec_050": 0.4894,
+              "mean_p": 0.4941
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.6828,
+              "rec_050": 0.5443,
+              "mean_p": 0.5371
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.8321,
+              "rec_050": 0.8028,
+              "mean_p": 0.7736
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.6599,
+              "rec_050": 0.5286,
+              "mean_p": 0.5148
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.7403,
+              "rec_050": 0.6735,
+              "mean_p": 0.6434
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.6878,
+              "rec_050": 0.5263,
+              "mean_p": 0.5605
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.6501,
+              "rec_050": 0.6,
+              "mean_p": 0.5372
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.7633,
+              "rec_050": 0.6875,
+              "mean_p": 0.649
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.7209,
+              "rec_050": 0.6,
+              "mean_p": 0.5848
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.777,
+              "rec_050": 0.6667,
+              "mean_p": 0.6927
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.6606,
+              "rec_050": 0.5455,
+              "mean_p": 0.4967
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.293,
+          "roc_auc": 0.78292,
+          "tpr_at_5fpr": 0.34,
+          "tpr_at_1fpr": 0.187,
+          "bal_acc_050": 0.696,
+          "fake_rec_050": 0.624,
+          "real_fpr_050": 0.232,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.887,
+              "rec_050": 0.8417,
+              "mean_p": 0.8046
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.7431,
+              "rec_050": 0.4833,
+              "mean_p": 0.5159
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.8654,
+              "rec_050": 0.775,
+              "mean_p": 0.7552
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.8208,
+              "rec_050": 0.7356,
+              "mean_p": 0.7059
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.7585,
+              "rec_050": 0.5303,
+              "mean_p": 0.5371
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.797,
+              "rec_050": 0.65,
+              "mean_p": 0.6629
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.534,
+              "rec_050": 0.2,
+              "mean_p": 0.2148
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.8672,
+              "rec_050": 0.7333,
+              "mean_p": 0.7464
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.9567,
+              "rec_050": 0.9667,
+              "mean_p": 0.9342
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.7509,
+              "rec_050": 0.5,
+              "mean_p": 0.5206
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.5576,
+              "rec_050": 0.35,
+              "mean_p": 0.3247
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.5961,
+              "rec_050": 0.2373,
+              "mean_p": 0.2851
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.8922,
+              "rec_050": 0.84,
+              "mean_p": 0.7999
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.7924,
+              "rec_050": 0.7333,
+              "mean_p": 0.6782
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.02,
+          "roc_auc": 0.99822,
+          "tpr_at_5fpr": 0.995,
+          "tpr_at_1fpr": 0.9525,
+          "bal_acc_050": 0.97,
+          "fake_rec_050": 0.965,
+          "real_fpr_050": 0.025
+        }
+      },
+      "elapsed_s": 144.9
+    },
+    "tamarillo-v1-small": {
+      "repo_or_path": "Tamarillo/ai-image-forensics-guard-small",
+      "params_m": 27.87,
+      "z4_mean_eer": 0.27342,
+      "z4_mean_auc": 0.78473,
+      "all5_mean_eer": 0.22387,
+      "all5_mean_auc": 0.83263,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.3625,
+          "roc_auc": 0.68818,
+          "tpr_at_5fpr": 0.29,
+          "tpr_at_1fpr": 0.196,
+          "bal_acc_050": 0.63,
+          "fake_rec_050": 0.327,
+          "real_fpr_050": 0.067,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.7445,
+              "rec_050": 0.3123,
+              "mean_p": 0.3271
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.3301,
+              "rec_050": 0.0359,
+              "mean_p": 0.0384
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.8684,
+              "rec_050": 0.6522,
+              "mean_p": 0.6291
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.6812,
+              "rec_050": 0.125,
+              "mean_p": 0.1727
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.8262,
+              "rec_050": 0.5,
+              "mean_p": 0.5288
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.7392,
+              "rec_050": 0.4773,
+              "mean_p": 0.4599
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.9189,
+              "rec_050": 0.64,
+              "mean_p": 0.6352
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.7465,
+              "rec_050": 0.25,
+              "mean_p": 0.25
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.7931,
+              "rec_050": 0.45,
+              "mean_p": 0.4856
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.6423,
+              "rec_050": 0.2778,
+              "mean_p": 0.2486
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.9454,
+              "rec_050": 0.8125,
+              "mean_p": 0.8035
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.7384,
+              "rec_050": 0.1538,
+              "mean_p": 0.201
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.33313,
+          "roc_auc": 0.71579,
+          "tpr_at_5fpr": 0.22875,
+          "tpr_at_1fpr": 0.1325,
+          "bal_acc_050": 0.60562,
+          "fake_rec_050": 0.2875,
+          "real_fpr_050": 0.07625
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.091,
+          "roc_auc": 0.97129,
+          "tpr_at_5fpr": 0.859,
+          "tpr_at_1fpr": 0.774,
+          "bal_acc_050": 0.746,
+          "fake_rec_050": 0.492,
+          "real_fpr_050": 0.0,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.9805,
+              "rec_050": 0.63,
+              "mean_p": 0.6163
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.9547,
+              "rec_050": 0.33,
+              "mean_p": 0.3407
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.9634,
+              "rec_050": 0.4315,
+              "mean_p": 0.4333
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.9955,
+              "rec_050": 0.6441,
+              "mean_p": 0.6141
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.977,
+              "rec_050": 0.5672,
+              "mean_p": 0.5679
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.9349,
+              "rec_050": 0.1364,
+              "mean_p": 0.1758
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.9438,
+              "rec_050": 0.2692,
+              "mean_p": 0.3249
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.9841,
+              "rec_050": 0.5455,
+              "mean_p": 0.5687
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.30707,
+          "roc_auc": 0.76364,
+          "tpr_at_5fpr": 0.309,
+          "tpr_at_1fpr": 0.174,
+          "bal_acc_050": 0.6725,
+          "fake_rec_050": 0.535,
+          "real_fpr_050": 0.19,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.7908,
+              "rec_050": 0.6194,
+              "mean_p": 0.5598
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.4813,
+              "rec_050": 0.1416,
+              "mean_p": 0.1729
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.8694,
+              "rec_050": 0.7054,
+              "mean_p": 0.6974
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.7622,
+              "rec_050": 0.44,
+              "mean_p": 0.4828
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.6893,
+              "rec_050": 0.4043,
+              "mean_p": 0.432
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.8695,
+              "rec_050": 0.6962,
+              "mean_p": 0.6916
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.8979,
+              "rec_050": 0.7887,
+              "mean_p": 0.7851
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.7309,
+              "rec_050": 0.4429,
+              "mean_p": 0.448
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.8037,
+              "rec_050": 0.6122,
+              "mean_p": 0.5732
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.8154,
+              "rec_050": 0.6316,
+              "mean_p": 0.6085
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.812,
+              "rec_050": 0.6,
+              "mean_p": 0.5897
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.8763,
+              "rec_050": 0.6875,
+              "mean_p": 0.6945
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.663,
+              "rec_050": 0.4,
+              "mean_p": 0.4031
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.781,
+              "rec_050": 0.6,
+              "mean_p": 0.6027
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.8332,
+              "rec_050": 0.5455,
+              "mean_p": 0.5736
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.237,
+          "roc_auc": 0.85744,
+          "tpr_at_5fpr": 0.525,
+          "tpr_at_1fpr": 0.346,
+          "bal_acc_050": 0.7665,
+          "fake_rec_050": 0.698,
+          "real_fpr_050": 0.165,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.9836,
+              "rec_050": 0.975,
+              "mean_p": 0.9679
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.7989,
+              "rec_050": 0.525,
+              "mean_p": 0.5249
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.9264,
+              "rec_050": 0.8583,
+              "mean_p": 0.832
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.9115,
+              "rec_050": 0.7931,
+              "mean_p": 0.7958
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.8357,
+              "rec_050": 0.6212,
+              "mean_p": 0.6026
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.6613,
+              "rec_050": 0.35,
+              "mean_p": 0.3467
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.9303,
+              "rec_050": 0.85,
+              "mean_p": 0.8271
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.8693,
+              "rec_050": 0.7333,
+              "mean_p": 0.6997
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.9888,
+              "rec_050": 1.0,
+              "mean_p": 0.984
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.7256,
+              "rec_050": 0.3,
+              "mean_p": 0.3406
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.5582,
+              "rec_050": 0.2167,
+              "mean_p": 0.2292
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.8323,
+              "rec_050": 0.6102,
+              "mean_p": 0.5752
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.9851,
+              "rec_050": 0.98,
+              "mean_p": 0.9631
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.8618,
+              "rec_050": 0.7333,
+              "mean_p": 0.6904
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.0125,
+          "roc_auc": 0.99946,
+          "tpr_at_5fpr": 0.9975,
+          "tpr_at_1fpr": 0.9875,
+          "bal_acc_050": 0.985,
+          "fake_rec_050": 0.9775,
+          "real_fpr_050": 0.0075
+        }
+      },
+      "elapsed_s": 195.2
+    },
+    "tamarillo-v1-base": {
+      "repo_or_path": "Tamarillo/ai-image-forensics-guard-base",
+      "params_m": 93.18,
+      "z4_mean_eer": 0.20786,
+      "z4_mean_auc": 0.86035,
+      "all5_mean_eer": 0.16895,
+      "all5_mean_auc": 0.89194,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.2555,
+          "roc_auc": 0.8054,
+          "tpr_at_5fpr": 0.54,
+          "tpr_at_1fpr": 0.335,
+          "bal_acc_050": 0.7195,
+          "fake_rec_050": 0.472,
+          "real_fpr_050": 0.033,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.8651,
+              "rec_050": 0.4981,
+              "mean_p": 0.5069
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.4791,
+              "rec_050": 0.0667,
+              "mean_p": 0.0812
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.9633,
+              "rec_050": 0.7899,
+              "mean_p": 0.7726
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.8488,
+              "rec_050": 0.4107,
+              "mean_p": 0.4233
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.8916,
+              "rec_050": 0.625,
+              "mean_p": 0.5968
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.8729,
+              "rec_050": 0.6364,
+              "mean_p": 0.6375
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.9581,
+              "rec_050": 0.76,
+              "mean_p": 0.7565
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.8843,
+              "rec_050": 0.55,
+              "mean_p": 0.5348
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.868,
+              "rec_050": 0.65,
+              "mean_p": 0.6765
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.6794,
+              "rec_050": 0.3333,
+              "mean_p": 0.3375
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.9888,
+              "rec_050": 0.9375,
+              "mean_p": 0.9247
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.817,
+              "rec_050": 0.3846,
+              "mean_p": 0.399
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.2675,
+          "roc_auc": 0.80739,
+          "tpr_at_5fpr": 0.41,
+          "tpr_at_1fpr": 0.16,
+          "bal_acc_050": 0.6775,
+          "fake_rec_050": 0.4,
+          "real_fpr_050": 0.045
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.0955,
+          "roc_auc": 0.9612,
+          "tpr_at_5fpr": 0.853,
+          "tpr_at_1fpr": 0.78,
+          "bal_acc_050": 0.779,
+          "fake_rec_050": 0.558,
+          "real_fpr_050": 0.0,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.9945,
+              "rec_050": 0.665,
+              "mean_p": 0.6624
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.8985,
+              "rec_050": 0.35,
+              "mean_p": 0.3448
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.9631,
+              "rec_050": 0.5381,
+              "mean_p": 0.5267
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.9982,
+              "rec_050": 0.8362,
+              "mean_p": 0.7851
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.962,
+              "rec_050": 0.5373,
+              "mean_p": 0.5363
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.9686,
+              "rec_050": 0.2727,
+              "mean_p": 0.2391
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.9517,
+              "rec_050": 0.3077,
+              "mean_p": 0.2283
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.9041,
+              "rec_050": 0.4091,
+              "mean_p": 0.3936
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.21293,
+          "roc_auc": 0.86742,
+          "tpr_at_5fpr": 0.559,
+          "tpr_at_1fpr": 0.325,
+          "bal_acc_050": 0.79193,
+          "fake_rec_050": 0.741,
+          "real_fpr_050": 0.15714,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.9039,
+              "rec_050": 0.8134,
+              "mean_p": 0.7888
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.7341,
+              "rec_050": 0.5575,
+              "mean_p": 0.5002
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.9441,
+              "rec_050": 0.9196,
+              "mean_p": 0.8655
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.8333,
+              "rec_050": 0.61,
+              "mean_p": 0.601
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.7495,
+              "rec_050": 0.4787,
+              "mean_p": 0.5012
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.9795,
+              "rec_050": 0.9747,
+              "mean_p": 0.9582
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.9595,
+              "rec_050": 0.9296,
+              "mean_p": 0.9072
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.8194,
+              "rec_050": 0.5857,
+              "mean_p": 0.5897
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.9045,
+              "rec_050": 0.8367,
+              "mean_p": 0.7817
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.9338,
+              "rec_050": 0.8684,
+              "mean_p": 0.855
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.8841,
+              "rec_050": 0.7,
+              "mean_p": 0.7016
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.9322,
+              "rec_050": 0.8125,
+              "mean_p": 0.8215
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.818,
+              "rec_050": 0.6667,
+              "mean_p": 0.6949
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.8686,
+              "rec_050": 0.6,
+              "mean_p": 0.6487
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.9539,
+              "rec_050": 0.9091,
+              "mean_p": 0.8871
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.176,
+          "roc_auc": 0.91059,
+          "tpr_at_5fpr": 0.648,
+          "tpr_at_1fpr": 0.488,
+          "bal_acc_050": 0.827,
+          "fake_rec_050": 0.739,
+          "real_fpr_050": 0.085,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.9861,
+              "rec_050": 0.95,
+              "mean_p": 0.9453
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.8129,
+              "rec_050": 0.4667,
+              "mean_p": 0.4406
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.95,
+              "rec_050": 0.8667,
+              "mean_p": 0.8299
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.9469,
+              "rec_050": 0.8276,
+              "mean_p": 0.8123
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.8879,
+              "rec_050": 0.6818,
+              "mean_p": 0.6324
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.8555,
+              "rec_050": 0.6333,
+              "mean_p": 0.6268
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.9815,
+              "rec_050": 0.9167,
+              "mean_p": 0.9146
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.9432,
+              "rec_050": 0.8,
+              "mean_p": 0.772
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.9901,
+              "rec_050": 0.9833,
+              "mean_p": 0.9692
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.8432,
+              "rec_050": 0.4833,
+              "mean_p": 0.4713
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.7114,
+              "rec_050": 0.25,
+              "mean_p": 0.2624
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.9127,
+              "rec_050": 0.6949,
+              "mean_p": 0.6597
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.9939,
+              "rec_050": 0.98,
+              "mean_p": 0.9721
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.9145,
+              "rec_050": 0.7333,
+              "mean_p": 0.7695
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.00625,
+          "roc_auc": 0.99964,
+          "tpr_at_5fpr": 1.0,
+          "tpr_at_1fpr": 0.995,
+          "bal_acc_050": 0.99,
+          "fake_rec_050": 0.985,
+          "real_fpr_050": 0.005
+        }
+      },
+      "elapsed_s": 155.9
+    },
+    "haywoodsloan-195m": {
+      "repo_or_path": "haywoodsloan/ai-image-detector-deploy",
+      "params_m": 195.21,
+      "z4_mean_eer": 0.20062,
+      "z4_mean_auc": 0.8815,
+      "all5_mean_eer": 0.17479,
+      "all5_mean_auc": 0.89341,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.1315,
+          "roc_auc": 0.93126,
+          "tpr_at_5fpr": 0.783,
+          "tpr_at_1fpr": 0.678,
+          "bal_acc_050": 0.8495,
+          "fake_rec_050": 0.728,
+          "real_fpr_050": 0.029,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.9473,
+              "rec_050": 0.6952,
+              "mean_p": 0.7059
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.7519,
+              "rec_050": 0.2564,
+              "mean_p": 0.2639
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.9947,
+              "rec_050": 0.9638,
+              "mean_p": 0.9647
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.9874,
+              "rec_050": 0.9018,
+              "mean_p": 0.9015
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.9935,
+              "rec_050": 0.95,
+              "mean_p": 0.9475
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.9877,
+              "rec_050": 0.8864,
+              "mean_p": 0.8893
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.9956,
+              "rec_050": 0.96,
+              "mean_p": 0.9441
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.9821,
+              "rec_050": 0.8,
+              "mean_p": 0.7741
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.9982,
+              "rec_050": 1.0,
+              "mean_p": 0.9959
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.9629,
+              "rec_050": 0.7222,
+              "mean_p": 0.7167
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.9965,
+              "rec_050": 1.0,
+              "mean_p": 0.9899
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.9834,
+              "rec_050": 0.8462,
+              "mean_p": 0.8481
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.21562,
+          "roc_auc": 0.88174,
+          "tpr_at_5fpr": 0.54125,
+          "tpr_at_1fpr": 0.33875,
+          "bal_acc_050": 0.7725,
+          "fake_rec_050": 0.65,
+          "real_fpr_050": 0.105
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.1905,
+          "roc_auc": 0.89049,
+          "tpr_at_5fpr": 0.576,
+          "tpr_at_1fpr": 0.386,
+          "bal_acc_050": 0.7765,
+          "fake_rec_050": 0.613,
+          "real_fpr_050": 0.06,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.9384,
+              "rec_050": 0.78,
+              "mean_p": 0.7839
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.8657,
+              "rec_050": 0.525,
+              "mean_p": 0.5303
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.931,
+              "rec_050": 0.7513,
+              "mean_p": 0.7489
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.8112,
+              "rec_050": 0.3051,
+              "mean_p": 0.3124
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.9688,
+              "rec_050": 0.8507,
+              "mean_p": 0.847
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.7333,
+              "rec_050": 0.3409,
+              "mean_p": 0.3443
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.7987,
+              "rec_050": 0.3077,
+              "mean_p": 0.3294
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.9018,
+              "rec_050": 0.5909,
+              "mean_p": 0.6098
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.26486,
+          "roc_auc": 0.8225,
+          "tpr_at_5fpr": 0.463,
+          "tpr_at_1fpr": 0.343,
+          "bal_acc_050": 0.64921,
+          "fake_rec_050": 0.307,
+          "real_fpr_050": 0.00857,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.8743,
+              "rec_050": 0.3955,
+              "mean_p": 0.4044
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.6308,
+              "rec_050": 0.0796,
+              "mean_p": 0.0896
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.8168,
+              "rec_050": 0.2857,
+              "mean_p": 0.2876
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.8337,
+              "rec_050": 0.22,
+              "mean_p": 0.2368
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.6877,
+              "rec_050": 0.0532,
+              "mean_p": 0.0651
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.7851,
+              "rec_050": 0.0759,
+              "mean_p": 0.0949
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.9944,
+              "rec_050": 0.8873,
+              "mean_p": 0.8839
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.8737,
+              "rec_050": 0.2857,
+              "mean_p": 0.2832
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.9653,
+              "rec_050": 0.7347,
+              "mean_p": 0.7383
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.9186,
+              "rec_050": 0.3684,
+              "mean_p": 0.3924
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.6311,
+              "rec_050": 0.0,
+              "mean_p": 0.0053
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.9646,
+              "rec_050": 0.625,
+              "mean_p": 0.6518
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.933,
+              "rec_050": 0.6,
+              "mean_p": 0.5709
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.6211,
+              "rec_050": 0.0667,
+              "mean_p": 0.0654
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.8806,
+              "rec_050": 0.2727,
+              "mean_p": 0.2885
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.225,
+          "roc_auc": 0.8386,
+          "tpr_at_5fpr": 0.628,
+          "tpr_at_1fpr": 0.466,
+          "bal_acc_050": 0.799,
+          "fake_rec_050": 0.698,
+          "real_fpr_050": 0.1,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.9098,
+              "rec_050": 0.8,
+              "mean_p": 0.8033
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.8898,
+              "rec_050": 0.6667,
+              "mean_p": 0.6758
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.9924,
+              "rec_050": 0.9833,
+              "mean_p": 0.9839
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.9687,
+              "rec_050": 0.954,
+              "mean_p": 0.9522
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.9134,
+              "rec_050": 0.7879,
+              "mean_p": 0.7869
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.8514,
+              "rec_050": 0.7,
+              "mean_p": 0.7092
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.2324,
+              "rec_050": 0.0,
+              "mean_p": 0.0047
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.8282,
+              "rec_050": 0.6167,
+              "mean_p": 0.6177
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.9706,
+              "rec_050": 0.95,
+              "mean_p": 0.9474
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.7584,
+              "rec_050": 0.55,
+              "mean_p": 0.5536
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.7713,
+              "rec_050": 0.5167,
+              "mean_p": 0.5289
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.4996,
+              "rec_050": 0.1186,
+              "mean_p": 0.1241
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.9839,
+              "rec_050": 0.96,
+              "mean_p": 0.96
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.8414,
+              "rec_050": 0.7333,
+              "mean_p": 0.7321
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.02125,
+          "roc_auc": 0.99586,
+          "tpr_at_5fpr": 0.9875,
+          "tpr_at_1fpr": 0.95,
+          "bal_acc_050": 0.96375,
+          "fake_rec_050": 0.9875,
+          "real_fpr_050": 0.06
+        }
+      },
+      "elapsed_s": 162.3
+    },
+    "commfor-vit-22m": {
+      "repo_or_path": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+      "params_m": 21.81,
+      "z4_mean_eer": 0.29784,
+      "z4_mean_auc": 0.76616,
+      "all5_mean_eer": 0.21873,
+      "all5_mean_auc": 0.83897,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.2055,
+          "roc_auc": 0.87662,
+          "tpr_at_5fpr": 0.557,
+          "tpr_at_1fpr": 0.365,
+          "bal_acc_050": 0.631,
+          "fake_rec_050": 0.262,
+          "real_fpr_050": 0.0,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.9031,
+              "rec_050": 0.2007,
+              "mean_p": 0.2067
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.6673,
+              "rec_050": 0.0308,
+              "mean_p": 0.0355
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.993,
+              "rec_050": 0.7536,
+              "mean_p": 0.7437
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.8911,
+              "rec_050": 0.0893,
+              "mean_p": 0.1424
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.9262,
+              "rec_050": 0.175,
+              "mean_p": 0.186
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.9403,
+              "rec_050": 0.3864,
+              "mean_p": 0.3916
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.9654,
+              "rec_050": 0.52,
+              "mean_p": 0.5045
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.9667,
+              "rec_050": 0.25,
+              "mean_p": 0.2694
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.8629,
+              "rec_050": 0.2,
+              "mean_p": 0.1902
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.7941,
+              "rec_050": 0.0556,
+              "mean_p": 0.0554
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.9962,
+              "rec_050": 0.8125,
+              "mean_p": 0.7953
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.9132,
+              "rec_050": 0.0769,
+              "mean_p": 0.1659
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.33688,
+          "roc_auc": 0.73333,
+          "tpr_at_5fpr": 0.34,
+          "tpr_at_1fpr": 0.17625,
+          "bal_acc_050": 0.59688,
+          "fake_rec_050": 0.21,
+          "real_fpr_050": 0.01625
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.2495,
+          "roc_auc": 0.81175,
+          "tpr_at_5fpr": 0.631,
+          "tpr_at_1fpr": 0.503,
+          "bal_acc_050": 0.7575,
+          "fake_rec_050": 0.53,
+          "real_fpr_050": 0.015,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.9945,
+              "rec_050": 0.95,
+              "mean_p": 0.938
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.595,
+              "rec_050": 0.05,
+              "mean_p": 0.0695
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.5095,
+              "rec_050": 0.066,
+              "mean_p": 0.0685
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.9936,
+              "rec_050": 0.8927,
+              "mean_p": 0.8913
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.9812,
+              "rec_050": 0.7761,
+              "mean_p": 0.7746
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.9915,
+              "rec_050": 0.75,
+              "mean_p": 0.7792
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.8273,
+              "rec_050": 0.3077,
+              "mean_p": 0.3781
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.9541,
+              "rec_050": 0.6364,
+              "mean_p": 0.6285
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.3995,
+          "roc_auc": 0.64294,
+          "tpr_at_5fpr": 0.193,
+          "tpr_at_1fpr": 0.069,
+          "bal_acc_050": 0.53479,
+          "fake_rec_050": 0.081,
+          "real_fpr_050": 0.01143,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.5788,
+              "rec_050": 0.0448,
+              "mean_p": 0.0565
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.4372,
+              "rec_050": 0.0,
+              "mean_p": 0.0077
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.8187,
+              "rec_050": 0.1964,
+              "mean_p": 0.2113
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.6156,
+              "rec_050": 0.03,
+              "mean_p": 0.0501
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.5456,
+              "rec_050": 0.0,
+              "mean_p": 0.015
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.8577,
+              "rec_050": 0.1772,
+              "mean_p": 0.2043
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.8492,
+              "rec_050": 0.2958,
+              "mean_p": 0.3221
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.6678,
+              "rec_050": 0.0286,
+              "mean_p": 0.0414
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.5435,
+              "rec_050": 0.0204,
+              "mean_p": 0.0314
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.4993,
+              "rec_050": 0.0263,
+              "mean_p": 0.0354
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.8332,
+              "rec_050": 0.25,
+              "mean_p": 0.2833
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.657,
+              "rec_050": 0.0,
+              "mean_p": 0.0262
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.5573,
+              "rec_050": 0.0,
+              "mean_p": 0.0099
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.7922,
+              "rec_050": 0.1333,
+              "mean_p": 0.1137
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.5831,
+              "rec_050": 0.0909,
+              "mean_p": 0.1303
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.0935,
+          "roc_auc": 0.97112,
+          "tpr_at_5fpr": 0.857,
+          "tpr_at_1fpr": 0.723,
+          "bal_acc_050": 0.8345,
+          "fake_rec_050": 0.674,
+          "real_fpr_050": 0.005,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 1.0,
+              "rec_050": 1.0,
+              "mean_p": 0.9992
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.9285,
+              "rec_050": 0.25,
+              "mean_p": 0.2577
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.9873,
+              "rec_050": 0.7333,
+              "mean_p": 0.7361
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.9388,
+              "rec_050": 0.3103,
+              "mean_p": 0.3362
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.9389,
+              "rec_050": 0.3182,
+              "mean_p": 0.355
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.9743,
+              "rec_050": 0.6167,
+              "mean_p": 0.625
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.9947,
+              "rec_050": 0.95,
+              "mean_p": 0.946
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.9998,
+              "rec_050": 0.9833,
+              "mean_p": 0.9872
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.9751,
+              "rec_050": 0.8,
+              "mean_p": 0.7852
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 1.0,
+              "rec_050": 1.0,
+              "mean_p": 0.9954
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.9845,
+              "rec_050": 0.7167,
+              "mean_p": 0.7035
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.9379,
+              "rec_050": 0.4915,
+              "mean_p": 0.4878
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.9995,
+              "rec_050": 0.98,
+              "mean_p": 0.9814
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.9343,
+              "rec_050": 0.2667,
+              "mean_p": 0.3148
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.0275,
+          "roc_auc": 0.99804,
+          "tpr_at_5fpr": 0.99,
+          "tpr_at_1fpr": 0.945,
+          "bal_acc_050": 0.93875,
+          "fake_rec_050": 0.8775,
+          "real_fpr_050": 0.0
+        }
+      },
+      "elapsed_s": 973.7
+    },
+    "ateeqq-siglip-93m": {
+      "repo_or_path": "Ateeqq/ai-vs-human-image-detector",
+      "params_m": 92.89,
+      "z4_mean_eer": 0.2323,
+      "z4_mean_auc": 0.84745,
+      "all5_mean_eer": 0.23461,
+      "all5_mean_auc": 0.83145,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.1705,
+          "roc_auc": 0.90576,
+          "tpr_at_5fpr": 0.671,
+          "tpr_at_1fpr": 0.432,
+          "bal_acc_050": 0.8295,
+          "fake_rec_050": 0.835,
+          "real_fpr_050": 0.176,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.9356,
+              "rec_050": 0.9145,
+              "mean_p": 0.91
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.8451,
+              "rec_050": 0.7026,
+              "mean_p": 0.7047
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.9812,
+              "rec_050": 0.9638,
+              "mean_p": 0.9638
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.862,
+              "rec_050": 0.7411,
+              "mean_p": 0.7424
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.8342,
+              "rec_050": 0.7375,
+              "mean_p": 0.7332
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.9673,
+              "rec_050": 0.9545,
+              "mean_p": 0.9544
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.9857,
+              "rec_050": 1.0,
+              "mean_p": 0.9998
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.8172,
+              "rec_050": 0.65,
+              "mean_p": 0.6599
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.9158,
+              "rec_050": 0.85,
+              "mean_p": 0.85
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.934,
+              "rec_050": 0.8889,
+              "mean_p": 0.8886
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.9328,
+              "rec_050": 0.8125,
+              "mean_p": 0.8143
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.9549,
+              "rec_050": 0.9231,
+              "mean_p": 0.9221
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.21875,
+          "roc_auc": 0.85936,
+          "tpr_at_5fpr": 0.4475,
+          "tpr_at_1fpr": 0.24125,
+          "bal_acc_050": 0.77937,
+          "fake_rec_050": 0.855,
+          "real_fpr_050": 0.29625
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.267,
+          "roc_auc": 0.81228,
+          "tpr_at_5fpr": 0.434,
+          "tpr_at_1fpr": 0.277,
+          "bal_acc_050": 0.7115,
+          "fake_rec_050": 0.518,
+          "real_fpr_050": 0.095,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.7872,
+              "rec_050": 0.445,
+              "mean_p": 0.4424
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.666,
+              "rec_050": 0.23,
+              "mean_p": 0.2256
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.951,
+              "rec_050": 0.8579,
+              "mean_p": 0.8562
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.9181,
+              "rec_050": 0.661,
+              "mean_p": 0.6544
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.8061,
+              "rec_050": 0.4851,
+              "mean_p": 0.4883
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.5569,
+              "rec_050": 0.0909,
+              "mean_p": 0.1017
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.7225,
+              "rec_050": 0.3846,
+              "mean_p": 0.3855
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.9305,
+              "rec_050": 0.8182,
+              "mean_p": 0.8143
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.27293,
+          "roc_auc": 0.8124,
+          "tpr_at_5fpr": 0.435,
+          "tpr_at_1fpr": 0.285,
+          "bal_acc_050": 0.72679,
+          "fake_rec_050": 0.725,
+          "real_fpr_050": 0.27143,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.9019,
+              "rec_050": 0.8881,
+              "mean_p": 0.8845
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.8299,
+              "rec_050": 0.7699,
+              "mean_p": 0.7628
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.7133,
+              "rec_050": 0.5625,
+              "mean_p": 0.5624
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.8757,
+              "rec_050": 0.84,
+              "mean_p": 0.8419
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.7902,
+              "rec_050": 0.7128,
+              "mean_p": 0.7135
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.565,
+              "rec_050": 0.1899,
+              "mean_p": 0.1985
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.9827,
+              "rec_050": 0.9859,
+              "mean_p": 0.9861
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.7588,
+              "rec_050": 0.6429,
+              "mean_p": 0.6417
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.9026,
+              "rec_050": 0.9184,
+              "mean_p": 0.9178
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.7504,
+              "rec_050": 0.6316,
+              "mean_p": 0.6333
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.6883,
+              "rec_050": 0.65,
+              "mean_p": 0.6459
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.9276,
+              "rec_050": 0.9375,
+              "mean_p": 0.9372
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.9159,
+              "rec_050": 0.8667,
+              "mean_p": 0.8527
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.713,
+              "rec_050": 0.6,
+              "mean_p": 0.5761
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.7255,
+              "rec_050": 0.7273,
+              "mean_p": 0.7268
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.426,
+          "roc_auc": 0.6148,
+          "tpr_at_5fpr": 0.18,
+          "tpr_at_1fpr": 0.076,
+          "bal_acc_050": 0.568,
+          "fake_rec_050": 0.627,
+          "real_fpr_050": 0.491,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.5567,
+              "rec_050": 0.6167,
+              "mean_p": 0.6125
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.5661,
+              "rec_050": 0.5583,
+              "mean_p": 0.5633
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.8142,
+              "rec_050": 0.8833,
+              "mean_p": 0.8833
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.7376,
+              "rec_050": 0.8161,
+              "mean_p": 0.818
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.6946,
+              "rec_050": 0.7424,
+              "mean_p": 0.7388
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.6508,
+              "rec_050": 0.6833,
+              "mean_p": 0.6774
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.2234,
+              "rec_050": 0.05,
+              "mean_p": 0.0461
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.5064,
+              "rec_050": 0.45,
+              "mean_p": 0.4509
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.919,
+              "rec_050": 0.9833,
+              "mean_p": 0.9843
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.4637,
+              "rec_050": 0.4,
+              "mean_p": 0.4036
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.4463,
+              "rec_050": 0.3833,
+              "mean_p": 0.3917
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.4655,
+              "rec_050": 0.3898,
+              "mean_p": 0.4116
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.748,
+              "rec_050": 0.88,
+              "mean_p": 0.8836
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.8248,
+              "rec_050": 0.8667,
+              "mean_p": 0.8665
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.0525,
+          "roc_auc": 0.98412,
+          "tpr_at_5fpr": 0.9475,
+          "tpr_at_1fpr": 0.785,
+          "bal_acc_050": 0.94,
+          "fake_rec_050": 0.9775,
+          "real_fpr_050": 0.0975
+        }
+      },
+      "elapsed_s": 106.5
+    },
+    "organika-sdxl-87m": {
+      "repo_or_path": "Organika/sdxl-detector",
+      "params_m": 86.75,
+      "z4_mean_eer": 0.36639,
+      "z4_mean_auc": 0.68054,
+      "all5_mean_eer": 0.31813,
+      "all5_mean_auc": 0.73799,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.3865,
+          "roc_auc": 0.65348,
+          "tpr_at_5fpr": 0.257,
+          "tpr_at_1fpr": 0.083,
+          "bal_acc_050": 0.633,
+          "fake_rec_050": 0.495,
+          "real_fpr_050": 0.229,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.574,
+              "rec_050": 0.3866,
+              "mean_p": 0.3885
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.3774,
+              "rec_050": 0.1487,
+              "mean_p": 0.1568
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.8557,
+              "rec_050": 0.7899,
+              "mean_p": 0.7934
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.7509,
+              "rec_050": 0.5536,
+              "mean_p": 0.556
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.8333,
+              "rec_050": 0.7625,
+              "mean_p": 0.7644
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.7481,
+              "rec_050": 0.5682,
+              "mean_p": 0.5804
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.8952,
+              "rec_050": 0.88,
+              "mean_p": 0.8599
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.6688,
+              "rec_050": 0.45,
+              "mean_p": 0.441
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.5926,
+              "rec_050": 0.4,
+              "mean_p": 0.3662
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.7407,
+              "rec_050": 0.5556,
+              "mean_p": 0.5377
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.6997,
+              "rec_050": 0.5,
+              "mean_p": 0.5181
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.7167,
+              "rec_050": 0.6154,
+              "mean_p": 0.6122
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.38625,
+          "roc_auc": 0.65038,
+          "tpr_at_5fpr": 0.115,
+          "tpr_at_1fpr": 0.01625,
+          "bal_acc_050": 0.61562,
+          "fake_rec_050": 0.65625,
+          "real_fpr_050": 0.425
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.2745,
+          "roc_auc": 0.79452,
+          "tpr_at_5fpr": 0.349,
+          "tpr_at_1fpr": 0.259,
+          "bal_acc_050": 0.696,
+          "fake_rec_050": 0.522,
+          "real_fpr_050": 0.13,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.9876,
+              "rec_050": 0.99,
+              "mean_p": 0.9851
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.758,
+              "rec_050": 0.405,
+              "mean_p": 0.4203
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.6918,
+              "rec_050": 0.2792,
+              "mean_p": 0.2743
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.6321,
+              "rec_050": 0.209,
+              "mean_p": 0.2048
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.9043,
+              "rec_050": 0.7388,
+              "mean_p": 0.7324
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.9082,
+              "rec_050": 0.75,
+              "mean_p": 0.7375
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.7547,
+              "rec_050": 0.3846,
+              "mean_p": 0.3975
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.7493,
+              "rec_050": 0.4091,
+              "mean_p": 0.4194
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.41829,
+          "roc_auc": 0.62377,
+          "tpr_at_5fpr": 0.108,
+          "tpr_at_1fpr": 0.049,
+          "bal_acc_050": 0.57493,
+          "fake_rec_050": 0.317,
+          "real_fpr_050": 0.16714,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.647,
+              "rec_050": 0.3284,
+              "mean_p": 0.3209
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.5686,
+              "rec_050": 0.1858,
+              "mean_p": 0.1912
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.8644,
+              "rec_050": 0.7321,
+              "mean_p": 0.7003
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.4531,
+              "rec_050": 0.13,
+              "mean_p": 0.1357
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.5556,
+              "rec_050": 0.2128,
+              "mean_p": 0.2203
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.3042,
+              "rec_050": 0.0127,
+              "mean_p": 0.0213
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.7175,
+              "rec_050": 0.4366,
+              "mean_p": 0.4373
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.6612,
+              "rec_050": 0.3,
+              "mean_p": 0.2926
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.6881,
+              "rec_050": 0.3469,
+              "mean_p": 0.3405
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.768,
+              "rec_050": 0.5526,
+              "mean_p": 0.532
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.7813,
+              "rec_050": 0.6,
+              "mean_p": 0.5538
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.7442,
+              "rec_050": 0.625,
+              "mean_p": 0.5307
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.5712,
+              "rec_050": 0.1333,
+              "mean_p": 0.1761
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.5012,
+              "rec_050": 0.1333,
+              "mean_p": 0.1134
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.7012,
+              "rec_050": 0.3636,
+              "mean_p": 0.3716
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.272,
+          "roc_auc": 0.80015,
+          "tpr_at_5fpr": 0.366,
+          "tpr_at_1fpr": 0.119,
+          "bal_acc_050": 0.7335,
+          "fake_rec_050": 0.71,
+          "real_fpr_050": 0.243,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.8153,
+              "rec_050": 0.7167,
+              "mean_p": 0.7182
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.8669,
+              "rec_050": 0.8083,
+              "mean_p": 0.8064
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.9033,
+              "rec_050": 0.875,
+              "mean_p": 0.8733
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.8681,
+              "rec_050": 0.8391,
+              "mean_p": 0.8247
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.8838,
+              "rec_050": 0.803,
+              "mean_p": 0.82
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.8481,
+              "rec_050": 0.8,
+              "mean_p": 0.7754
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.3425,
+              "rec_050": 0.15,
+              "mean_p": 0.1507
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.8179,
+              "rec_050": 0.7,
+              "mean_p": 0.7096
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.8444,
+              "rec_050": 0.7333,
+              "mean_p": 0.7323
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.9472,
+              "rec_050": 0.9667,
+              "mean_p": 0.955
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.6304,
+              "rec_050": 0.3333,
+              "mean_p": 0.3412
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.4467,
+              "rec_050": 0.2034,
+              "mean_p": 0.2172
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.9661,
+              "rec_050": 0.98,
+              "mean_p": 0.9791
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.8436,
+              "rec_050": 0.7333,
+              "mean_p": 0.7153
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.17125,
+          "roc_auc": 0.90567,
+          "tpr_at_5fpr": 0.4875,
+          "tpr_at_1fpr": 0.15,
+          "bal_acc_050": 0.81375,
+          "fake_rec_050": 0.7675,
+          "real_fpr_050": 0.14
+        }
+      },
+      "elapsed_s": 133.1
+    },
+    "umm-maybe-86m": {
+      "repo_or_path": "umm-maybe/AI-image-detector",
+      "params_m": 86.75,
+      "z4_mean_eer": 0.37755,
+      "z4_mean_auc": 0.66712,
+      "all5_mean_eer": 0.38203,
+      "all5_mean_auc": 0.66226,
+      "suites": {
+        "ood_openfake_core": {
+          "n": 2000,
+          "eer": 0.414,
+          "roc_auc": 0.62754,
+          "tpr_at_5fpr": 0.236,
+          "tpr_at_1fpr": 0.093,
+          "bal_acc_050": 0.615,
+          "fake_rec_050": 0.395,
+          "real_fpr_050": 0.165,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 269,
+              "auc": 0.7479,
+              "rec_050": 0.5576,
+              "mean_p": 0.5358
+            },
+            "flux.2-klein-9b": {
+              "n": 195,
+              "auc": 0.6218,
+              "rec_050": 0.3436,
+              "mean_p": 0.3895
+            },
+            "illustrious": {
+              "n": 138,
+              "auc": 0.3765,
+              "rec_050": 0.1739,
+              "mean_p": 0.2181
+            },
+            "gpt-image-1.5": {
+              "n": 112,
+              "auc": 0.7534,
+              "rec_050": 0.5714,
+              "mean_p": 0.5661
+            },
+            "midjourney-7": {
+              "n": 80,
+              "auc": 0.4973,
+              "rec_050": 0.125,
+              "mean_p": 0.2549
+            },
+            "veo-3": {
+              "n": 44,
+              "auc": 0.696,
+              "rec_050": 0.5227,
+              "mean_p": 0.511
+            },
+            "wan-video-2.5": {
+              "n": 25,
+              "auc": 0.583,
+              "rec_050": 0.32,
+              "mean_p": 0.3529
+            },
+            "recraft-v3": {
+              "n": 20,
+              "auc": 0.6184,
+              "rec_050": 0.35,
+              "mean_p": 0.4159
+            },
+            "ernie-image-turbo": {
+              "n": 20,
+              "auc": 0.6353,
+              "rec_050": 0.5,
+              "mean_p": 0.501
+            },
+            "gpt-image-2": {
+              "n": 18,
+              "auc": 0.5791,
+              "rec_050": 0.2222,
+              "mean_p": 0.3259
+            },
+            "lumina-17-2-25": {
+              "n": 16,
+              "auc": 0.6683,
+              "rec_050": 0.4375,
+              "mean_p": 0.4854
+            },
+            "sora-2": {
+              "n": 13,
+              "auc": 0.7277,
+              "rec_050": 0.6154,
+              "mean_p": 0.5076
+            }
+          }
+        },
+        "ood_openfake_reddit": {
+          "n": 1600,
+          "eer": 0.3175,
+          "roc_auc": 0.74028,
+          "tpr_at_5fpr": 0.32625,
+          "tpr_at_1fpr": 0.1625,
+          "bal_acc_050": 0.67375,
+          "fake_rec_050": 0.50375,
+          "real_fpr_050": 0.15625
+        },
+        "ood_synthbuster": {
+          "n": 1200,
+          "eer": 0.3875,
+          "roc_auc": 0.65204,
+          "tpr_at_5fpr": 0.197,
+          "tpr_at_1fpr": 0.049,
+          "bal_acc_050": 0.5825,
+          "fake_rec_050": 0.275,
+          "real_fpr_050": 0.11,
+          "by_generator": {
+            "stable-diffusion-xl": {
+              "n": 200,
+              "auc": 0.5568,
+              "rec_050": 0.125,
+              "mean_p": 0.2178
+            },
+            "imagen3": {
+              "n": 200,
+              "auc": 0.5223,
+              "rec_050": 0.095,
+              "mean_p": 0.1887
+            },
+            "FLUX.1-dev": {
+              "n": 197,
+              "auc": 0.7531,
+              "rec_050": 0.3655,
+              "mean_p": 0.4068
+            },
+            "glide": {
+              "n": 177,
+              "auc": 0.8812,
+              "rec_050": 0.6836,
+              "mean_p": 0.6283
+            },
+            "midjourney-v5": {
+              "n": 134,
+              "auc": 0.5443,
+              "rec_050": 0.1418,
+              "mean_p": 0.2213
+            },
+            "stable-diffusion-2": {
+              "n": 44,
+              "auc": 0.6396,
+              "rec_050": 0.1818,
+              "mean_p": 0.2681
+            },
+            "SD3-medium": {
+              "n": 26,
+              "auc": 0.6964,
+              "rec_050": 0.3846,
+              "mean_p": 0.3853
+            },
+            "FLUX.1-schnell": {
+              "n": 22,
+              "auc": 0.5774,
+              "rec_050": 0.0455,
+              "mean_p": 0.1928
+            }
+          }
+        },
+        "ood_social_recompressed": {
+          "n": 1700,
+          "eer": 0.39121,
+          "roc_auc": 0.6486,
+          "tpr_at_5fpr": 0.198,
+          "tpr_at_1fpr": 0.063,
+          "bal_acc_050": 0.61193,
+          "fake_rec_050": 0.601,
+          "real_fpr_050": 0.37714,
+          "by_generator": {
+            "z-image-turbo": {
+              "n": 134,
+              "auc": 0.7624,
+              "rec_050": 0.7388,
+              "mean_p": 0.6996
+            },
+            "flux.2-klein-9b": {
+              "n": 113,
+              "auc": 0.653,
+              "rec_050": 0.5841,
+              "mean_p": 0.5801
+            },
+            "stable-diffusion-xl": {
+              "n": 112,
+              "auc": 0.5389,
+              "rec_050": 0.4821,
+              "mean_p": 0.4592
+            },
+            "FLUX.1-dev": {
+              "n": 100,
+              "auc": 0.666,
+              "rec_050": 0.66,
+              "mean_p": 0.5815
+            },
+            "imagen3": {
+              "n": 94,
+              "auc": 0.5325,
+              "rec_050": 0.4043,
+              "mean_p": 0.4488
+            },
+            "glide": {
+              "n": 79,
+              "auc": 0.7747,
+              "rec_050": 0.7595,
+              "mean_p": 0.7041
+            },
+            "illustrious": {
+              "n": 71,
+              "auc": 0.5475,
+              "rec_050": 0.4648,
+              "mean_p": 0.4785
+            },
+            "midjourney-v5": {
+              "n": 70,
+              "auc": 0.5598,
+              "rec_050": 0.4857,
+              "mean_p": 0.4797
+            },
+            "gpt-image-1.5": {
+              "n": 49,
+              "auc": 0.8249,
+              "rec_050": 0.8163,
+              "mean_p": 0.7725
+            },
+            "midjourney-7": {
+              "n": 38,
+              "auc": 0.5838,
+              "rec_050": 0.5,
+              "mean_p": 0.4991
+            },
+            "stable-diffusion-2": {
+              "n": 20,
+              "auc": 0.5451,
+              "rec_050": 0.45,
+              "mean_p": 0.468
+            },
+            "wan-video-2.5": {
+              "n": 16,
+              "auc": 0.5245,
+              "rec_050": 0.5,
+              "mean_p": 0.4344
+            },
+            "veo-3": {
+              "n": 15,
+              "auc": 0.7836,
+              "rec_050": 0.8,
+              "mean_p": 0.7241
+            },
+            "SD3-medium": {
+              "n": 15,
+              "auc": 0.7123,
+              "rec_050": 0.7333,
+              "mean_p": 0.6381
+            },
+            "recraft-v3": {
+              "n": 11,
+              "auc": 0.6349,
+              "rec_050": 0.5455,
+              "mean_p": 0.5696
+            }
+          }
+        },
+        "eval_commfor_comp": {
+          "n": 2000,
+          "eer": 0.432,
+          "roc_auc": 0.58548,
+          "tpr_at_5fpr": 0.067,
+          "tpr_at_1fpr": 0.005,
+          "bal_acc_050": 0.5445,
+          "fake_rec_050": 0.257,
+          "real_fpr_050": 0.168,
+          "by_generator": {
+            "DeciDiffusionV2": {
+              "n": 120,
+              "auc": 0.7269,
+              "rec_050": 0.4833,
+              "mean_p": 0.4756
+            },
+            "IdeogramV2": {
+              "n": 120,
+              "auc": 0.518,
+              "rec_050": 0.1333,
+              "mean_p": 0.2334
+            },
+            "MidjourneyV5_2": {
+              "n": 120,
+              "auc": 0.5482,
+              "rec_050": 0.2083,
+              "mean_p": 0.2694
+            },
+            "MidjourneyV6_1": {
+              "n": 87,
+              "auc": 0.5539,
+              "rec_050": 0.2069,
+              "mean_p": 0.2836
+            },
+            "IdeogramV1": {
+              "n": 66,
+              "auc": 0.5375,
+              "rec_050": 0.1515,
+              "mean_p": 0.2489
+            },
+            "Firefly_Image2": {
+              "n": 60,
+              "auc": 0.4299,
+              "rec_050": 0.1167,
+              "mean_p": 0.1807
+            },
+            "DFGAN": {
+              "n": 60,
+              "auc": 0.7244,
+              "rec_050": 0.4833,
+              "mean_p": 0.5014
+            },
+            "LCM_lora_ssd1b": {
+              "n": 60,
+              "auc": 0.6341,
+              "rec_050": 0.2833,
+              "mean_p": 0.3414
+            },
+            "FLUX-dev": {
+              "n": 60,
+              "auc": 0.6636,
+              "rec_050": 0.4,
+              "mean_p": 0.4218
+            },
+            "LCM_lora_sdxl": {
+              "n": 60,
+              "auc": 0.5844,
+              "rec_050": 0.1833,
+              "mean_p": 0.2791
+            },
+            "Dalle2": {
+              "n": 60,
+              "auc": 0.4753,
+              "rec_050": 0.1,
+              "mean_p": 0.2025
+            },
+            "Hourglass": {
+              "n": 59,
+              "auc": 0.7597,
+              "rec_050": 0.4915,
+              "mean_p": 0.5043
+            },
+            "LCM_lora_sdv15": {
+              "n": 50,
+              "auc": 0.4512,
+              "rec_050": 0.08,
+              "mean_p": 0.1835
+            },
+            "Firefly_Image3": {
+              "n": 15,
+              "auc": 0.4577,
+              "rec_050": 0.1333,
+              "mean_p": 0.2063
+            }
+          }
+        },
+        "ood_shuttle3_2026": {
+          "n": 800,
+          "eer": 0.35,
+          "roc_auc": 0.7196,
+          "tpr_at_5fpr": 0.26,
+          "tpr_at_1fpr": 0.0975,
+          "bal_acc_050": 0.66375,
+          "fake_rec_050": 0.5625,
+          "real_fpr_050": 0.235
+        }
+      },
+      "elapsed_s": 133.3
+    }
+  },
+  "int8_full_ood_eval": {}
+}
