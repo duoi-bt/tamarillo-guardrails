@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tamarillo-guardrails"
-version = "0.3.0"
+version = "0.3.1"
 description = "Apache-2.0, zero-trust_remote_code drop-in adapters and reproducible training recipes for Tamarillo AI agent security, forensics, RAG groundedness, and observability models."
 readme = "README.md"
 license = { text = "Apache-2.0" }

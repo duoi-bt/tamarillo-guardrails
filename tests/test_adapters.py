@@ -58,10 +58,20 @@ def test_decode_nli_entailment() -> None:
 
 
 def test_decode_binary_forensics_and_audio_norm() -> None:
-    res = decode_binary_forensics(np.array([-1.5, 2.5]), pos_label="spoof", neg_label="bonafide")
-    assert res.is_synthetic is True
-    assert res.label == "spoof"
-    assert res.synthetic_prob > 0.95
+    # Voice deepfake & AI image forensics use pos_idx=0 (0: fake/artificial, 1: real/human)
+    res_voice = decode_binary_forensics(np.array([2.5, -1.5]), pos_label="fake", neg_label="real", pos_idx=0)
+    assert res_voice.is_synthetic is True
+    assert res_voice.label == "fake"
+    assert res_voice.synthetic_prob > 0.95
+
+    res_img = decode_binary_forensics(np.array([-2.0, 2.0]), pos_label="artificial", neg_label="human", pos_idx=0)
+    assert res_img.is_synthetic is False
+    assert res_img.label == "human"
+
+    # AI text forensics uses pos_idx=1 (0: human, 1: ai_generated)
+    res_txt = decode_binary_forensics(np.array([-1.5, 2.5]), pos_label="ai_generated", neg_label="human", pos_idx=1)
+    assert res_txt.is_synthetic is True
+    assert res_txt.label == "ai_generated"
 
     wav = np.linspace(-1.0, 1.0, 80000, dtype=np.float32)
     norm = normalize_waveform_16k(wav, max_samples=64000)

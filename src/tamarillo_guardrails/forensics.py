@@ -168,7 +168,8 @@ class AIImageForensicsGuard:
     def detect(self, image: Any, threshold: float = 0.50) -> ForensicsResult:
         pixel_values = preprocess_image_rgb(image, size=self.image_size)
         logits = self.session.run(None, {self.input_name: pixel_values})[0][0]
-        return decode_binary_forensics(logits, "ai_generated", "real", 1.0, threshold)
+        # Tamarillo/ai-image-forensics-guard-* uses id2label={0: "artificial", 1: "human"}
+        return decode_binary_forensics(logits, "artificial", "human", 1.0, threshold, pos_idx=0)
 
 
 class VoiceDeepfakeGuard:
@@ -193,4 +194,5 @@ class VoiceDeepfakeGuard:
     def detect(self, waveform_16k: np.ndarray, threshold: float = 0.50) -> ForensicsResult:
         arr = normalize_waveform_16k(waveform_16k)
         logits = self.session.run(None, {self.input_name: arr})[0][0]
-        return decode_binary_forensics(logits, "spoof", "bonafide", 1.0, threshold)
+        # Tamarillo/voice-deepfake-guard-* uses id2label={0: "fake", 1: "real"}
+        return decode_binary_forensics(logits, "fake", "real", 1.0, threshold, pos_idx=0)
