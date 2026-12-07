@@ -1,0 +1,35 @@
+nlp_engine_name: transformers
+models:
+  - lang_code: en
+    model_name:
+      spacy: en_core_web_sm
+      transformers: Tamarillo/pii-secrets-guard-tiny-en
+
+ner_model_configuration:
+  labels_to_ignore:
+    - O
+  aggregation_strategy: simple
+  stride: 16
+  alignment_mode: expand
+  model_to_presidio_entity_mapping:
+    PERSON: PERSON
+    EMAIL_ADDRESS: EMAIL_ADDRESS
+    PHONE_NUMBER: PHONE_NUMBER
+    STREET_ADDRESS: LOCATION
+    POSTAL_CODE: LOCATION
+    DATE_OF_BIRTH: DATE_TIME
+    SSN: US_SSN
+    GOVERNMENT_ID: US_SSN
+    PASSPORT: US_PASSPORT
+    DRIVER_LICENSE: US_DRIVER_LICENSE
+    CREDIT_CARD: CREDIT_CARD
+    IBAN_CODE: IBAN_CODE
+    BANK_ACCOUNT: US_BANK_NUMBER
+    MEDICAL_ID: MEDICAL_LICENSE
+    USERNAME: PERSON
+    IP_ADDRESS: IP_ADDRESS
+    PASSWORD: SECRET_PASSWORD
+    API_KEY: SECRET_API_KEY
+    AUTH_TOKEN: SECRET_AUTH_TOKEN
+    DATABASE_URI: SECRET_DATABASE_URI
+    PRIVATE_KEY: SECRET_PRIVATE_KEY

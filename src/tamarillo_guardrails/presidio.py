@@ -1,15 +1,17 @@
 """
-Drop-in Microsoft Presidio Recognizer for Tamarillo/pii-secrets-guard-{tiny-en,small,base}.
+Drop-in Microsoft Presidio integration for Tamarillo/pii-secrets-guard-{tiny-en,small,base}.
 
-Advantages over legacy Presidio NER defaults:
-  - Apache-2.0 license (100% commercially clean; zero ai4privacy / CC-BY-NC-ND taint)
+Features:
+  - Apache-2.0 license (commercially permissive)
   - Native 8,192-token context (single-pass redaction on long logs, transcripts, and agent tool outputs)
-  - Detects 21 canonical PII, PHI, AND developer/agent secrets (API_KEY, AUTH_TOKEN, DATABASE_URI, PRIVATE_KEY, PASSWORD)
-  - Supports both PyTorch (`transformers`) and CPU ONNX (`onnxruntime`)
+  - Detects 21 canonical PII, PHI, and developer/agent secrets
+    (API_KEY, AUTH_TOKEN, DATABASE_URI, PRIVATE_KEY, PASSWORD)
+  - Ready-to-use Presidio `TransformersNlpEngine` configuration (`build_transformers_nlp_engine_config`)
+    and custom `TamarilloPiiSecretsRecognizer` (`EntityRecognizer`).
 
-Usage:
+Usage (Option 1 — Custom EntityRecognizer):
     from presidio_analyzer import AnalyzerEngine
-    from presidio_tamarillo import TamarilloPiiSecretsRecognizer
+    from tamarillo_guardrails.presidio import TamarilloPiiSecretsRecognizer
 
     analyzer = AnalyzerEngine()
     analyzer.registry.add_recognizer(
@@ -19,16 +21,30 @@ Usage:
         text="Contact Elena at elena@acme.io with key sk-proj-AbCdEf1234567890",
         language="en",
     )
+
+Usage (Option 2 — Native Presidio TransformersNlpEngine):
+    from presidio_analyzer import AnalyzerEngine
+    from presidio_analyzer.nlp_engine import NlpEngineProvider
+    from tamarillo_guardrails.presidio import build_transformers_nlp_engine_config
+
+    cfg = build_transformers_nlp_engine_config("Tamarillo/pii-secrets-guard-tiny-en")
+    nlp_engine = NlpEngineProvider(nlp_configuration=cfg).create_engine()
+    analyzer = AnalyzerEngine(nlp_engine=nlp_engine, supported_languages=["en"])
 """
+
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
-from presidio_analyzer import EntityRecognizer, RecognizerResult
-from presidio_analyzer.nlp_engine import NlpArtifacts
-from transformers import AutoModelForTokenClassification, AutoTokenizer, pipeline
+try:
+    from presidio_analyzer import EntityRecognizer, RecognizerResult
+    from presidio_analyzer.nlp_engine import NlpArtifacts
+except ImportError:  # pragma: no cover - allows importing config helpers without presidio installed
+    EntityRecognizer = object  # type: ignore[misc,assignment]
+    RecognizerResult = Any  # type: ignore[misc,assignment]
+    NlpArtifacts = Any  # type: ignore[misc,assignment]
 
-TAMARILLO_TO_PRESIDIO = {
+TAMARILLO_TO_PRESIDIO: Dict[str, str] = {
     "PERSON": "PERSON",
     "EMAIL_ADDRESS": "EMAIL_ADDRESS",
     "PHONE_NUMBER": "PHONE_NUMBER",
@@ -53,6 +69,38 @@ TAMARILLO_TO_PRESIDIO = {
 }
 
 
+def build_transformers_nlp_engine_config(
+    model_id: str = "Tamarillo/pii-secrets-guard-tiny-en",
+    lang_code: str = "en",
+    spacy_model: str = "en_core_web_sm",
+    entity_mapping: Optional[Dict[str, str]] = None,
+    aggregation_strategy: str = "simple",
+    alignment_mode: str = "expand",
+    stride: int = 16,
+) -> Dict[str, Any]:
+    """Return a Presidio `NlpEngineProvider(nlp_configuration=...)` dict for `TransformersNlpEngine`."""
+    mapping = dict(entity_mapping or TAMARILLO_TO_PRESIDIO)
+    return {
+        "nlp_engine_name": "transformers",
+        "models": [
+            {
+                "lang_code": lang_code,
+                "model_name": {
+                    "spacy": spacy_model,
+                    "transformers": model_id,
+                },
+            }
+        ],
+        "ner_model_configuration": {
+            "labels_to_ignore": ["O"],
+            "aggregation_strategy": aggregation_strategy,
+            "stride": stride,
+            "alignment_mode": alignment_mode,
+            "model_to_presidio_entity_mapping": mapping,
+        },
+    }
+
+
 class TamarilloPiiSecretsRecognizer(EntityRecognizer):
     """Presidio EntityRecognizer backed by Tamarillo/pii-secrets-guard (Apache-2.0, 8K context)."""
 
@@ -62,7 +110,7 @@ class TamarilloPiiSecretsRecognizer(EntityRecognizer):
         supported_language: str = "en",
         min_score: float = 0.50,
         device: int = -1,
-        entity_mapping: Optional[dict[str, str]] = None,
+        entity_mapping: Optional[Dict[str, str]] = None,
     ) -> None:
         self.model_id = model_id
         self.min_score = min_score
@@ -76,6 +124,8 @@ class TamarilloPiiSecretsRecognizer(EntityRecognizer):
         )
 
     def load(self) -> None:
+        from transformers import AutoModelForTokenClassification, AutoTokenizer, pipeline
+
         tok = AutoTokenizer.from_pretrained(self.model_id, use_fast=True)
         mod = AutoModelForTokenClassification.from_pretrained(self.model_id)
         self._pipe = pipeline(
