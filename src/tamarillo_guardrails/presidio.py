@@ -157,11 +157,19 @@ class TamarilloPiiSecretsRecognizer(EntityRecognizer):
             mapped = self.entity_mapping.get(src_ent)
             if not mapped or mapped not in allowed:
                 continue
+            start = max(0, int(item["start"]))
+            end = min(len(text), int(item["end"]))
+            while start < end and text[start].isspace():
+                start += 1
+            while end > start and text[end - 1].isspace():
+                end -= 1
+            if start >= end:
+                continue
             out.append(
                 RecognizerResult(
                     entity_type=mapped,
-                    start=int(item["start"]),
-                    end=int(item["end"]),
+                    start=start,
+                    end=end,
                     score=score,
                 )
             )

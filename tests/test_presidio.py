@@ -70,12 +70,26 @@ def test_recognizer_filters_by_score_and_entities():
     ]
     assert rec.analyze("", entities=["EMAIL_ADDRESS"]) == []
 
-    all_hits = rec.analyze("dummy text", entities=[])
+    all_hits = rec.analyze("x" * 60, entities=[])
     assert [(r.entity_type, r.start, r.end) for r in all_hits] == [
         ("EMAIL_ADDRESS", 10, 25),
         ("SECRET_API_KEY", 30, 50),
     ]
 
-    only_secrets = rec.analyze("dummy text", entities=["SECRET_API_KEY"])
+    only_secrets = rec.analyze("x" * 60, entities=["SECRET_API_KEY"])
     assert len(only_secrets) == 1
     assert only_secrets[0].entity_type == "SECRET_API_KEY"
+
+
+def test_recognizer_trims_bpe_leading_whitespace():
+    text = "Contact Elena Vargas at elena@acme.io"
+    rec = TamarilloPiiSecretsRecognizer(min_score=0.50)
+    rec._pipe = lambda _t: [
+        {"entity_group": "PERSON", "start": 7, "end": 20, "score": 0.97},
+        {"entity_group": "EMAIL_ADDRESS", "start": 23, "end": 37, "score": 0.98},
+    ]
+    hits = rec.analyze(text, entities=[])
+    assert [(h.entity_type, text[h.start:h.end]) for h in hits] == [
+        ("PERSON", "Elena Vargas"),
+        ("EMAIL_ADDRESS", "elena@acme.io"),
+    ]
