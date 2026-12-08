@@ -12,6 +12,7 @@ from .forensics import (
 )
 from .groundedness import GroundednessGuard, GroundednessResult, HallucinatedSpan, topk_lme_score
 from .injection_span import InjectionSpan, InjectionSpanGuard, SanitizeResult, extract_injection_spans
+from .phishing import PhishingGuard, PhishingResult, decode_phishing_logits
 from .prompt_compressor import TamarilloPromptCompressor
 from .prompt_router import ComplexityRouteResult, PromptComplexityRouter, decode_complexity_logits
 from .refusal import RefusalGuard, RefusalResult, decode_refusal_logits
@@ -29,6 +30,8 @@ __all__ = [
     "HallucinatedSpan",
     "InjectionSpan",
     "InjectionSpanGuard",
+    "PhishingGuard",
+    "PhishingResult",
     "PolicyScore",
     "PromptComplexityRouter",
     "RefusalGuard",
@@ -42,6 +45,7 @@ __all__ = [
     "decode_complexity_logits",
     "decode_factcheck_logits",
     "decode_nli_entailment",
+    "decode_phishing_logits",
     "decode_refusal_logits",
     "extract_injection_spans",
     "normalize_waveform_16k",

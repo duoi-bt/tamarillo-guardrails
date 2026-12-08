@@ -2,8 +2,8 @@
 
 **Apache-2.0, zero-`trust_remote_code`, parity-verified ONNX models, drop-in adapters, and reproducible training recipes for AI agent security, forensics, RAG groundedness, and runtime observability.**
 
-- **Hugging Face Organization:** [`huggingface.co/Tamarillo`](https://huggingface.co/Tamarillo) (**40 open models across 14 families [12 v2 LIVE] · 14 open Apache-2.0 datasets · 15 live browser WASM Spaces · 4 curated collections**)
-- **Live Browser Demo Suite:** [`Tamarillo/agent-guardrails-suite`](https://huggingface.co/spaces/Tamarillo/agent-guardrails-suite) · [`Tamarillo/groundedness-guard-demo`](https://huggingface.co/spaces/Tamarillo/groundedness-guard-demo) · [`Tamarillo/prompt-compressor-demo`](https://huggingface.co/spaces/Tamarillo/prompt-compressor-demo) · [`Tamarillo/factcheck-gate-guard-demo`](https://huggingface.co/spaces/Tamarillo/factcheck-gate-guard-demo) · [`Tamarillo/voice-deepfake-guard-demo`](https://huggingface.co/spaces/Tamarillo/voice-deepfake-guard-demo) · [`Tamarillo/multimodal-forensics-suite`](https://huggingface.co/spaces/Tamarillo/multimodal-forensics-suite) · [`Tamarillo/ai-image-forensics-guard-demo`](https://huggingface.co/spaces/Tamarillo/ai-image-forensics-guard-demo)
+- **Hugging Face Organization:** [`huggingface.co/Tamarillo`](https://huggingface.co/Tamarillo) (**42 open models across 15 families · 16 open Apache-2.0 datasets · 17 live browser WASM Spaces · 4 curated collections**)
+- **Live Browser Demo Suite:** [`Tamarillo/agent-guardrails-suite`](https://huggingface.co/spaces/Tamarillo/agent-guardrails-suite) · [`Tamarillo/phishing-guard-demo`](https://huggingface.co/spaces/Tamarillo/phishing-guard-demo) · [`Tamarillo/groundedness-guard-demo`](https://huggingface.co/spaces/Tamarillo/groundedness-guard-demo) · [`Tamarillo/prompt-compressor-demo`](https://huggingface.co/spaces/Tamarillo/prompt-compressor-demo) · [`Tamarillo/factcheck-gate-guard-demo`](https://huggingface.co/spaces/Tamarillo/factcheck-gate-guard-demo) · [`Tamarillo/voice-deepfake-guard-demo`](https://huggingface.co/spaces/Tamarillo/voice-deepfake-guard-demo) · [`Tamarillo/multimodal-forensics-suite`](https://huggingface.co/spaces/Tamarillo/multimodal-forensics-suite) · [`Tamarillo/ai-image-forensics-guard-demo`](https://huggingface.co/spaces/Tamarillo/ai-image-forensics-guard-demo)
 
 ---
 
@@ -70,6 +70,7 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 
 | Adapter | File | What It Solves |
 |---|---|---|
+| **Unified Phishing, URL & AgentPhishing Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/phishing.py`](src/tamarillo_guardrails/phishing.py) | 8K-context binary drop-in (`Tamarillo/phishing-guard-{tiny-en,small}`) with per-modality `calibration.json` (`email`, `url`, `agent_tool_output`) |
 | **Prompt Complexity Router (PyTorch / ONNX)** | [`src/tamarillo_guardrails/prompt_router.py`](src/tamarillo_guardrails/prompt_router.py) | Calibrated `EASY`/`MEDIUM`/`HARD` LLM router (`Tamarillo/prompt-complexity-router` v2) with `route_model()` helper |
 | **Fact-Check Claim Gate (PyTorch / ONNX)** | [`src/tamarillo_guardrails/factcheck_gate.py`](src/tamarillo_guardrails/factcheck_gate.py) | Calibrated `FACTCHECK_NEEDED` routing gate (`Tamarillo/factcheck-gate-guard` v2; 0.42%–0.83% code/math FPR) |
 | **Zero-Shot Policy NLI Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/zeroshot_policy.py`](src/tamarillo_guardrails/zeroshot_policy.py) | 1-line drop-in multi-policy classifier (`Tamarillo/zeroshot-policy-guard` v2) |
@@ -84,14 +85,14 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 
 ---
 
-## Full Model Portfolio (`huggingface.co/Tamarillo` — 40 Models, 14 Families, 14 Open Datasets)
+## Full Model Portfolio (`huggingface.co/Tamarillo` — 42 Models, 15 Families, 16 Open Datasets)
 
 1. **Prompt Complexity Router (v2):** `Tamarillo/prompt-complexity-router-{tiny-en,small,base}` + [`Tamarillo/prompt-routing-complexity-2026`](https://huggingface.co/datasets/Tamarillo/prompt-routing-complexity-2026)
 2. **PII & Developer Secrets Guard (v2):** `Tamarillo/pii-secrets-guard-{tiny-en,small,base}` + [`Tamarillo/agent-pii-secrets-2026`](https://huggingface.co/datasets/Tamarillo/agent-pii-secrets-2026)
 3. **AI Image Forensics Guard (v2.1 `tiny` `#1 <=30M` + v2 `small`/`base`):** `Tamarillo/ai-image-forensics-guard-{tiny,small,base}` + [`Tamarillo/ai-image-forensics-bfree-2026`](https://huggingface.co/datasets/Tamarillo/ai-image-forensics-bfree-2026) + [`Tamarillo/dit-image-forensics-2026`](https://huggingface.co/datasets/Tamarillo/dit-image-forensics-2026)
 4. **AI Text Forensics Guard (v2):** `Tamarillo/ai-text-forensics-guard-{tiny-en,small-en,base-en}` + [`Tamarillo/ai-text-forensics-2026`](https://huggingface.co/datasets/Tamarillo/ai-text-forensics-2026)
 5. **Zero-Shot Policy NLI Guard (v2):** `Tamarillo/zeroshot-policy-guard-{tiny-en,small,base}` + [`Tamarillo/multilingual-zeroshot-policy-2026`](https://huggingface.co/datasets/Tamarillo/multilingual-zeroshot-policy-2026)
-6. **Prompt Injection Span Guard (v2):** `Tamarillo/injection-span-guard-{tiny-en,small,base}`
+6. **Prompt Injection Span Guard (v2):** `Tamarillo/injection-span-guard-{tiny-en,small,base}` + [`Tamarillo/agent-injection-spans-2026`](https://huggingface.co/datasets/Tamarillo/agent-injection-spans-2026)
 7. **Response Safety Guard (v2):** `Tamarillo/response-safety-guard-{tiny-en,small,base}` + [`Tamarillo/agent-response-safety-2026`](https://huggingface.co/datasets/Tamarillo/agent-response-safety-2026)
 8. **RAG Groundedness Guard (v2):** `Tamarillo/groundedness-guard-{tiny-en,small,base}`
 9. **Toxicity & Safety Guard (v2):** `Tamarillo/toxicity-safety-guard-{tiny-en,small,base}` + [`Tamarillo/multilingual-toxicity-benign-edgy-2026`](https://huggingface.co/datasets/Tamarillo/multilingual-toxicity-benign-edgy-2026)
@@ -100,10 +101,11 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 12. **Extractive Prompt Compressor (v2):** `Tamarillo/prompt-compressor-{tiny-en,small}` + [`Tamarillo/prompt-compression-corpus-2026`](https://huggingface.co/datasets/Tamarillo/prompt-compression-corpus-2026) v2
 13. **Gibberish / Noise Guard:** `Tamarillo/gibberish-noise-guard-{tiny-en,small-en,small}` + [`Tamarillo/gibberish-noise-adversarial-2026`](https://huggingface.co/datasets/Tamarillo/gibberish-noise-adversarial-2026) (`#1` OOD3 AUC `0.8979`, `0.0%` code FPR)
 14. **Refusal vs. Compliance Guard (`NVIDIA/garak` Drop-In):** `Tamarillo/refusal-guard-{tiny-en,small}` + [`Tamarillo/refusal-compliance-corpus-2026`](https://huggingface.co/datasets/Tamarillo/refusal-compliance-corpus-2026) + [`Tamarillo/refusal-capability-agent-2026`](https://huggingface.co/datasets/Tamarillo/refusal-capability-agent-2026) (`#1` `WildGuardTest-EN` `0.873`, `WildGuardTest-JP` `0.865`, `Phi-4-mini` Disclaimer & 2K Agent Trace `0.967`)
+15. **Unified Phishing, URL & AgentPhishing Guard:** [`Tamarillo/phishing-guard-tiny-en`](https://huggingface.co/Tamarillo/phishing-guard-tiny-en) (`32M`, `9.6 ms` URLs / `30.9 ms` 256-tok emails) & [`Tamarillo/phishing-guard-small`](https://huggingface.co/Tamarillo/phishing-guard-small) (`141M`, `#1` 4-Suite OOD `0.9574` AUC / `0.9045` F1\*, `0.7%` 10-language Benign Transactional FPR) + [`Tamarillo/agent-phishing-scam-2026`](https://huggingface.co/datasets/Tamarillo/agent-phishing-scam-2026)
 
 ## Reproducible Training & Evaluation Scripts
 
-All reproducible v2 training, synthetic data generation, ONNX parity export, and multi-suite evaluation pipelines live under [`training/`](training/), including `training/prompt_compressor_v2/`, `training/factcheck_gate_v2/`, `training/voice_deepfake_v2/`, `training/ai_image_forensics_v2/`, `training/toxicity_safety_v2/`, `training/prompt_router_v2/`, `training/response_safety_v2/`, `training/pii_secrets_v2/`, `training/ai_text_forensics_v2/`, `training/zeroshot_v2/`, `training/injection_span_v2/`, `training/groundedness_v2/`, and `training/refusal_guard/`.
+All reproducible training, synthetic data generation, ONNX parity export, and multi-suite evaluation pipelines live under [`training/`](training/), including `training/phishing_guard/`, `training/prompt_compressor_v2/`, `training/factcheck_gate_v2/`, `training/voice_deepfake_v2/`, `training/ai_image_forensics_v2/`, `training/toxicity_safety_v2/`, `training/prompt_router_v2/`, `training/response_safety_v2/`, `training/pii_secrets_v2/`, `training/ai_text_forensics_v2/`, `training/zeroshot_v2/`, `training/injection_span_v2/`, `training/groundedness_v2/`, and `training/refusal_guard/`.
 
 ## License
 
