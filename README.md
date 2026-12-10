@@ -86,7 +86,7 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 
 ---
 
-## Full Model Portfolio (`huggingface.co/Tamarillo` — 42 Models, 15 Families, 16 Open Datasets)
+## Full Model Portfolio (`huggingface.co/Tamarillo` — 42 Models, 15 Families, 17 Open Datasets)
 
 1. **Prompt Complexity Router (v2):** `Tamarillo/prompt-complexity-router-{tiny-en,small,base}` + [`Tamarillo/prompt-routing-complexity-2026`](https://huggingface.co/datasets/Tamarillo/prompt-routing-complexity-2026)
 2. **PII & Developer Secrets Guard (v2):** `Tamarillo/pii-secrets-guard-{tiny-en,small,base}` + [`Tamarillo/agent-pii-secrets-2026`](https://huggingface.co/datasets/Tamarillo/agent-pii-secrets-2026)
@@ -95,7 +95,7 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 5. **Zero-Shot Policy NLI Guard (v2):** `Tamarillo/zeroshot-policy-guard-{tiny-en,small,base}` + [`Tamarillo/multilingual-zeroshot-policy-2026`](https://huggingface.co/datasets/Tamarillo/multilingual-zeroshot-policy-2026)
 6. **Prompt Injection Span Guard (v2):** `Tamarillo/injection-span-guard-{tiny-en,small,base}` + [`Tamarillo/agent-injection-spans-2026`](https://huggingface.co/datasets/Tamarillo/agent-injection-spans-2026)
 7. **Response Safety Guard (v2):** `Tamarillo/response-safety-guard-{tiny-en,small,base}` + [`Tamarillo/agent-response-safety-2026`](https://huggingface.co/datasets/Tamarillo/agent-response-safety-2026)
-8. **RAG Groundedness Guard (v2):** `Tamarillo/groundedness-guard-{tiny-en,small,base}`
+8. **RAG Groundedness Guard (v2):** `Tamarillo/groundedness-guard-{tiny-en,small,base}` + [`Tamarillo/rag-hallucination-spans-2026`](https://huggingface.co/datasets/Tamarillo/rag-hallucination-spans-2026) *(3,212 paired exact-span RAG rows across 8 domains & 8 languages)*
 9. **Toxicity & Safety Guard (v2):** `Tamarillo/toxicity-safety-guard-{tiny-en,small,base}` + [`Tamarillo/multilingual-toxicity-benign-edgy-2026`](https://huggingface.co/datasets/Tamarillo/multilingual-toxicity-benign-edgy-2026)
 10. **Voice Deepfake Guard (v2):** `Tamarillo/voice-deepfake-guard-{tiny-en,small-en,base}` + [`Tamarillo/voice-deepfake-codecs-2026`](https://huggingface.co/datasets/Tamarillo/voice-deepfake-codecs-2026) (`#1` across 10 models on `[Z4]` `7.05%` EER, `DECRO_zh` `2.25%` EER, `Kokoro-2026` `15.66%` EER; 9/9 100%-parity ONNX!)
 11. **Fact-Check Claim Gate (v2):** `Tamarillo/factcheck-gate-guard-{tiny-en,small,base}` + [`Tamarillo/factcheck-gate-boundary-2026`](https://huggingface.co/datasets/Tamarillo/factcheck-gate-boundary-2026) (`0.9894–0.9906` Real Mixed F1, `13×–30×` lower coding/math FPR `0.42%–0.83%`, beats `vllm-sr/mmbert32k` on all 8 suites!)
