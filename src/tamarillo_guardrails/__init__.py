@@ -12,6 +12,7 @@ from .forensics import (
 )
 from .groundedness import GroundednessGuard, GroundednessResult, HallucinatedSpan, topk_lme_score
 from .injection_span import InjectionSpan, InjectionSpanGuard, SanitizeResult, extract_injection_spans
+from .mcp_guardrail import GuardrailVerdict, MCPGuardrailPipeline
 from .phishing import PhishingGuard, PhishingResult, decode_phishing_logits
 from .prompt_compressor import TamarilloPromptCompressor
 from .prompt_router import ComplexityRouteResult, PromptComplexityRouter, decode_complexity_logits
@@ -27,9 +28,11 @@ __all__ = [
     "ForensicsResult",
     "GroundednessGuard",
     "GroundednessResult",
+    "GuardrailVerdict",
     "HallucinatedSpan",
     "InjectionSpan",
     "InjectionSpanGuard",
+    "MCPGuardrailPipeline",
     "PhishingGuard",
     "PhishingResult",
     "PolicyScore",

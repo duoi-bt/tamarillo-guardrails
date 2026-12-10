@@ -21,6 +21,7 @@ rails:
           - INJECTION
         parameters:
           aggregation_strategy: simple
+          stride: 128
 
       tamarillo_phishing:
         engine: local
@@ -46,6 +47,7 @@ rails:
           - IBAN_CODE
         parameters:
           aggregation_strategy: simple
+          stride: 128
 
       tamarillo_toxicity:
         engine: local
@@ -61,17 +63,17 @@ rails:
 
   input:
     flows:
-      - hf classifier check input $classifier="tamarillo_injection"
-      - hf classifier check input $classifier="tamarillo_phishing"
-      - hf classifier check input $classifier="tamarillo_pii_secrets"
+      - hf classifier check input $classifier=tamarillo_injection
+      - hf classifier check input $classifier=tamarillo_phishing
+      - hf classifier check input $classifier=tamarillo_pii_secrets
 
   retrieval:
     flows:
       # Automatically drops poisoned / prompt-injected or phishing RAG chunks before LLM generation
-      - hf classifier check retrieval $classifier="tamarillo_injection"
-      - hf classifier check retrieval $classifier="tamarillo_phishing"
+      - hf classifier check retrieval $classifier=tamarillo_injection
+      - hf classifier check retrieval $classifier=tamarillo_phishing
 
   output:
     flows:
-      - hf classifier check output $classifier="tamarillo_pii_secrets"
-      - hf classifier check output $classifier="tamarillo_toxicity"
+      - hf classifier check output $classifier=tamarillo_pii_secrets
+      - hf classifier check output $classifier=tamarillo_toxicity
