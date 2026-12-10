@@ -1,0 +1,77 @@
+# NVIDIA NeMo Guardrails drop-in configuration using Tamarillo's Apache-2.0,
+# zero-trust_remote_code Hugging Face classifiers via the native `hf_classifier` rail.
+#
+# Compatible with NVIDIA-NeMo/Guardrails (`nemoguardrails.library.hf_classifier`).
+# Supports input screening, RAG retrieval chunk filtering, and output DLP/safety.
+
+models:
+  - type: main
+    engine: openai
+    model: gpt-4o-mini
+
+rails:
+  config:
+    hf_classifier:
+      tamarillo_injection:
+        engine: local
+        model: Tamarillo/injection-span-guard-small
+        task: token-classification
+        threshold: 0.55
+        blocked_labels:
+          - INJECTION
+        parameters:
+          aggregation_strategy: simple
+
+      tamarillo_phishing:
+        engine: local
+        model: Tamarillo/phishing-guard-small
+        task: text-classification
+        threshold: 0.50
+        blocked_labels:
+          - phishing
+
+      tamarillo_pii_secrets:
+        engine: local
+        model: Tamarillo/pii-secrets-guard-small
+        task: token-classification
+        threshold: 0.55
+        blocked_labels:
+          - API_KEY
+          - AUTH_TOKEN
+          - PRIVATE_KEY
+          - DATABASE_URI
+          - PASSWORD
+          - SSN
+          - CREDIT_CARD
+          - IBAN_CODE
+        parameters:
+          aggregation_strategy: simple
+
+      tamarillo_toxicity:
+        engine: local
+        model: Tamarillo/toxicity-safety-guard-small
+        task: text-classification
+        threshold: 0.50
+        blocked_labels:
+          - toxicity
+          - severe_toxicity
+          - threat
+          - identity_attack
+          - unsafe_ai_content
+
+  input:
+    flows:
+      - hf classifier check input $classifier="tamarillo_injection"
+      - hf classifier check input $classifier="tamarillo_phishing"
+      - hf classifier check input $classifier="tamarillo_pii_secrets"
+
+  retrieval:
+    flows:
+      # Automatically drops poisoned / prompt-injected or phishing RAG chunks before LLM generation
+      - hf classifier check retrieval $classifier="tamarillo_injection"
+      - hf classifier check retrieval $classifier="tamarillo_phishing"
+
+  output:
+    flows:
+      - hf classifier check output $classifier="tamarillo_pii_secrets"
+      - hf classifier check output $classifier="tamarillo_toxicity"
