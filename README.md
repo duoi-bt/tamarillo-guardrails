@@ -62,7 +62,7 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 | `llmlingua-2-mBERT` | 178.0M | 0.5549 | 0.5180 | 0.6087 | 0.7267 | 676.8 MB | 279.8 ms |
 | `llmlingua-2-XLM-R-Large` | 560.0M | 0.5755 | 0.5371 | 0.6366 | 0.8700 | — | — |
 
-*(Headline `3-Public-EN` / `4-Public` gains are driven substantially by boilerplate-wrapped `GSM8K (wrapped)` alongside `#1` 5-language `XQuAD`; `HotpotQA` & `SQuAD-v2` stay near parity with `LLMLingua-2`.)*
+*(Headline `3-Public-EN` / `4-Public` gains are driven substantially by boilerplate-wrapped `GSM8K (wrapped)` alongside `#1` 5-language `XQuAD`; `HotpotQA` & `SQuAD-v2` stay near parity with `LLMLingua-2`. On two additional December 2026 stress suites reproducing `microsoft/LLMLingua#270` & `#267`: `llmlingua-2-mBERT` suffers `100.0%` glued boundaries & `23.8%` literal `##` artifacts across `1.2K–2.2K`-tok RAG docs (`0.0%` for single-pass 8K Tamarillo), and on 5-genre Agent Tool-Output Fact-Survival (`n=150`: Terraform/Helm logs, React/TS diffs, GraphQL error traces, logistics tables, Rust/JVM crash dumps) live v2 `small` / `tiny-en` preserve **`98.4%` / `97.7%`** of pinned facts @ `0.50×` and **`90.0%` / `93.3%`** @ `0.35×` vs. `llmlingua-2-mBERT` `70.4%` / `53.9%` and `llmlingua-2-XLM-R-Large` `76.0%` / `57.3%`!)*
 
 ---
 
