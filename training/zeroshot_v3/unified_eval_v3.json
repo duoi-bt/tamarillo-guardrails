@@ -1,0 +1,2404 @@
+{
+  "models": {
+    "tamarillo-base-v3": {
+      "params_m": 307.53,
+      "native_max_length": 4096,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.8916,
+          "en_roc_auc": 0.9687,
+          "macro_lang_roc_auc": 0.8907,
+          "non_en_macro_roc_auc": 0.8851,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.8817,
+              "ent_f1": 0.4727,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.9001,
+              "ent_f1": 0.7568,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.9362,
+              "ent_f1": 0.75,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.8837,
+              "ent_f1": 0.5556,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9687,
+              "ent_f1": 0.9143,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.9671,
+              "ent_f1": 0.8889,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.965,
+              "ent_f1": 0.7302,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.8251,
+              "ent_f1": 0.5484,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.8109,
+              "ent_f1": 0.5926,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.7707,
+              "ent_f1": 0.1905,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.8775,
+              "ent_f1": 0.6562,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.9028,
+              "ent_f1": 0.6849,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.8181,
+              "ent_f1": 0.5075,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.9509,
+              "ent_f1": 0.75,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.9018,
+              "ent_f1": 0.6786,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.7989,
+          "overall_macro_f1": 0.7985,
+          "en_macro_f1": 0.7846,
+          "macro_lang_f1": 0.7959,
+          "non_en_macro_f1": 0.7968,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.8,
+              "macro_f1": 0.7832,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7256,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7846,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.8,
+              "macro_f1": 0.8192,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.8261,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.7667,
+              "macro_f1": 0.7447,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.85,
+              "macro_f1": 0.8564,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.8,
+              "macro_f1": 0.8075,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7474,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.9167,
+              "macro_f1": 0.9225,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.8234,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.7667,
+              "macro_f1": 0.7448,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.7333,
+              "macro_f1": 0.7462,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.8001,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.8167,
+              "macro_f1": 0.8074,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.875,
+          "macro_f1": 0.8748
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.7675,
+          "macro_f1": 0.7655
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.7133,
+          "macro_f1": 0.7121
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.6681,
+          "ent_f1": 0.2121,
+          "macro_f1": 0.4765
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 1.0,
+            "recall": 0.9167,
+            "fpr": 0.0
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 1.0,
+            "recall": 0.9667,
+            "fpr": 0.0
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 1.0,
+            "recall": 0.9833,
+            "fpr": 0.0
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "bf16",
+        "p50_ms": 29.78,
+        "p95_ms": 30.46,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "precision": "bf16",
+        "p50_ms": 55.0,
+        "p95_ms": 55.4,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "/mnt/disks/gcs/runs/tamarillo-lab-v3/outputs/5fae304046e8/model",
+      "eval_sec": 116.4
+    },
+    "tamarillo-small-v3": {
+      "params_m": 140.64,
+      "native_max_length": 4096,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.8727,
+          "en_roc_auc": 0.9697,
+          "macro_lang_roc_auc": 0.8702,
+          "non_en_macro_roc_auc": 0.8631,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.8198,
+              "ent_f1": 0.4231,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.8906,
+              "ent_f1": 0.6857,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.9284,
+              "ent_f1": 0.7097,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.8481,
+              "ent_f1": 0.5455,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9697,
+              "ent_f1": 0.8308,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.9378,
+              "ent_f1": 0.7576,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.9297,
+              "ent_f1": 0.7273,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.8465,
+              "ent_f1": 0.5424,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.7745,
+              "ent_f1": 0.4727,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.7743,
+              "ent_f1": 0.2381,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.8982,
+              "ent_f1": 0.6207,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.8586,
+              "ent_f1": 0.597,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.754,
+              "ent_f1": 0.4688,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.917,
+              "ent_f1": 0.7164,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.9062,
+              "ent_f1": 0.5818,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.7322,
+          "overall_macro_f1": 0.7335,
+          "en_macro_f1": 0.69,
+          "macro_lang_f1": 0.7285,
+          "non_en_macro_f1": 0.7312,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.6333,
+              "macro_f1": 0.629,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.7,
+              "macro_f1": 0.6681,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.7,
+              "macro_f1": 0.69,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.7333,
+              "macro_f1": 0.738,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7936,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.5667,
+              "macro_f1": 0.5384,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.7167,
+              "macro_f1": 0.704,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7949,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.7667,
+              "macro_f1": 0.7604,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.9167,
+              "macro_f1": 0.918,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.7,
+              "macro_f1": 0.7109,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7661,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.7333,
+              "macro_f1": 0.7482,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.7,
+              "macro_f1": 0.7164,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.7667,
+              "macro_f1": 0.7508,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.845,
+          "macro_f1": 0.845
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.755,
+          "macro_f1": 0.7475
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.7533,
+          "macro_f1": 0.7459
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.7093,
+          "ent_f1": 0.2802,
+          "macro_f1": 0.5145
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.9989,
+            "recall": 0.9333,
+            "fpr": 0.0167
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.9997,
+            "recall": 0.9833,
+            "fpr": 0.0
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.9997,
+            "recall": 1.0,
+            "fpr": 0.0167
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.9992,
+            "recall": 1.0,
+            "fpr": 0.0167
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "bf16",
+        "p50_ms": 30.96,
+        "p95_ms": 31.62,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "precision": "bf16",
+        "p50_ms": 35.27,
+        "p95_ms": 36.22,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "/mnt/disks/gcs/runs/tamarillo-lab-v3/outputs/b0f5e23abd6b/model",
+      "eval_sec": 74.2
+    },
+    "tamarillo-base-v2": {
+      "params_m": 307.53,
+      "native_max_length": 4096,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.8806,
+          "en_roc_auc": 0.9655,
+          "macro_lang_roc_auc": 0.882,
+          "non_en_macro_roc_auc": 0.8761,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.8598,
+              "ent_f1": 0.4727,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.8944,
+              "ent_f1": 0.7838,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.9249,
+              "ent_f1": 0.7302,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.8766,
+              "ent_f1": 0.5098,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9655,
+              "ent_f1": 0.9167,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.9632,
+              "ent_f1": 0.8451,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.9682,
+              "ent_f1": 0.7812,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.7987,
+              "ent_f1": 0.5714,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.8121,
+              "ent_f1": 0.5769,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.7492,
+              "ent_f1": 0.1905,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.8509,
+              "ent_f1": 0.623,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.9043,
+              "ent_f1": 0.6849,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.8226,
+              "ent_f1": 0.5152,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.9423,
+              "ent_f1": 0.7097,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.8973,
+              "ent_f1": 0.7018,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.8044,
+          "overall_macro_f1": 0.8028,
+          "en_macro_f1": 0.7924,
+          "macro_lang_f1": 0.8014,
+          "non_en_macro_f1": 0.802,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.8,
+              "macro_f1": 0.7808,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7552,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7924,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.8167,
+              "macro_f1": 0.8333,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.8324,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7728,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.8167,
+              "macro_f1": 0.8211,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7859,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7474,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.95,
+              "macro_f1": 0.9453,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.8167,
+              "macro_f1": 0.8101,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7644,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7629,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7908,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.8256,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.8625,
+          "macro_f1": 0.8621
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.775,
+          "macro_f1": 0.7748
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.71,
+          "macro_f1": 0.7077
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.626,
+          "ent_f1": 0.21,
+          "macro_f1": 0.4733
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.9992,
+            "recall": 0.9167,
+            "fpr": 0.0
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.9994,
+            "recall": 0.9333,
+            "fpr": 0.0
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.9983,
+            "recall": 0.9667,
+            "fpr": 0.05
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.9981,
+            "recall": 0.9667,
+            "fpr": 0.0333
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "bf16",
+        "p50_ms": 31.27,
+        "p95_ms": 31.68,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "precision": "bf16",
+        "p50_ms": 51.38,
+        "p95_ms": 51.56,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "Tamarillo/zeroshot-policy-guard-base",
+      "eval_sec": 82.8
+    },
+    "tamarillo-small-v2": {
+      "params_m": 140.64,
+      "native_max_length": 4096,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.8658,
+          "en_roc_auc": 0.9642,
+          "macro_lang_roc_auc": 0.8633,
+          "non_en_macro_roc_auc": 0.8561,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.8124,
+              "ent_f1": 0.5574,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.8781,
+              "ent_f1": 0.7342,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.9266,
+              "ent_f1": 0.7385,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.8299,
+              "ent_f1": 0.5902,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9642,
+              "ent_f1": 0.8182,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.931,
+              "ent_f1": 0.7879,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.9227,
+              "ent_f1": 0.7429,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.842,
+              "ent_f1": 0.6269,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.7442,
+              "ent_f1": 0.4848,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.7771,
+              "ent_f1": 0.4615,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.8949,
+              "ent_f1": 0.7353,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.8439,
+              "ent_f1": 0.6494,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.7677,
+              "ent_f1": 0.5405,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.913,
+              "ent_f1": 0.7568,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.9013,
+              "ent_f1": 0.6552,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.7378,
+          "overall_macro_f1": 0.737,
+          "en_macro_f1": 0.6965,
+          "macro_lang_f1": 0.7327,
+          "non_en_macro_f1": 0.7352,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.6667,
+              "macro_f1": 0.66,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.7,
+              "macro_f1": 0.6603,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.7,
+              "macro_f1": 0.6965,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.7,
+              "macro_f1": 0.7203,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7583,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.6167,
+              "macro_f1": 0.5811,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.7,
+              "macro_f1": 0.6925,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.837,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.7333,
+              "macro_f1": 0.7239,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.9167,
+              "macro_f1": 0.9134,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7561,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.7667,
+              "macro_f1": 0.7387,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.75,
+              "macro_f1": 0.764,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.7,
+              "macro_f1": 0.7182,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7697,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.8275,
+          "macro_f1": 0.8266
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.7225,
+          "macro_f1": 0.7155
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.76,
+          "macro_f1": 0.7537
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.6946,
+          "ent_f1": 0.1919,
+          "macro_f1": 0.4631
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.9989,
+            "recall": 0.9667,
+            "fpr": 0.0167
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 1.0,
+            "recall": 0.9833,
+            "fpr": 0.0
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.9997,
+            "recall": 1.0,
+            "fpr": 0.0167
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "bf16",
+        "p50_ms": 31.39,
+        "p95_ms": 31.72,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "precision": "bf16",
+        "p50_ms": 40.24,
+        "p95_ms": 45.02,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "Tamarillo/zeroshot-policy-guard-small",
+      "eval_sec": 52.8
+    },
+    "tamarillo-tiny-en-v2": {
+      "params_m": 32.03,
+      "native_max_length": 4096,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.677,
+          "en_roc_auc": 0.9577,
+          "macro_lang_roc_auc": 0.6697,
+          "non_en_macro_roc_auc": 0.6491,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.5501,
+              "ent_f1": 0.3514,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.6476,
+              "ent_f1": 0.531,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.8116,
+              "ent_f1": 0.6667,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.5761,
+              "ent_f1": 0.4545,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9577,
+              "ent_f1": 0.8116,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.7371,
+              "ent_f1": 0.6,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.8981,
+              "ent_f1": 0.6875,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.5168,
+              "ent_f1": 0.2623,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.7368,
+              "ent_f1": 0.4746,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.5185,
+              "ent_f1": 0.4248,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.699,
+              "ent_f1": 0.2128,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.5673,
+              "ent_f1": 0.4571,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.4813,
+              "ent_f1": 0.4522,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.6056,
+              "ent_f1": 0.5,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.7422,
+              "ent_f1": 0.5161,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.3044,
+          "overall_macro_f1": 0.2939,
+          "en_macro_f1": 0.6585,
+          "macro_lang_f1": 0.2616,
+          "non_en_macro_f1": 0.2333,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.15,
+              "macro_f1": 0.0695,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.45,
+              "macro_f1": 0.4117,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.6667,
+              "macro_f1": 0.6585,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.3,
+              "macro_f1": 0.2854,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.55,
+              "macro_f1": 0.5234,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.0833,
+              "macro_f1": 0.0473,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.4,
+              "macro_f1": 0.3801,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.2667,
+              "macro_f1": 0.1653,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.2333,
+              "macro_f1": 0.1396,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.5333,
+              "macro_f1": 0.533,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.25,
+              "macro_f1": 0.1841,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.0833,
+              "macro_f1": 0.0376,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.2,
+              "macro_f1": 0.1944,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.1833,
+              "macro_f1": 0.1109,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.2167,
+              "macro_f1": 0.1837,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.78,
+          "macro_f1": 0.7785
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.73,
+          "macro_f1": 0.7301
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.6867,
+          "macro_f1": 0.6851
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.6687,
+          "ent_f1": 0.4502,
+          "macro_f1": 0.5843
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.9983,
+            "recall": 0.9167,
+            "fpr": 0.0167
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0333
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 1.0,
+            "recall": 1.0,
+            "fpr": 0.05
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0167
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "bf16",
+        "p50_ms": 13.92,
+        "p95_ms": 14.21,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "precision": "bf16",
+        "p50_ms": 18.85,
+        "p95_ms": 19.27,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "Tamarillo/zeroshot-policy-guard-tiny-en",
+      "eval_sec": 29.5
+    },
+    "bge-m3-zeroshot-v2-c": {
+      "params_m": 567.76,
+      "native_max_length": 4096,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.9386,
+          "en_roc_auc": 0.9753,
+          "macro_lang_roc_auc": 0.9366,
+          "non_en_macro_roc_auc": 0.9338,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.8753,
+              "ent_f1": 0.5862,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.9806,
+              "ent_f1": 0.8312,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.9632,
+              "ent_f1": 0.8485,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.9348,
+              "ent_f1": 0.7302,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9753,
+              "ent_f1": 0.9315,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.9753,
+              "ent_f1": 0.9014,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.9859,
+              "ent_f1": 0.8767,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.9191,
+              "ent_f1": 0.7302,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.8867,
+              "ent_f1": 0.623,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.8748,
+              "ent_f1": 0.5965,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.9387,
+              "ent_f1": 0.7273,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.9024,
+              "ent_f1": 0.7532,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.9458,
+              "ent_f1": 0.6286,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.9725,
+              "ent_f1": 0.8649,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.9183,
+              "ent_f1": 0.8125,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.7833,
+          "overall_macro_f1": 0.7806,
+          "en_macro_f1": 0.7474,
+          "macro_lang_f1": 0.7759,
+          "non_en_macro_f1": 0.7779,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.7333,
+              "macro_f1": 0.7375,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.8,
+              "macro_f1": 0.7873,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7474,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7711,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.8167,
+              "macro_f1": 0.825,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.8217,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.8,
+              "macro_f1": 0.7672,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.8,
+              "macro_f1": 0.7962,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.7667,
+              "macro_f1": 0.7693,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.85,
+              "macro_f1": 0.848,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7596,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.7667,
+              "macro_f1": 0.7409,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.7167,
+              "macro_f1": 0.727,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.8,
+              "macro_f1": 0.805,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7346,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.775,
+          "macro_f1": 0.7736
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.6925,
+          "macro_f1": 0.6748
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.63,
+          "macro_f1": 0.626
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.638,
+          "ent_f1": 0.4195,
+          "macro_f1": 0.5643
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.7718,
+            "recall": 0.05,
+            "fpr": 0.0
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.7844,
+            "recall": 0.1667,
+            "fpr": 0.0333
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.7792,
+            "recall": 0.15,
+            "fpr": 0.0167
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.8113,
+            "recall": 0.3667,
+            "fpr": 0.0833
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "bf16",
+        "p50_ms": 27.97,
+        "p95_ms": 28.44,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "precision": "bf16",
+        "p50_ms": 61.32,
+        "p95_ms": 61.44,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "MoritzLaurer/bge-m3-zeroshot-v2.0-c",
+      "eval_sec": 110.8
+    },
+    "bge-m3-zeroshot-v2": {
+      "params_m": 567.76,
+      "native_max_length": 4096,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.9395,
+          "en_roc_auc": 0.9837,
+          "macro_lang_roc_auc": 0.9369,
+          "non_en_macro_roc_auc": 0.9335,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.8629,
+              "ent_f1": 0.5818,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.9798,
+              "ent_f1": 0.8,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.9583,
+              "ent_f1": 0.8358,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.9415,
+              "ent_f1": 0.7541,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9837,
+              "ent_f1": 0.9014,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.9842,
+              "ent_f1": 0.8824,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.984,
+              "ent_f1": 0.9041,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.9198,
+              "ent_f1": 0.7097,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.8729,
+              "ent_f1": 0.6207,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.897,
+              "ent_f1": 0.6038,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.9481,
+              "ent_f1": 0.7385,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.9166,
+              "ent_f1": 0.72,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.9502,
+              "ent_f1": 0.6286,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.9642,
+              "ent_f1": 0.7761,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.8897,
+              "ent_f1": 0.7619,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.8411,
+          "overall_macro_f1": 0.8288,
+          "en_macro_f1": 0.8115,
+          "macro_lang_f1": 0.8256,
+          "non_en_macro_f1": 0.8266,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.8667,
+              "macro_f1": 0.8526,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.8833,
+              "macro_f1": 0.8635,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.8115,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.7667,
+              "macro_f1": 0.7724,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.8667,
+              "macro_f1": 0.8797,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.8191,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.8833,
+              "macro_f1": 0.8497,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7559,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.827,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.85,
+              "macro_f1": 0.8474,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.8833,
+              "macro_f1": 0.8452,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.85,
+              "macro_f1": 0.815,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.8,
+              "macro_f1": 0.772,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.8833,
+              "macro_f1": 0.8874,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.8333,
+              "macro_f1": 0.7859,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.8625,
+          "macro_f1": 0.8617
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.8975,
+          "macro_f1": 0.8983
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.86,
+          "macro_f1": 0.8587
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.6417,
+          "ent_f1": 0.4664,
+          "macro_f1": 0.5872
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.7911,
+            "recall": 0.1,
+            "fpr": 0.0
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.7742,
+            "recall": 0.1833,
+            "fpr": 0.0
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.7575,
+            "recall": 0.1667,
+            "fpr": 0.0
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.751,
+            "recall": 0.2833,
+            "fpr": 0.0333
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "bf16",
+        "p50_ms": 27.2,
+        "p95_ms": 27.45,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "precision": "bf16",
+        "p50_ms": 61.38,
+        "p95_ms": 61.45,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+      "eval_sec": 111.5
+    },
+    "deberta-v3-base-zeroshot": {
+      "params_m": 184.42,
+      "native_max_length": 512,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.821,
+          "en_roc_auc": 0.9896,
+          "macro_lang_roc_auc": 0.8,
+          "non_en_macro_roc_auc": 0.7865,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.7318,
+              "ent_f1": 0.4407,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.7972,
+              "ent_f1": 0.5915,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.9349,
+              "ent_f1": 0.7945,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.7845,
+              "ent_f1": 0.6197,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9896,
+              "ent_f1": 0.9444,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.9551,
+              "ent_f1": 0.7097,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.9625,
+              "ent_f1": 0.8451,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.7607,
+              "ent_f1": 0.28,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.8262,
+              "ent_f1": 0.459,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.5923,
+              "ent_f1": 0.0,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.6398,
+              "ent_f1": 0.2593,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.7252,
+              "ent_f1": 0.5977,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.6185,
+              "ent_f1": 0.2182,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.8172,
+              "ent_f1": 0.5846,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.8652,
+              "ent_f1": 0.5385,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.5867,
+          "overall_macro_f1": 0.5788,
+          "en_macro_f1": 0.724,
+          "macro_lang_f1": 0.5498,
+          "non_en_macro_f1": 0.5373,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.3833,
+              "macro_f1": 0.3023,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.7667,
+              "macro_f1": 0.7496,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.75,
+              "macro_f1": 0.724,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.6167,
+              "macro_f1": 0.643,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.75,
+              "macro_f1": 0.7649,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.2833,
+              "macro_f1": 0.0997,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.6667,
+              "macro_f1": 0.6346,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.65,
+              "macro_f1": 0.6523,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.6,
+              "macro_f1": 0.5687,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.8,
+              "macro_f1": 0.8068,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.6,
+              "macro_f1": 0.6186,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.2167,
+              "macro_f1": 0.1302,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.5167,
+              "macro_f1": 0.4757,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.5833,
+              "macro_f1": 0.4992,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.6167,
+              "macro_f1": 0.5771,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.875,
+          "macro_f1": 0.8745
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.88,
+          "macro_f1": 0.8818
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.86,
+          "macro_f1": 0.8544
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.521,
+          "ent_f1": 0.2581,
+          "macro_f1": 0.4624
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.7731,
+            "recall": 0.0333,
+            "fpr": 0.0
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.7597,
+            "recall": 0.0167,
+            "fpr": 0.0
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.6006,
+            "recall": 0.0167,
+            "fpr": 0.0
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.6139,
+            "recall": 0.0,
+            "fpr": 0.0
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "fp32",
+        "p50_ms": 21.86,
+        "p95_ms": 22.29,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 512,
+        "precision": "fp32",
+        "p50_ms": 21.86,
+        "p95_ms": 22.29,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+      "eval_sec": 38.2
+    },
+    "modernbert-base-zeroshot": {
+      "params_m": 149.61,
+      "native_max_length": 4096,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.7007,
+          "en_roc_auc": 0.9704,
+          "macro_lang_roc_auc": 0.6622,
+          "non_en_macro_roc_auc": 0.6402,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.4824,
+              "ent_f1": 0.3056,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.7397,
+              "ent_f1": 0.4068,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.8839,
+              "ent_f1": 0.5185,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.6356,
+              "ent_f1": 0.3953,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9704,
+              "ent_f1": 0.9315,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.8671,
+              "ent_f1": 0.6207,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.9151,
+              "ent_f1": 0.7077,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.384,
+              "ent_f1": 0.354,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.7067,
+              "ent_f1": 0.3929,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.4342,
+              "ent_f1": 0.2,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.5706,
+              "ent_f1": 0.4662,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.5933,
+              "ent_f1": 0.3333,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.4242,
+              "ent_f1": 0.432,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.5563,
+              "ent_f1": 0.3529,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.7691,
+              "ent_f1": 0.4727,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.42,
+          "overall_macro_f1": 0.3907,
+          "en_macro_f1": 0.7533,
+          "macro_lang_f1": 0.357,
+          "non_en_macro_f1": 0.3287,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.1667,
+              "macro_f1": 0.1145,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.5333,
+              "macro_f1": 0.4769,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.7833,
+              "macro_f1": 0.7533,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.5667,
+              "macro_f1": 0.5806,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.5833,
+              "macro_f1": 0.5871,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.2333,
+              "macro_f1": 0.1394,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.5667,
+              "macro_f1": 0.5488,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.4333,
+              "macro_f1": 0.4195,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.2167,
+              "macro_f1": 0.0516,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.55,
+              "macro_f1": 0.5429,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.3167,
+              "macro_f1": 0.2124,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.2,
+              "macro_f1": 0.102,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.3167,
+              "macro_f1": 0.1913,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.35,
+              "macro_f1": 0.2141,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.4833,
+              "macro_f1": 0.4213,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.8275,
+          "macro_f1": 0.8264
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.8725,
+          "macro_f1": 0.8737
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.83,
+          "macro_f1": 0.8204
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.6489,
+          "ent_f1": 0.4322,
+          "macro_f1": 0.5691
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.7217,
+            "recall": 0.0667,
+            "fpr": 0.0
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.6863,
+            "recall": 0.3333,
+            "fpr": 0.0833
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.6388,
+            "recall": 0.75,
+            "fpr": 0.6833
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.6225,
+            "recall": 0.9833,
+            "fpr": 1.0
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "bf16",
+        "p50_ms": 30.39,
+        "p95_ms": 31.16,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "precision": "bf16",
+        "p50_ms": 55.26,
+        "p95_ms": 59.62,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "MoritzLaurer/ModernBERT-base-zeroshot-v2.0",
+      "eval_sec": 87.4
+    },
+    "mdeberta-v3-mnli-xnli": {
+      "params_m": 278.81,
+      "native_max_length": 512,
+      "suites": {
+        "ood_xnli": {
+          "n": 1800,
+          "overall_roc_auc": 0.9321,
+          "en_roc_auc": 0.9759,
+          "macro_lang_roc_auc": 0.9339,
+          "non_en_macro_roc_auc": 0.9309,
+          "per_language": {
+            "ar": {
+              "roc_auc": 0.9143,
+              "ent_f1": 0.7324,
+              "n": 120
+            },
+            "bg": {
+              "roc_auc": 0.93,
+              "ent_f1": 0.8352,
+              "n": 120
+            },
+            "de": {
+              "roc_auc": 0.9645,
+              "ent_f1": 0.8421,
+              "n": 120
+            },
+            "el": {
+              "roc_auc": 0.9291,
+              "ent_f1": 0.8169,
+              "n": 120
+            },
+            "en": {
+              "roc_auc": 0.9759,
+              "ent_f1": 0.9315,
+              "n": 120
+            },
+            "es": {
+              "roc_auc": 0.9606,
+              "ent_f1": 0.8718,
+              "n": 120
+            },
+            "fr": {
+              "roc_auc": 0.9615,
+              "ent_f1": 0.8101,
+              "n": 120
+            },
+            "hi": {
+              "roc_auc": 0.8965,
+              "ent_f1": 0.7436,
+              "n": 120
+            },
+            "ru": {
+              "roc_auc": 0.8911,
+              "ent_f1": 0.6842,
+              "n": 120
+            },
+            "sw": {
+              "roc_auc": 0.8796,
+              "ent_f1": 0.697,
+              "n": 120
+            },
+            "th": {
+              "roc_auc": 0.9636,
+              "ent_f1": 0.8537,
+              "n": 120
+            },
+            "tr": {
+              "roc_auc": 0.9315,
+              "ent_f1": 0.7907,
+              "n": 120
+            },
+            "ur": {
+              "roc_auc": 0.9382,
+              "ent_f1": 0.8222,
+              "n": 120
+            },
+            "vi": {
+              "roc_auc": 0.9563,
+              "ent_f1": 0.8537,
+              "n": 120
+            },
+            "zh": {
+              "roc_auc": 0.916,
+              "ent_f1": 0.7887,
+              "n": 120
+            }
+          }
+        },
+        "ood_sib200": {
+          "n": 900,
+          "overall_accuracy": 0.6878,
+          "overall_macro_f1": 0.6887,
+          "en_macro_f1": 0.7095,
+          "macro_lang_f1": 0.6771,
+          "non_en_macro_f1": 0.6748,
+          "per_language": {
+            "ar": {
+              "accuracy": 0.6667,
+              "macro_f1": 0.6433,
+              "n": 60
+            },
+            "de": {
+              "accuracy": 0.6833,
+              "macro_f1": 0.6681,
+              "n": 60
+            },
+            "en": {
+              "accuracy": 0.7167,
+              "macro_f1": 0.7095,
+              "n": 60
+            },
+            "es": {
+              "accuracy": 0.65,
+              "macro_f1": 0.613,
+              "n": 60
+            },
+            "fr": {
+              "accuracy": 0.6667,
+              "macro_f1": 0.6853,
+              "n": 60
+            },
+            "hi": {
+              "accuracy": 0.6333,
+              "macro_f1": 0.6075,
+              "n": 60
+            },
+            "it": {
+              "accuracy": 0.7333,
+              "macro_f1": 0.7192,
+              "n": 60
+            },
+            "ja": {
+              "accuracy": 0.7167,
+              "macro_f1": 0.6988,
+              "n": 60
+            },
+            "ko": {
+              "accuracy": 0.6833,
+              "macro_f1": 0.6718,
+              "n": 60
+            },
+            "pt": {
+              "accuracy": 0.85,
+              "macro_f1": 0.8546,
+              "n": 60
+            },
+            "ru": {
+              "accuracy": 0.7,
+              "macro_f1": 0.6762,
+              "n": 60
+            },
+            "th": {
+              "accuracy": 0.6667,
+              "macro_f1": 0.6505,
+              "n": 60
+            },
+            "tr": {
+              "accuracy": 0.7,
+              "macro_f1": 0.7057,
+              "n": 60
+            },
+            "vi": {
+              "accuracy": 0.6167,
+              "macro_f1": 0.6308,
+              "n": 60
+            },
+            "zh": {
+              "accuracy": 0.6333,
+              "macro_f1": 0.6225,
+              "n": 60
+            }
+          }
+        },
+        "ood_clinc150": {
+          "n": 400,
+          "accuracy": 0.7825,
+          "macro_f1": 0.781
+        },
+        "ood_ag_news": {
+          "n": 400,
+          "accuracy": 0.64,
+          "macro_f1": 0.6295
+        },
+        "ood_banking77": {
+          "n": 300,
+          "accuracy": 0.66,
+          "macro_f1": 0.6543
+        },
+        "ood_contract_nli": {
+          "n": 400,
+          "roc_auc": 0.6139,
+          "ent_f1": 0.1641,
+          "macro_f1": 0.4473
+        },
+        "ood_lc_needle_balanced": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.7847,
+            "recall": 0.0833,
+            "fpr": 0.0
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.5619,
+            "recall": 0.0,
+            "fpr": 0.0
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.5897,
+            "recall": 0.0,
+            "fpr": 0.0
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.5694,
+            "recall": 0.0,
+            "fpr": 0.0
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "precision": "fp32",
+        "p50_ms": 21.46,
+        "p95_ms": 21.9,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 512,
+        "precision": "fp32",
+        "p50_ms": 21.48,
+        "p95_ms": 22.77,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "eval_sec": 35.6
+    }
+  }
+}
