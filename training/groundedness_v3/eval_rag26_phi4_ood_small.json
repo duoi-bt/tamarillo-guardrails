@@ -1,0 +1,16 @@
+{
+  "tamarillo-small-v3": {
+    "n_all": 558,
+    "roc_auc_all": 0.9207,
+    "hal_f1_all": 0.8485,
+    "roc_auc_en": 0.9154,
+    "roc_auc_non_en": 0.9346
+  },
+  "tamarillo-small-v2-live": {
+    "n_all": 558,
+    "roc_auc_all": 0.9028,
+    "hal_f1_all": 0.8102,
+    "roc_auc_en": 0.8933,
+    "roc_auc_non_en": 0.9317
+  }
+}

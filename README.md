@@ -17,20 +17,20 @@ pip install onnxruntime
 
 ---
 
-## Flagship Family: `Tamarillo/groundedness-guard` v2 (Token-Span RAG & Agent Faithfulness)
+## Flagship Family: `Tamarillo/groundedness-guard` v3 (Token-Span RAG & Agent Faithfulness)
 
-Trained with **MIT `ParticleMedia/RAGTruth`** + **CORTEX-LS-SpanKD** (raw-logit cross-tokenizer distillation, surgical evidence-sentence context ablation, teacher consistency gating, Z-score logit standardization, O3PD pairwise token ranking, and Soft-Dice Span-F1). Outputs both calibrated document groundedness and exact hallucinated character spans with **zero `trust_remote_code`**.
+Upgraded with **Born-Again Dual-Teacher + Penultimate Feature-KD**, **Multilingual CORTEX Evidence-Sentence Ablations**, **8-Language [`Tamarillo/rag-hallucination-spans-2026`](https://huggingface.co/datasets/Tamarillo/rag-hallucination-spans-2026)** (`15` languages total incl. `ja`), **MIT `ParticleMedia/RAGTruth`**, and **Foreground Soft-Dice Span-F1**. Outputs both calibrated document groundedness and exact hallucinated character spans with **zero `trust_remote_code`**.
 
-| Model | Params | `SummEval` *(0-shot OOD)* | `FRANK` *(0-shot OOD)* | `WikiBio-GPT3` *(0-shot OOD)* | **3-OOD Mean** | `RAGTruth_test` *(ID/OOD)* | `LC 3.2K` | CPU ONNX @ 64 tok |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [`Tamarillo/groundedness-guard-tiny-en` (v2)](https://huggingface.co/Tamarillo/groundedness-guard-tiny-en) | 32.0M | 0.580 | 0.760 | 0.765 | **0.702** | **0.871** / 0.743 F1 *(ID)* | 0.919 | **11.1 ms** (`61 MB` FP16) |
-| [`Tamarillo/groundedness-guard-small` (v2)](https://huggingface.co/Tamarillo/groundedness-guard-small) | 140.6M | 0.699 | 0.873 | **0.794** | **0.789** | **0.902** / **0.758** F1 *(ID)* | 0.944 | **26.8 ms** (`256 MB` q8) |
-| [`Tamarillo/groundedness-guard-base` (v2)](https://huggingface.co/Tamarillo/groundedness-guard-base) | 307.5M | **0.808** | 0.930 | 0.782 | **0.840** | 0.893 / 0.754 F1 *(ID)* | **0.953** | 54.4 ms (`611 MB` q8) |
-| `vectara/hallucination_evaluation_model` | 109.6M | 0.773 | 0.911 | 0.786 | 0.824 | 0.832 / 0.578 F1 *(OOD)* | 0.883 | No ONNX / TRC=True |
-| `Horizon-Labs/hallucination-guard-base` | 307.5M | 0.696 | **0.940** | 0.750 | 0.796 | 0.876 / 0.727 F1 *(ID)* | 0.935 | — |
-| `KRLabsOrg/lettucedect-v2-mmbert-base` | 307.5M | 0.792 | 0.907 | **0.799** | 0.833 | 0.825 / 0.684 F1 *(ID)* | 0.876 | No ONNX |
+| Model | Params | `SummEval` *(OOD)* | `FRANK` *(OOD)* | `WikiBio` *(OOD)* | **3-OOD Mean** | `RAGTruth` *(ID/OOD)* | **8-Lang RAG-26 `Phi-4` OOD** | **14-Lang Span F1** | `LC 3.2K` | CPU ONNX @ 64 tok |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [`Tamarillo/groundedness-guard-tiny-en` (v2)](https://huggingface.co/Tamarillo/groundedness-guard-tiny-en) | 32.0M | 0.580 | 0.760 | 0.765 | 0.702 | 0.871 / 0.743 *(ID)* | — | 0.642 *(EN)* | 0.919 | **11.1 ms** (`61 MB` FP16) |
+| [`Tamarillo/groundedness-guard-small` (v3)](https://huggingface.co/Tamarillo/groundedness-guard-small) | 140.6M | 0.712 | 0.867 | 0.792 | 0.790 | **0.904** / 0.764 *(ID)* | 0.921 / 0.849 F1 | **0.553** *(EN 0.673)* | 0.946 | **25.0 ms** (`256 MB` q8) |
+| [`Tamarillo/groundedness-guard-base` (v3)](https://huggingface.co/Tamarillo/groundedness-guard-base) | 307.5M | **0.808** | 0.929 | 0.790 | **0.842** | 0.901 / **0.767** *(ID)* | **0.931** / **0.856** F1 | 0.512 *(EN 0.662)* | **0.962** | 51.5 ms (`611 MB` q8) |
+| `vectara/hallucination_evaluation_model` | 109.6M | 0.773 | 0.911 | 0.786 | 0.824 | 0.832 / 0.578 *(OOD)* | 0.834 / 0.643 F1 | — | 0.883 | No ONNX / TRC=True |
+| `Horizon-Labs/hallucination-guard-base` | 307.5M | 0.696 | **0.940** | 0.750 | 0.796 | 0.876 / 0.727 *(ID)* | — | — | 0.935 | — |
+| `KRLabsOrg/lettucedect-v2-mmbert-base` | 307.5M | 0.792 | 0.907 | **0.799** | 0.833 | 0.825 / 0.684 *(ID)* | 0.915 / 0.834 F1 | 0.514 *(EN 0.742)* | 0.876 | No ONNX |
 
-*(All encoders score 0.40–0.46 AUC on multi-step financial arithmetic `FinQA`; full raw eval JSONs are bundled in each HF model repo.)*
+*(All encoders score 0.39–0.46 AUC on multi-step financial arithmetic `FinQA`; full raw eval JSONs are bundled in each HF model repo.)*
 
 ### Quickstart — Zero-PyTorch ONNX Groundedness + Span Attribution
 
@@ -96,7 +96,7 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 5. **Zero-Shot Policy NLI Guard (v2):** `Tamarillo/zeroshot-policy-guard-{tiny-en,small,base}` + [`Tamarillo/multilingual-zeroshot-policy-2026`](https://huggingface.co/datasets/Tamarillo/multilingual-zeroshot-policy-2026)
 6. **Prompt Injection Span Guard (v3 — 3-Way Causal Multi-Format Triangle + Online `CrossTokSpanKD` & Feature-KD):** `Tamarillo/injection-span-guard-{tiny-en,small,base}` + [`Tamarillo/agent-injection-spans-2026`](https://huggingface.co/datasets/Tamarillo/agent-injection-spans-2026) *(`small` v3 `141M` `25.3 ms`: `0.865` OOD BIPIA AUC [`+29.9pp` vs v2], `3.2%` NotInject FPR, `0.280` Span IoU, `98.8%` benign chars kept; `tiny-en` v3 `32M` `8.9 ms`: `0.809` BIPIA AUC [`+27.4pp`], `0.5%` Clean FPR; `base` v3 `308M`: `0.993` `#1` deepset, `0.9997` / `0.833` IoU `rgeada` test)*
 7. **Response Safety Guard (v2):** `Tamarillo/response-safety-guard-{tiny-en,small,base}` + [`Tamarillo/agent-response-safety-2026`](https://huggingface.co/datasets/Tamarillo/agent-response-safety-2026)
-8. **RAG Groundedness Guard (v2):** `Tamarillo/groundedness-guard-{tiny-en,small,base}` + [`Tamarillo/rag-hallucination-spans-2026`](https://huggingface.co/datasets/Tamarillo/rag-hallucination-spans-2026) *(3,212 paired exact-span RAG rows across 8 domains & 8 languages)*
+8. **RAG Groundedness Guard (v3 `base` + `small` Born-Again Feature-KD & v2 `tiny-en`):** `Tamarillo/groundedness-guard-{tiny-en,small,base}` + [`Tamarillo/rag-hallucination-spans-2026`](https://huggingface.co/datasets/Tamarillo/rag-hallucination-spans-2026) *(`base` v3 `308M` 15 langs: `#1` `0.842` 3-OOD Mean, `#1` `0.931` 8-Lang `Phi-4-mini` RAG-2026 OOD [`+9.7pp` vs `vectara`], `+9.6pp` 14-Lang Span F1, `0.962` @ 3.2K LC; `small` v3 `141M` `25.0 ms` CPU: `#1` `0.553` 14-Lang Span F1 [`+5.2pp` vs v2, beating `2.2×` larger `LettuceDetect v2`!], `#1` `0.904` `RAGTruth_test`, `0.921` 8-Lang RAG-2026 OOD)*
 9. **Toxicity & Safety Guard (v2):** `Tamarillo/toxicity-safety-guard-{tiny-en,small,base}` + [`Tamarillo/multilingual-toxicity-benign-edgy-2026`](https://huggingface.co/datasets/Tamarillo/multilingual-toxicity-benign-edgy-2026)
 10. **Voice Deepfake Guard (v3):** `Tamarillo/voice-deepfake-guard-{tiny-en,small-en,base}` + [`Tamarillo/voice-deepfake-codecs-2026`](https://huggingface.co/datasets/Tamarillo/voice-deepfake-codecs-2026) (`base` v3 `#1` overall `[Z4]` `6.78%` EER / `71.8%` CommTTS TPR@5% / `9.29%` Kokoro-2026 / `1.31%` DECRO_zh; `small-en` v3 `10.49%` `[Z4]` EER @ `35.6 ms` INT8 CPU!)
 11. **Fact-Check Claim Gate (v2):** `Tamarillo/factcheck-gate-guard-{tiny-en,small,base}` + [`Tamarillo/factcheck-gate-boundary-2026`](https://huggingface.co/datasets/Tamarillo/factcheck-gate-boundary-2026) (`0.9894–0.9906` Real Mixed F1, `13×–30×` lower coding/math FPR `0.42%–0.83%`, beats `vllm-sr/mmbert32k` on all 8 suites!)
@@ -107,7 +107,7 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 
 ## Reproducible Training & Evaluation Scripts
 
-All reproducible training, synthetic data generation, ONNX parity export, and multi-suite evaluation pipelines live under [`training/`](training/), including `training/pii_secrets_v2_1/`, `training/ai_text_forensics_v3/`, `training/ai_image_forensics_v3/`, `training/refusal_guard_v2/`, `training/injection_span_v3/`, `training/phishing_guard/`, `training/prompt_compressor_v2/`, `training/factcheck_gate_v2/`, `training/voice_deepfake_v2/`, `training/ai_image_forensics_v2/`, `training/toxicity_safety_v2/`, `training/prompt_router_v2/`, `training/response_safety_v2/`, `training/pii_secrets_v2/`, `training/ai_text_forensics_v2/`, `training/zeroshot_v2/`, `training/injection_span_v2/`, `training/groundedness_v2/`, and `training/refusal_guard/`.
+All reproducible training, synthetic data generation, ONNX parity export, and multi-suite evaluation pipelines live under [`training/`](training/), including `training/groundedness_v3/`, `training/voice_deepfake_guard/`, `training/pii_secrets_v2_1/`, `training/ai_text_forensics_v3/`, `training/ai_image_forensics_v3/`, `training/refusal_guard_v2/`, `training/injection_span_v3/`, `training/phishing_guard/`, `training/prompt_compressor_v2/`, `training/factcheck_gate_v2/`, `training/voice_deepfake_v2/`, `training/ai_image_forensics_v2/`, `training/toxicity_safety_v2/`, `training/prompt_router_v2/`, `training/response_safety_v2/`, `training/pii_secrets_v2/`, `training/ai_text_forensics_v2/`, `training/zeroshot_v2/`, `training/injection_span_v2/`, `training/groundedness_v2/`, and `training/refusal_guard/`.
 
 ## License
 

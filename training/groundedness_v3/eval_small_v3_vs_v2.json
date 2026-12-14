@@ -1,0 +1,572 @@
+{
+  "models": {
+    "tamarillo-small-v3": {
+      "params_m": 140.64,
+      "native_max_length": 4096,
+      "mode": "token_span",
+      "suites": {
+        "ood_ragtruth": {
+          "n": 1500,
+          "roc_auc": 0.9045,
+          "hal_f1": 0.7671,
+          "cons_f1": 0.8661,
+          "hal_recall": 0.8015,
+          "false_alarm_fpr": 0.1547
+        },
+        "ood_ragtruth_by_split": {
+          "ood_ragtruth_data2txt": {
+            "n": 492,
+            "roc_auc": 0.9075,
+            "hal_f1": 0.8778,
+            "cons_f1": 0.7901,
+            "hal_recall": 0.8806,
+            "false_alarm_fpr": 0.2143
+          },
+          "ood_ragtruth_qa": {
+            "n": 494,
+            "roc_auc": 0.8992,
+            "hal_f1": 0.6514,
+            "cons_f1": 0.9013,
+            "hal_recall": 0.7802,
+            "false_alarm_fpr": 0.139
+          },
+          "ood_ragtruth_summarization": {
+            "n": 514,
+            "roc_auc": 0.8434,
+            "hal_f1": 0.5961,
+            "cons_f1": 0.8668,
+            "hal_recall": 0.6179,
+            "false_alarm_fpr": 0.1432
+          }
+        },
+        "ood_summeval": {
+          "n": 1600,
+          "roc_auc": 0.7071,
+          "hal_f1": 0.4044,
+          "cons_f1": 0.8265,
+          "hal_recall": 0.4966,
+          "false_alarm_fpr": 0.2159
+        },
+        "ood_frank": {
+          "n": 1575,
+          "roc_auc": 0.8643,
+          "hal_f1": 0.8161,
+          "cons_f1": 0.7868,
+          "hal_recall": 0.9091,
+          "false_alarm_fpr": 0.2966
+        },
+        "ood_wikibio_gpt3": {
+          "n": 1907,
+          "roc_auc": 0.7835,
+          "hal_f1": 0.8801,
+          "cons_f1": 0.4611,
+          "hal_recall": 0.9871,
+          "false_alarm_fpr": 0.6899
+        },
+        "ood_finqa": {
+          "n": 1657,
+          "roc_auc": 0.3943,
+          "hal_f1": 0.2267,
+          "cons_f1": 0.1565,
+          "hal_recall": 0.8201,
+          "false_alarm_fpr": 0.9126
+        },
+        "psiloqa_test": {
+          "overall": {
+            "n": 1795,
+            "roc_auc": 0.8691,
+            "hal_f1": 0.9267,
+            "cons_f1": 0.5396,
+            "hal_recall": 0.9134,
+            "false_alarm_fpr": 0.4062
+          },
+          "en": {
+            "n": 200,
+            "roc_auc": 0.9372,
+            "hal_f1": 0.9733,
+            "cons_f1": 0.6154,
+            "hal_recall": 0.9529,
+            "false_alarm_fpr": 0.1111
+          },
+          "non_en": {
+            "n": 1595,
+            "roc_auc": 0.859,
+            "hal_f1": 0.9203,
+            "cons_f1": 0.5353,
+            "hal_recall": 0.908,
+            "false_alarm_fpr": 0.4186
+          }
+        },
+        "lc_rag_needle": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.9522,
+            "hal_f1": 0.8507,
+            "cons_f1": 0.8113,
+            "hal_recall": 0.95,
+            "false_alarm_fpr": 0.2833
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.95,
+            "hal_f1": 0.8636,
+            "cons_f1": 0.8333,
+            "hal_recall": 0.95,
+            "false_alarm_fpr": 0.25
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.944,
+            "hal_f1": 0.8636,
+            "cons_f1": 0.8333,
+            "hal_recall": 0.95,
+            "false_alarm_fpr": 0.25
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.9447,
+            "hal_f1": 0.8571,
+            "cons_f1": 0.8224,
+            "hal_recall": 0.95,
+            "false_alarm_fpr": 0.2667
+          }
+        }
+      },
+      "suites_topk_lme": {
+        "ood_ragtruth": {
+          "n": 1500,
+          "roc_auc": 0.9041,
+          "hal_f1": 0.7639,
+          "cons_f1": 0.8744,
+          "hal_recall": 0.7595,
+          "false_alarm_fpr": 0.123
+        },
+        "ood_ragtruth_by_split": {
+          "ood_ragtruth_data2txt": {
+            "n": 492,
+            "roc_auc": 0.9074,
+            "hal_f1": 0.8744,
+            "cons_f1": 0.8062,
+            "hal_recall": 0.8419,
+            "false_alarm_fpr": 0.1429
+          },
+          "ood_ragtruth_qa": {
+            "n": 494,
+            "roc_auc": 0.9011,
+            "hal_f1": 0.6476,
+            "cons_f1": 0.9049,
+            "hal_recall": 0.7473,
+            "false_alarm_fpr": 0.1266
+          },
+          "ood_ragtruth_summarization": {
+            "n": 514,
+            "roc_auc": 0.8451,
+            "hal_f1": 0.5872,
+            "cons_f1": 0.8777,
+            "hal_recall": 0.561,
+            "false_alarm_fpr": 0.11
+          }
+        },
+        "ood_summeval": {
+          "n": 1600,
+          "roc_auc": 0.7117,
+          "hal_f1": 0.3848,
+          "cons_f1": 0.8402,
+          "hal_recall": 0.432,
+          "false_alarm_fpr": 0.183
+        },
+        "ood_frank": {
+          "n": 1575,
+          "roc_auc": 0.8668,
+          "hal_f1": 0.815,
+          "cons_f1": 0.8024,
+          "hal_recall": 0.8735,
+          "false_alarm_fpr": 0.2512
+        },
+        "ood_wikibio_gpt3": {
+          "n": 1907,
+          "roc_auc": 0.7919,
+          "hal_f1": 0.8823,
+          "cons_f1": 0.4881,
+          "hal_recall": 0.9835,
+          "false_alarm_fpr": 0.6628
+        },
+        "ood_finqa": {
+          "n": 1657,
+          "roc_auc": 0.4029,
+          "hal_f1": 0.2199,
+          "cons_f1": 0.1683,
+          "hal_recall": 0.7866,
+          "false_alarm_fpr": 0.9048
+        },
+        "psiloqa_test": {
+          "overall": {
+            "n": 1795,
+            "roc_auc": 0.8712,
+            "hal_f1": 0.92,
+            "cons_f1": 0.5369,
+            "hal_recall": 0.8962,
+            "false_alarm_fpr": 0.3661
+          },
+          "en": {
+            "n": 200,
+            "roc_auc": 0.9383,
+            "hal_f1": 0.9705,
+            "cons_f1": 0.5926,
+            "hal_recall": 0.9476,
+            "false_alarm_fpr": 0.1111
+          },
+          "non_en": {
+            "n": 1595,
+            "roc_auc": 0.8612,
+            "hal_f1": 0.9129,
+            "cons_f1": 0.5339,
+            "hal_recall": 0.8891,
+            "false_alarm_fpr": 0.3767
+          }
+        },
+        "lc_rag_needle": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.9525,
+            "hal_f1": 0.8507,
+            "cons_f1": 0.8113,
+            "hal_recall": 0.95,
+            "false_alarm_fpr": 0.2833
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.9533,
+            "hal_f1": 0.8636,
+            "cons_f1": 0.8333,
+            "hal_recall": 0.95,
+            "false_alarm_fpr": 0.25
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.9481,
+            "hal_f1": 0.8636,
+            "cons_f1": 0.8333,
+            "hal_recall": 0.95,
+            "false_alarm_fpr": 0.25
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.9464,
+            "hal_f1": 0.8571,
+            "cons_f1": 0.8224,
+            "hal_recall": 0.95,
+            "false_alarm_fpr": 0.2667
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "p50_ms": 30.1,
+        "p95_ms": 30.46,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_512": {
+        "requested_seq_len": 512,
+        "effective_seq_len": 512,
+        "p50_ms": 29.97,
+        "p95_ms": 30.18,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "p50_ms": 38.13,
+        "p95_ms": 39.21,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "/mnt/disks/gcs/runs/tamarillo-lab-v3/outputs/fadf4ef8b49c/model",
+      "eval_sec": 120.0
+    },
+    "tamarillo-small-v2-live": {
+      "params_m": 140.64,
+      "native_max_length": 4096,
+      "mode": "token_span",
+      "suites": {
+        "ood_ragtruth": {
+          "n": 1500,
+          "roc_auc": 0.9022,
+          "hal_f1": 0.7529,
+          "cons_f1": 0.8559,
+          "hal_recall": 0.7939,
+          "false_alarm_fpr": 0.1691
+        },
+        "ood_ragtruth_by_split": {
+          "ood_ragtruth_data2txt": {
+            "n": 492,
+            "roc_auc": 0.9007,
+            "hal_f1": 0.865,
+            "cons_f1": 0.768,
+            "hal_recall": 0.8677,
+            "false_alarm_fpr": 0.2363
+          },
+          "ood_ragtruth_qa": {
+            "n": 494,
+            "roc_auc": 0.8985,
+            "hal_f1": 0.6301,
+            "cons_f1": 0.8947,
+            "hal_recall": 0.7582,
+            "false_alarm_fpr": 0.1464
+          },
+          "ood_ragtruth_summarization": {
+            "n": 514,
+            "roc_auc": 0.8397,
+            "hal_f1": 0.5909,
+            "cons_f1": 0.8586,
+            "hal_recall": 0.6341,
+            "false_alarm_fpr": 0.1611
+          }
+        },
+        "ood_summeval": {
+          "n": 1600,
+          "roc_auc": 0.6946,
+          "hal_f1": 0.41,
+          "cons_f1": 0.8296,
+          "hal_recall": 0.5,
+          "false_alarm_fpr": 0.2113
+        },
+        "ood_frank": {
+          "n": 1575,
+          "roc_auc": 0.8712,
+          "hal_f1": 0.8111,
+          "cons_f1": 0.7802,
+          "hal_recall": 0.9051,
+          "false_alarm_fpr": 0.3039
+        },
+        "ood_wikibio_gpt3": {
+          "n": 1907,
+          "roc_auc": 0.7863,
+          "hal_f1": 0.8821,
+          "cons_f1": 0.4765,
+          "hal_recall": 0.9871,
+          "false_alarm_fpr": 0.6764
+        },
+        "ood_finqa": {
+          "n": 1657,
+          "roc_auc": 0.4103,
+          "hal_f1": 0.2301,
+          "cons_f1": 0.1417,
+          "hal_recall": 0.841,
+          "false_alarm_fpr": 0.9217
+        },
+        "psiloqa_test": {
+          "overall": {
+            "n": 1795,
+            "roc_auc": 0.8655,
+            "hal_f1": 0.9234,
+            "cons_f1": 0.5231,
+            "hal_recall": 0.909,
+            "false_alarm_fpr": 0.4196
+          },
+          "en": {
+            "n": 200,
+            "roc_auc": 0.9279,
+            "hal_f1": 0.9707,
+            "cons_f1": 0.56,
+            "hal_recall": 0.9529,
+            "false_alarm_fpr": 0.2222
+          },
+          "non_en": {
+            "n": 1595,
+            "roc_auc": 0.8548,
+            "hal_f1": 0.9169,
+            "cons_f1": 0.5212,
+            "hal_recall": 0.9029,
+            "false_alarm_fpr": 0.4279
+          }
+        },
+        "lc_rag_needle": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.9468,
+            "hal_f1": 0.8593,
+            "cons_f1": 0.819,
+            "hal_recall": 0.9667,
+            "false_alarm_fpr": 0.2833
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.9492,
+            "hal_f1": 0.8788,
+            "cons_f1": 0.8519,
+            "hal_recall": 0.9667,
+            "false_alarm_fpr": 0.2333
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.9385,
+            "hal_f1": 0.8722,
+            "cons_f1": 0.8411,
+            "hal_recall": 0.9667,
+            "false_alarm_fpr": 0.25
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.9389,
+            "hal_f1": 0.8593,
+            "cons_f1": 0.819,
+            "hal_recall": 0.9667,
+            "false_alarm_fpr": 0.2833
+          }
+        }
+      },
+      "suites_topk_lme": {
+        "ood_ragtruth": {
+          "n": 1500,
+          "roc_auc": 0.9022,
+          "hal_f1": 0.7581,
+          "cons_f1": 0.8697,
+          "hal_recall": 0.7595,
+          "false_alarm_fpr": 0.1311
+        },
+        "ood_ragtruth_by_split": {
+          "ood_ragtruth_data2txt": {
+            "n": 492,
+            "roc_auc": 0.902,
+            "hal_f1": 0.8671,
+            "cons_f1": 0.7906,
+            "hal_recall": 0.8419,
+            "false_alarm_fpr": 0.1703
+          },
+          "ood_ragtruth_qa": {
+            "n": 494,
+            "roc_auc": 0.8998,
+            "hal_f1": 0.6321,
+            "cons_f1": 0.8995,
+            "hal_recall": 0.7363,
+            "false_alarm_fpr": 0.134
+          },
+          "ood_ragtruth_summarization": {
+            "n": 514,
+            "roc_auc": 0.8393,
+            "hal_f1": 0.5932,
+            "cons_f1": 0.8788,
+            "hal_recall": 0.5691,
+            "false_alarm_fpr": 0.11
+          }
+        },
+        "ood_summeval": {
+          "n": 1600,
+          "roc_auc": 0.6993,
+          "hal_f1": 0.379,
+          "cons_f1": 0.842,
+          "hal_recall": 0.4184,
+          "false_alarm_fpr": 0.1776
+        },
+        "ood_frank": {
+          "n": 1575,
+          "roc_auc": 0.8731,
+          "hal_f1": 0.8192,
+          "cons_f1": 0.8071,
+          "hal_recall": 0.8775,
+          "false_alarm_fpr": 0.2463
+        },
+        "ood_wikibio_gpt3": {
+          "n": 1907,
+          "roc_auc": 0.794,
+          "hal_f1": 0.8836,
+          "cons_f1": 0.5014,
+          "hal_recall": 0.982,
+          "false_alarm_fpr": 0.6492
+        },
+        "ood_finqa": {
+          "n": 1657,
+          "roc_auc": 0.413,
+          "hal_f1": 0.2248,
+          "cons_f1": 0.1574,
+          "hal_recall": 0.8117,
+          "false_alarm_fpr": 0.9118
+        },
+        "psiloqa_test": {
+          "overall": {
+            "n": 1795,
+            "roc_auc": 0.8672,
+            "hal_f1": 0.9167,
+            "cons_f1": 0.518,
+            "hal_recall": 0.8931,
+            "false_alarm_fpr": 0.3884
+          },
+          "en": {
+            "n": 200,
+            "roc_auc": 0.9296,
+            "hal_f1": 0.9705,
+            "cons_f1": 0.5926,
+            "hal_recall": 0.9476,
+            "false_alarm_fpr": 0.1111
+          },
+          "non_en": {
+            "n": 1595,
+            "roc_auc": 0.8565,
+            "hal_f1": 0.9092,
+            "cons_f1": 0.5139,
+            "hal_recall": 0.8855,
+            "false_alarm_fpr": 0.4
+          }
+        },
+        "lc_rag_needle": {
+          "depth_250_tok": {
+            "n": 120,
+            "roc_auc": 0.9497,
+            "hal_f1": 0.8657,
+            "cons_f1": 0.8302,
+            "hal_recall": 0.9667,
+            "false_alarm_fpr": 0.2667
+          },
+          "depth_800_tok": {
+            "n": 120,
+            "roc_auc": 0.9492,
+            "hal_f1": 0.8788,
+            "cons_f1": 0.8519,
+            "hal_recall": 0.9667,
+            "false_alarm_fpr": 0.2333
+          },
+          "depth_1600_tok": {
+            "n": 120,
+            "roc_auc": 0.9431,
+            "hal_f1": 0.8788,
+            "cons_f1": 0.8519,
+            "hal_recall": 0.9667,
+            "false_alarm_fpr": 0.2333
+          },
+          "depth_3200_tok": {
+            "n": 120,
+            "roc_auc": 0.9439,
+            "hal_f1": 0.8636,
+            "cons_f1": 0.8333,
+            "hal_recall": 0.95,
+            "false_alarm_fpr": 0.25
+          }
+        }
+      },
+      "gpu_latency_64": {
+        "requested_seq_len": 64,
+        "effective_seq_len": 64,
+        "p50_ms": 30.62,
+        "p95_ms": 31.08,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_512": {
+        "requested_seq_len": 512,
+        "effective_seq_len": 512,
+        "p50_ms": 29.79,
+        "p95_ms": 30.0,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpu_latency_2048": {
+        "requested_seq_len": 2048,
+        "effective_seq_len": 2048,
+        "p50_ms": 34.13,
+        "p95_ms": 34.24,
+        "gpu_name": "NVIDIA A100-SXM4-40GB"
+      },
+      "source": "Tamarillo/groundedness-guard-small",
+      "eval_sec": 117.9
+    }
+  }
+}

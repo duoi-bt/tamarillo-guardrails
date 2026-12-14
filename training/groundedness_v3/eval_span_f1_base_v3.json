@@ -1,0 +1,62 @@
+{
+  "benchmark": "s-nlp/PsiloQA (test split, up to 200/lang, gold char spans)",
+  "lc_needle_seed_provenance": {
+    "psiloqa_en_consistent_available": 41,
+    "ragtruth_supplement_consistent": 19,
+    "psiloqa_en_hallucinated": 60
+  },
+  "models": {
+    "tamarillo-base-v3": {
+      "overall": {
+        "n": 1795,
+        "n_with_hal_spans": 1571,
+        "char_precision": 0.6234,
+        "char_recall": 0.4346,
+        "char_f1": 0.5122,
+        "char_iou": 0.3442
+      },
+      "en": {
+        "n": 200,
+        "n_with_hal_spans": 191,
+        "char_precision": 0.6682,
+        "char_recall": 0.6565,
+        "char_f1": 0.6623,
+        "char_iou": 0.4951
+      },
+      "non_en": {
+        "n": 1595,
+        "n_with_hal_spans": 1380,
+        "char_precision": 0.6005,
+        "char_recall": 0.3645,
+        "char_f1": 0.4536,
+        "char_iou": 0.2934
+      }
+    },
+    "tamarillo-base-v2-live": {
+      "overall": {
+        "n": 1795,
+        "n_with_hal_spans": 1571,
+        "char_precision": 0.6439,
+        "char_recall": 0.307,
+        "char_f1": 0.4158,
+        "char_iou": 0.2624
+      },
+      "en": {
+        "n": 200,
+        "n_with_hal_spans": 191,
+        "char_precision": 0.671,
+        "char_recall": 0.55,
+        "char_f1": 0.6045,
+        "char_iou": 0.4331
+      },
+      "non_en": {
+        "n": 1595,
+        "n_with_hal_spans": 1380,
+        "char_precision": 0.6249,
+        "char_recall": 0.2302,
+        "char_f1": 0.3365,
+        "char_iou": 0.2023
+      }
+    }
+  }
+}

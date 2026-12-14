@@ -1,0 +1,30 @@
+{
+  "tamarillo-base-v3": {
+    "n_all": 558,
+    "roc_auc_all": 0.931,
+    "hal_f1_all": 0.8561,
+    "roc_auc_en": 0.924,
+    "roc_auc_non_en": 0.9497
+  },
+  "tamarillo-base-v2-live": {
+    "n_all": 558,
+    "roc_auc_all": 0.9137,
+    "hal_f1_all": 0.8266,
+    "roc_auc_en": 0.9051,
+    "roc_auc_non_en": 0.9413
+  },
+  "vectara-hhem": {
+    "n_all": 558,
+    "roc_auc_all": 0.8341,
+    "hal_f1_all": 0.643,
+    "roc_auc_en": 0.8505,
+    "roc_auc_non_en": 0.7881
+  },
+  "lettucedect-v2-base": {
+    "n_all": 558,
+    "roc_auc_all": 0.9146,
+    "hal_f1_all": 0.8343,
+    "roc_auc_en": 0.9024,
+    "roc_auc_non_en": 0.9439
+  }
+}
