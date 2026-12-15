@@ -179,12 +179,12 @@ class AIImageForensicsGuard:
 
 
 class VoiceDeepfakeGuard:
-    """Zero-PyTorch ONNX 16 kHz audio deepfake detector (`Tamarillo/voice-deepfake-guard-*`)."""
+    """Zero-PyTorch ONNX 16 kHz audio deepfake detector (`Tamarillo/voice-deepfake-guard-*` v3)."""
 
     def __init__(
         self,
         model_id: str = "Tamarillo/voice-deepfake-guard-tiny-en",
-        onnx_filename: str = "onnx/model_int8.onnx",
+        onnx_filename: str = "onnx/model_quantized.onnx",
         threads: int = 4,
     ) -> None:
         import onnxruntime as ort

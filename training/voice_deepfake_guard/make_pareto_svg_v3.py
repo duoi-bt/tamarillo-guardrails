@@ -15,9 +15,10 @@ from pathlib import Path
 
 # (label, color, is_current, dx_size, dy_size, dx_cpu, dy_cpu)
 DISPLAY_CFG = {
-    "tamarillo-v2-tiny-en": ("Tamarillo v2 tiny-en (23.7M)", "#22c55e", True, 9, -8, 10, -8),
+    "tamarillo-v3-tiny-en": ("Tamarillo v3 tiny-en (23.7M)", "#22c55e", True, 9, -8, 10, -8),
     "tamarillo-v3-small-en": ("Tamarillo v3 small-en (94.6M)", "#10b981", True, -210, -10, 10, -10),
     "tamarillo-v3-base": ("Tamarillo v3 base (316M, Multi)", "#06b6d4", True, -215, -12, 10, -10),
+    "tamarillo-v2-tiny-en": ("v2 tiny-en", "#64748b", False, 9, 14, 10, 14),
     "tamarillo-v2-small-en": ("v2 small-en", "#64748b", False, 9, 14, 10, 14),
     "tamarillo-v2-base": ("v2 base", "#64748b", False, -62, 15, 10, 14),
     "gustking-xlsr-315m": ("Gustking XLSR (316M, no ONNX)", "#38bdf8", False, -198, 15, -184, 16),

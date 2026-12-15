@@ -488,6 +488,8 @@ def main() -> None:
     ap.add_argument("--data-dir", type=str, default="/tmp/audio_cache_v2")
     ap.add_argument("--out-dir", type=str, required=True)
     ap.add_argument("--teacher-dir", type=str, default="")
+    ap.add_argument("--teacher2-dir", type=str, default="")
+    ap.add_argument("--teacher2-weight", type=float, default=0.0)
     ap.add_argument("--en-only", action="store_true")
     ap.add_argument("--effort-svd", action="store_true")
     ap.add_argument("--effort-keep-ratio", type=float, default=0.80)
@@ -548,6 +550,12 @@ def main() -> None:
         print(f"[train-v3] Loading frozen bf16 teacher from {args.teacher_dir}...", flush=True)
         teacher_model = AutoModelForAudioClassification.from_pretrained(args.teacher_dir, torch_dtype=torch.bfloat16).to(device).eval()
         for p in teacher_model.parameters():
+            p.requires_grad_(False)
+    teacher2_model = None
+    if args.teacher2_dir and args.teacher2_weight > 0.0:
+        print(f"[train-v3] Loading frozen bf16 teacher #2 ({args.teacher2_weight:.2f}) from {args.teacher2_dir}...", flush=True)
+        teacher2_model = AutoModelForAudioClassification.from_pretrained(args.teacher2_dir, torch_dtype=torch.bfloat16).to(device).eval()
+        for p in teacher2_model.parameters():
             p.requires_grad_(False)
 
     tr_p = sum(p.numel() for p in model.parameters() if p.requires_grad)
@@ -622,8 +630,14 @@ def main() -> None:
                 with torch.no_grad():
                     with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                         t_logits = teacher_model(input_values=inp, attention_mask=mask).logits.float()
+                        if teacher2_model is not None and args.teacher2_weight > 0.0:
+                            t2_logits = teacher2_model(input_values=inp, attention_mask=mask).logits.float()
+                            w2 = float(args.teacher2_weight)
+                            t_probs = (1.0 - w2) * F.softmax(t_logits / args.kd_temp, dim=-1) + w2 * F.softmax(t2_logits / args.kd_temp, dim=-1)
+                        else:
+                            t_probs = F.softmax(t_logits / args.kd_temp, dim=-1)
                 T = args.kd_temp
-                kl = F.kl_div(F.log_softmax(logits / T, dim=-1), F.softmax(t_logits / T, dim=-1), reduction="batchmean") * (T * T)
+                kl = F.kl_div(F.log_softmax(logits / T, dim=-1), t_probs, reduction="batchmean") * (T * T)
                 loss = (1.0 - args.kd_weight) * loss + args.kd_weight * kl
 
             (loss / args.grad_accum).backward()

@@ -23,6 +23,21 @@ from pathlib import Path
 from typing import Any
 
 VARIANTS = {
+    "tiny-en": {
+        "repo": "Tamarillo/voice-deepfake-guard-tiny-en",
+        "eval_key": "tamarillo-v3-tiny-en",
+        "v2_key": "tamarillo-v2-tiny-en",
+        "base_model": "ntu-spml/distilhubert",
+        "langs": ["en"],
+        "lang_desc": "English",
+        "params_str": "23.7M",
+        "layer_desc": "3 fused states (CNN + 2 DistilHuBERT transformer layers)",
+        "tier_title": "v3 Ultra-Fast Browser WASM & Edge Audio Deepfake Detector (23.7M, EN, 22.7 ms / 1s CPU)",
+        "deploy_targets": "100% client-side Browser WASM (`Transformers.js`), real-time edge CPU voice-agent gateways, and Hugging Face `audio-classification` pipelines",
+        "tags": ["audio-deepfake-detection", "anti-spoofing", "voice-security", "agent-forensics", "distilhubert", "onnx", "transformers.js"],
+        "src_dir": Path("/outputs/b15dc7fb8fdf/tiny_en_v3_warm_ens"),
+        "onnx_files": ("model.onnx", "model_fp16.onnx", "model_quantized.onnx"),
+    },
     "small-en": {
         "repo": "Tamarillo/voice-deepfake-guard-small-en",
         "eval_key": "tamarillo-v3-small-en",
@@ -58,7 +73,8 @@ VARIANTS = {
 MODEL_ORDER = [
     ("tamarillo-v3-base", "Tamarillo v3 `base` (XLS-R-300M)", "315.7M", "FP32+INT8"),
     ("tamarillo-v3-small-en", "Tamarillo v3 `small-en` (HuBERT-B)", "94.6M", "FP32+FP16+INT8"),
-    ("tamarillo-v2-tiny-en", "Tamarillo v2 `tiny-en` (DistilHuBERT)", "23.7M", "FP32+FP16+INT8"),
+    ("tamarillo-v3-tiny-en", "Tamarillo v3 `tiny-en` (DistilHuBERT)", "23.7M", "FP32+FP16+INT8"),
+    ("tamarillo-v2-tiny-en", "Tamarillo v2 `tiny-en` (prev)", "23.7M", "FP32+FP16+INT8"),
     ("tamarillo-v2-base", "Tamarillo v2 `base` (prev)", "315.7M", "FP32+FP16+INT8"),
     ("tamarillo-v2-small-en", "Tamarillo v2 `small-en` (prev)", "94.6M", "FP32+FP16+INT8"),
     ("gustking-xlsr-315m", "`Gustking/wav2vec2-large-xlsr-deepfake-audio-classification`", "315.7M", "None"),
@@ -82,9 +98,11 @@ def _build_merged_eval() -> dict[str, Any]:
     v2_all = json.loads(Path("/workspace/voice_deepfake_guard/unified_audio_eval_v2.json").read_text(encoding="utf-8"))["models"]
     v3_base = json.loads(Path("/outputs/59a02b80074c/eval_base_v3_full.json").read_text(encoding="utf-8"))["models"]["tamarillo-v3-base-full"]
     v3_small = json.loads(Path("/outputs/9ec54d71c182/eval_small-en_v3.json").read_text(encoding="utf-8"))["models"]["tamarillo-v3-small-en"]
+    v3_tiny = json.loads(Path("/outputs/b15dc7fb8fdf/eval_tiny_en_v3_vs_v2.json").read_text(encoding="utf-8"))["models"]["tamarillo-v3-tiny-en"]
     merged = dict(v2_all)
     merged["tamarillo-v3-base"] = v3_base
     merged["tamarillo-v3-small-en"] = v3_small
+    merged["tamarillo-v3-tiny-en"] = v3_tiny
     out = {"models": merged}
     Path("/workspace/voice_deepfake_guard/unified_audio_eval_v3.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     return out
@@ -145,6 +163,30 @@ def build_readme(
         tradeoff_note = (
             f"While `base` v3 sets new #1 records on `[Z4]` (`{z4_eer*100:.2f}%`), `Commercial TTS` (`{comm['eer']*100:.2f}%`, `{comm['tpr_at_5fpr']*100:.1f}%` TPR@5%), `DFADD` (`{df['eer']*100:.2f}%`), `DECRO_zh` (`{zh['eer']*100:.2f}%`), and `Kokoro-2026` (`{kok['eer']*100:.2f}%`), `ASVspoof5` Eval shifted from v2 `{v2_su['ood_asvspoof5']['eer']*100:.2f}%` -> `{a5['eer']*100:.2f}%` (`small-en` v2 `9.65%` & `small-en` v3 `{eval_models['tamarillo-v3-small-en']['suites']['ood_asvspoof5']['eer']*100:.2f}%` lead `ASVspoof5`; `base` v3 still beats `Gustking` `21.75%` and `mo-thecreator` `29.40%`), and `base` v2 retains a slight edge on `In-The-Wild` (`3.00%` vs `{itw['eer']*100:.2f}%`). Additionally, the FP16 ONNX export was withheld on `base` v3 after triggering NaN overflow under XLS-R activations during our strict `n=32` parity gate (use `onnx/model_quantized.onnx` `{q8['size_mb']:.1f} MB` INT8 or `onnx/model.onnx` FP32)."
         )
+    elif variant == "tiny-en":
+        assert fp16 is not None
+        highlights_md = "\n".join([
+            f"- **New `23.7M` Edge & Browser WASM Record on BOTH 4-Suite Strict Zero-Touch OOD (`[Z4]`: `{z4_eer*100:.2f}%` EER / `{z4_auc:.4f}` AUC vs. v2 `{v2_z4_eer*100:.2f}%` / `{v2_z4_auc:.4f}` — `-{(v2_z4_eer-z4_eer)*100:.2f}pp` EER) AND 5-Suite Public Mean (`[5S]`: `{m5_eer*100:.2f}%` EER / `{m5_auc:.4f}` AUC vs. v2 `{v2_m5_eer*100:.2f}%`), beating `4×` larger `mo-thecreator` (`95M`, `20.54%`) and `MelodyMachine-v2` (`95M`, `42.66%`)!**",
+            f"- **Major Telephony, Diffusion & Real-Speaker FPR Wins vs. v2:** Cuts `DFADD` Diffusion EER nearly in half (**`{v2_su['ood_dfadd_diffusion']['eer']*100:.2f}% -> {df['eer']*100:.2f}%`**, `{df['roc_auc']:.4f}` AUC; real FPR `{v2_su['ood_dfadd_diffusion']['real_fpr_050']*100:.1f}% -> {df['real_fpr_050']*100:.1f}%`), cuts `ASVspoof2021 LA` telephony EER by **`-{(v2_su['ood_asvspoof2021_la']['eer']-a21['eer'])*100:.2f}pp`** (`{v2_su['ood_asvspoof2021_la']['eer']*100:.2f}% -> {a21['eer']*100:.2f}%`; real FPR halved `{v2_su['ood_asvspoof2021_la']['real_fpr_050']*100:.1f}% -> {a21['real_fpr_050']*100:.1f}%`), lifts `Kokoro-2026` AUC by **`+{(kok['roc_auc']-v2_su['ood_kokoro_2026']['roc_auc'])*100:.2f}pp`** (`{v2_su['ood_kokoro_2026']['roc_auc']:.4f} -> {kok['roc_auc']:.4f}`), cuts zero-touch `DECRO_zh` to **`{zh['eer']*100:.2f}%`**, and halves `Commercial TTS` real-speaker FPR@0.50 (`{v2_comm['real_fpr_050']*100:.1f}% -> {comm['real_fpr_050']*100:.1f}%`)!",
+            f"- **All 3/3 `100.0%`-Argmax-Parity ONNX Exports (`44×` Real-Time on CPU):** Ships **`{q8['size_mb']:.1f} MB` INT8** (`max Δp = {q8['parity']['max_abs_prob_diff']:.5f}`, **`{q8_1s:.1f} ms` / 1s CPU** — `{mo_1s/q8_1s:.2f}×` faster than `mo-thecreator` `{mo_1s:.1f} ms`!), **`{fp16['size_mb']:.1f} MB` FP16** (`max Δp = {fp16['parity']['max_abs_prob_diff']:.5f}`), and **`{fp32['size_mb']:.1f} MB` FP32**.",
+        ])
+        onnx_note = f"  # {q8['size_mb']:.1f} MB INT8 ({q8_1s:.1f} ms / 1s audio); also onnx/model_fp16.onnx ({fp16['size_mb']:.1f} MB) & onnx/model.onnx ({fp32['size_mb']:.1f} MB)"
+        tier_tip = (
+            f"\n### 100% Client-Side Browser WASM (`Transformers.js` v3 — `{q8['size_mb']:.1f} MB` INT8)\n\n"
+            f"```javascript\n"
+            f"import {{ pipeline }} from \"@huggingface/transformers\";\n\n"
+            f"const clf = await pipeline(\"audio-classification\", \"{repo}\", {{ dtype: \"q8\" }});\n"
+            f"const scores = await clf(new Float32Array(16000 * 2)); // 16 kHz mono Float32Array (up to 4s)\n"
+            f"console.log(scores); // [{{ label: 'real', score: ... }}, {{ label: 'fake', score: ... }}]\n"
+            f"```\n\n"
+            f"> **Browser WASM & Edge Tier (`v3`):** Ships all 3 `100.0%`-parity ONNX variants (`{q8['size_mb']:.1f} MB` INT8 at `{q8_1s:.1f} ms` / 1s CPU, `{fp16['size_mb']:.1f} MB` FP16, `{fp32['size_mb']:.1f} MB` FP32). For higher server accuracy, use [`Tamarillo/voice-deepfake-guard-small-en`](https://huggingface.co/Tamarillo/voice-deepfake-guard-small-en) (`94.6M`, `10.49%` `[Z4]` EER) or flagship multilingual [`Tamarillo/voice-deepfake-guard-base`](https://huggingface.co/Tamarillo/voice-deepfake-guard-base) (`315.7M`, `6.78%` `[Z4]` EER).\n"
+        )
+        recipe_bullet = (
+            f"**v3 Training Recipe (`tiny-en`, `23.7M`):** Warm-started from `Tamarillo/voice-deepfake-guard-tiny-en` v2 (`ntu-spml/distilhubert`, `use_weighted_layer_sum=True`, CNN unfrozen) and trained for `{summary['epochs']}` epochs (`LR=3.0e-5`) on `{summary['train_examples']:,}` English clips (`{summary['val_examples']:,}` val; `val_eer = {cal['val_eer']*100:.2f}%`, `val_auc = {cal['val_auc']:.4f}`) with **Born-Again 2-Teacher Ensemble KD (`0.50` `base` v3 `6.78%` EER + `0.50` live `tiny-en` v2, `w=0.50, T=2.0`) + Focal CE + Alpha-Normalized Asymmetric `OC-Softmax` (`w=0.35`, `m_real=0.90`, `m_fake=0.20`) + `SupCon` (`w=0.15`)**, codec-aware RawBoost 4 + Telephony, 35% short-window streaming curriculum, and worst-condition validation EER selection."
+        )
+        tradeoff_note = (
+            f"While `tiny-en` v3 improves over `tiny-en` v2 on `[Z4]` (`{v2_z4_eer*100:.2f}% -> {z4_eer*100:.2f}%`), `[5S]` (`{v2_m5_eer*100:.2f}% -> {m5_eer*100:.2f}%`), `DFADD` (`-2.79pp`), `ASVspoof2021 LA` (`-2.05pp`), `DECRO_zh` (`-0.50pp`), `Kokoro-2026` AUC (`+3.40pp`), and halves real-speaker FPR across suites, `tiny-en` v2 retains a slight edge on `In-The-Wild` EER (`{v2_su['ood_in_the_wild']['eer']*100:.2f}%` vs `{itw['eer']*100:.2f}%`), and default-`0.50` recall on `Commercial TTS` is more conservative (`{comm['fake_rec_050']*100:.1f}%` at `{comm['real_fpr_050']*100:.1f}%` real FPR vs. v2 `{v2_comm['fake_rec_050']*100:.1f}%` at `{v2_comm['real_fpr_050']*100:.1f}%` FPR — lower threshold `τ` to `0.15–0.25` for high-recall screening). Larger server tiers `small-en` v3 (`10.49%`) and `base` v3 (`6.78%`) remain stronger when `23.7M` edge/WASM constraints do not apply."
+        )
     else:
         assert fp16 is not None
         highlights_md = "\n".join([
@@ -181,7 +223,7 @@ def build_readme(
     min_s1la = min(eval_models[k]["streaming"]["ood_asvspoof2021_la"]["1.0s"]["eer"] for k in stream_keys)
 
     ladder_specs = [
-        ("tiny-en", "Tamarillo/voice-deepfake-guard-tiny-en", "v2", "ntu-spml/distilhubert", "23.7M", "English", "tamarillo-v2-tiny-en", tiny_arts, f"{tiny_arts['int8']['size_mb']:.1f} MB (INT8) / {tiny_arts['fp16']['size_mb']:.1f} MB (FP16)"),
+        ("tiny-en", "Tamarillo/voice-deepfake-guard-tiny-en", "v3", "ntu-spml/distilhubert", "23.7M", "English", "tamarillo-v3-tiny-en", tiny_arts, f"{tiny_arts['int8']['size_mb']:.1f} MB (INT8) / {tiny_arts['fp16']['size_mb']:.1f} MB (FP16)"),
         ("small-en", "Tamarillo/voice-deepfake-guard-small-en", "v3", "facebook/hubert-base-ls960", "94.6M", "English", "tamarillo-v3-small-en", small_arts, f"{small_arts['int8']['size_mb']:.1f} MB (INT8) / {small_arts['fp16']['size_mb']:.1f} MB (FP16)"),
         ("base", "Tamarillo/voice-deepfake-guard-base", "v3", "facebook/wav2vec2-xls-r-300m", "315.7M", "Multilingual", "tamarillo-v3-base", base_arts, f"{base_arts['int8']['size_mb']:.1f} MB (INT8) / {base_arts['fp32']['size_mb']:.1f} MB (FP32)"),
     ]
@@ -370,7 +412,7 @@ model-index:
 
 ## Model Family & Recommended Tier
 
-- **Interactive Browser WASM Demo:** [`Tamarillo/voice-deepfake-guard-demo`](https://huggingface.co/spaces/Tamarillo/voice-deepfake-guard-demo) (100% client-side microphone & audio-drop inference running `tiny-en` v2 locally).
+- **Interactive Browser WASM Demo:** [`Tamarillo/voice-deepfake-guard-demo`](https://huggingface.co/spaces/Tamarillo/voice-deepfake-guard-demo) (100% client-side microphone & audio-drop inference running `tiny-en` v3 locally).
 - **Companion Open Apache-2.0 Corpus:** [`Tamarillo/voice-deepfake-codecs-2026`](https://huggingface.co/datasets/Tamarillo/voice-deepfake-codecs-2026) (`3,770` matched 2025–2026 zero-shot clones/VC + 9 clean/PSTN/VoIP `ffmpeg` codecs + balanced held-out cross-generator `Kokoro-82M` OOD test split).
 
 | Model | Backbone | Params | Scope | 4-Suite Zero-Touch [Z4] (EER ↓ / AUC ↑) | 5-Suite Mean [5S] (EER ↓ / AUC ↑) | CPU INT8 @ 1.0s | Shipped ONNX |
@@ -486,7 +528,7 @@ Hardware: GCP `a2-highgpu-1g` (Intel Xeon Cascade Lake @ 2.20 GHz, AVX-512, 4 OR
 - **Training Corpora (100% Commercially Permissive — matching YAML `datasets`):**
   1. Official **ASVspoof 5 Train/Dev** (`jungjee/asvspoof5`, `ODC-BY`) — speaker- and attack-disjoint from ASVspoof 5 Eval (`A17–A32`).
   2. **CD-ADD** (`SpeechAntiSpoofingBenchmarks/CD-ADD`, `CC-BY-4.0`).
-  3. **CVoiceFake (small)** (`SpeechAntiSpoofingBenchmarks/CVoiceFake_small`, `CC-BY-4.0`) — multilingual split (`en, de, fr, it, es, ja, zh`, matching YAML `language` metadata on `base`; `en` and `zh` are formally benchmarked, while `de/fr/it/es/ja` are present in training only and not yet formally evaluated).
+  3. **CVoiceFake (small)** (`SpeechAntiSpoofingBenchmarks/CVoiceFake_small`, `CC-BY-4.0`) — {"English slice (`en`) for this English-only tier" if variant != "base" else "multilingual split (`en, de, fr, it, es, ja, zh`, matching YAML `language` metadata on `base`; `en` and `zh` are formally benchmarked, while `de/fr/it/es/ja` are present in training only and not yet formally evaluated)"}.
   4. **Matched 2025–2026 Voice Clones & Real-Speaker Pairings** ([`Tamarillo/voice-deepfake-codecs-2026`](https://huggingface.co/datasets/Tamarillo/voice-deepfake-codecs-2026), `Apache-2.0`/`MIT`) paired 1:1 with bonafide human speech from `openslr/librispeech_asr` (`CC-BY-4.0`), `edinburghcstr/ami` (`CC-BY-4.0`), and `PolyAI/minds14` (`CC-BY-4.0`), plus `16,000` symmetric real `ffmpeg` PSTN/VoIP codec copies (`mulaw_8k`, `alaw_8k`, `opus_8k/12k/16k`, `g722`, `mp3_32k`, `aac_32k`).
 - **Validation Calibration (`n={summary['val_examples']:,}` speaker-disjoint val):** Val EER = `{cal['val_eer']*100:.2f}%`, Val ROC-AUC = `{cal['val_auc']:.4f}`, temperature `T = {cal['temperature']:.4f}`, calibrated ECE = `{cal['calibrated_ece_fake']:.4f}`, reference cutoffs `τ_5%FPR = {cal['thr_val_5pct_fpr']:.4f}`, `τ_1%FPR = {cal['thr_val_1pct_fpr']:.4f}`.
 
@@ -551,7 +593,7 @@ def main() -> None:
     merged = _build_merged_eval()
     eval_models = merged["models"]
     all_onnx = {
-        "tiny-en": json.loads(Path("/outputs/aed8286b2a9f/tiny_en_v2/onnx_bench.json").read_text(encoding="utf-8")),
+        "tiny-en": json.loads(Path("/outputs/b15dc7fb8fdf/tiny_en_v3_warm_ens/onnx_bench.json").read_text(encoding="utf-8")),
         "small-en": json.loads(Path("/outputs/9ec54d71c182/small_en_v3/onnx_bench.json").read_text(encoding="utf-8")),
         "base": json.loads(Path("/outputs/59a02b80074c/base_v3_full/onnx_bench.json").read_text(encoding="utf-8")),
     }
@@ -562,7 +604,8 @@ def main() -> None:
     gk_1s = float(gk_cpu["artifacts"]["fp32"]["cpu_bench"]["1.0s"]["p50_ms"])
 
     cpu_map = {
-        "tamarillo-v2-tiny-en": all_onnx["tiny-en"]["artifacts"]["int8"]["cpu_bench"]["1.0s"]["p50_ms"],
+        "tamarillo-v3-tiny-en": all_onnx["tiny-en"]["artifacts"]["int8"]["cpu_bench"]["1.0s"]["p50_ms"],
+        "tamarillo-v2-tiny-en": 23.02,
         "tamarillo-v3-small-en": all_onnx["small-en"]["artifacts"]["int8"]["cpu_bench"]["1.0s"]["p50_ms"],
         "tamarillo-v3-base": all_onnx["base"]["artifacts"]["int8"]["cpu_bench"]["1.0s"]["p50_ms"],
         "tamarillo-v2-small-en": 32.72,
