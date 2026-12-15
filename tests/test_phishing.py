@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import unittest
 
-from tamarillo_guardrails.phishing import PhishingGuard, PhishingResult, decode_phishing_logits
+from tamarillo_guardrails.phishing import (
+    PhishingGuard,
+    PhishingResult,
+    _default_onnx_filename,
+    decode_phishing_logits,
+)
 
 
 class TestPhishingAdapter(unittest.TestCase):
@@ -55,6 +60,11 @@ class TestPhishingAdapter(unittest.TestCase):
         self.assertEqual(res.label, "benign")
         self.assertFalse(res.is_phishing)
         self.assertEqual(res.phishing_prob, 0.0)
+
+    def test_default_onnx_filename_per_size(self) -> None:
+        self.assertEqual(_default_onnx_filename("Tamarillo/phishing-guard-tiny-en"), "onnx/model.onnx")
+        self.assertEqual(_default_onnx_filename("Tamarillo/phishing-guard-small"), "onnx/model_quantized.onnx")
+        self.assertEqual(_default_onnx_filename("Tamarillo/phishing-guard-base"), "onnx/model_quantized.onnx")
 
 
 if __name__ == "__main__":

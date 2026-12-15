@@ -1,7 +1,9 @@
 """Apache-2.0 Unified Email, URL & AgentPhishing Guardrail Adapter (PyTorch & Zero-PyTorch ONNX).
 
-Supports `Tamarillo/phishing-guard-tiny-en` (32.0M, EN, 9.6 ms URLs / 30.9 ms 256-tok emails on CPU FP32 ONNX)
-and `Tamarillo/phishing-guard-small` (140.6M, 10 languages, #1 on 4-suite zero-touch OOD, 0.7% Benign Transactional FPR).
+Supports:
+  - `Tamarillo/phishing-guard-tiny-en` (32.0M, EN, 9.6 ms URLs / 30.9 ms 256-tok emails on CPU FP32 ONNX)
+  - `Tamarillo/phishing-guard-small`   (140.6M, 10 langs, 0.957 4-OOD AUC, 0.7% Transactional FPR, 256 MB Gather-INT8)
+  - `Tamarillo/phishing-guard-base`    (307.5M, 10 langs, #1 0.973 4-OOD AUC / 0.880 F1@0.50, 611 MB Gather-INT8)
 Includes optional per-modality calibration (`calibration.json`) for `email`, `url`, and `agent_tool_output`.
 """
 
@@ -47,6 +49,11 @@ def decode_phishing_logits(
     )
 
 
+def _default_onnx_filename(model_id: str) -> str:
+    """Select the fastest 100%-parity ONNX artifact available for each Tamarillo size."""
+    return "onnx/model.onnx" if "tiny" in model_id.lower() else "onnx/model_quantized.onnx"
+
+
 class PhishingGuard:
     """Zero-PyTorch ONNX or PyTorch unified Email + URL + AgentPhishing classifier."""
 
@@ -54,7 +61,7 @@ class PhishingGuard:
         self,
         model_id: str = "Tamarillo/phishing-guard-small",
         backend: str = "onnx",
-        onnx_filename: str = "onnx/model.onnx",
+        onnx_filename: str | None = None,
         max_length: int = 2048,
         threads: int = 4,
         use_calibration: bool = False,
@@ -64,6 +71,7 @@ class PhishingGuard:
 
         self.model_id = model_id
         self.backend = backend
+        self.onnx_filename = onnx_filename or _default_onnx_filename(model_id)
         self.max_length = max_length
         self.use_calibration = use_calibration
         self.calibration: dict[str, Any] | None = None
@@ -77,7 +85,7 @@ class PhishingGuard:
         if backend == "onnx":
             import onnxruntime as ort
 
-            onnx_path = hf_hub_download(model_id, onnx_filename)
+            onnx_path = hf_hub_download(model_id, self.onnx_filename)
             opts = ort.SessionOptions()
             opts.intra_op_num_threads = threads
             self.session = ort.InferenceSession(onnx_path, sess_options=opts, providers=["CPUExecutionProvider"])
