@@ -11,7 +11,8 @@ import math
 from pathlib import Path
 
 CFG = {
-    "tamarillo-v2-tiny": ("Tamarillo tiny v2.1 (22M, 384px)", "#f59e0b", True),
+    "tamarillo-v3-tiny": ("Tamarillo tiny v3 (22M, 384px)", "#f59e0b", True),
+    "tamarillo-v2-tiny": ("tiny v2.1", "#94a3b8", False),
     "tamarillo-v3-small": ("Tamarillo small v3 (93M, 224px)", "#ef4444", True),
     "tamarillo-v3-base": ("Tamarillo base v3 (316M, 384px)", "#f97316", True),
     "tamarillo-v2-small": ("small v2", "#94a3b8", False),
@@ -76,16 +77,17 @@ def main() -> None:
         y2 = sy1(float(data["tamarillo-v3-small"]["z4_mean_eer"]) * 100.0)
         lines.append(f'<line x1="{x1:.1f}" y1="{y1 + 5:.1f}" x2="{x1:.1f}" y2="{y2 - 8:.1f}" stroke="#facc15" stroke-width="2" marker-end="url(#arr)"/>')
 
-    # Pareto polyline through tiny v2.1 -> small v3 -> base v3
+    # Pareto polyline through tiny v3 (or v2.1) -> small v3 -> base v3
+    tiny_k = "tamarillo-v3-tiny" if "tamarillo-v3-tiny" in data else "tamarillo-v2-tiny"
     pts = []
-    for k in ("tamarillo-v2-tiny", "tamarillo-v3-small", "tamarillo-v3-base"):
+    for k in (tiny_k, "tamarillo-v3-small", "tamarillo-v3-base"):
         if k in data:
             pts.append(f"{sx1(float(data[k]['params_m'])):.1f},{sy1(float(data[k]['z4_mean_eer']) * 100.0):.1f}")
     if len(pts) >= 2:
         lines.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="5,4" opacity="0.8"/>')
 
     pos_a = {
-        "tamarillo-v2-tiny": (9, 13, "start"),
+        tiny_k: (9, 13, "start"),
         "tamarillo-v3-small": (-9, 14, "end"),
         "tamarillo-v3-base": (-9, -9, "end"),
         "tamarillo-v2-small": (-9, -6, "end"),
@@ -133,7 +135,7 @@ def main() -> None:
     pos_b = {
         "tamarillo-v3-base": (9, -8, "start"),
         "tamarillo-v3-small": (9, 13, "start"),
-        "tamarillo-v2-tiny": (9, 12, "start"),
+        tiny_k: (9, 12, "start"),
         "ateeqq-siglip-93m": (9, -7, "start"),
         "haywoodsloan-195m": (9, -7, "start"),
         "organika-sdxl-87m": (-9, 12, "end"),
