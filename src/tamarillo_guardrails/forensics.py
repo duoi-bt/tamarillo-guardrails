@@ -145,25 +145,31 @@ class AITextForensicsGuard:
 
 
 class AIImageForensicsGuard:
-    """Zero-PyTorch ONNX AI-generated image detector (`Tamarillo/ai-image-forensics-guard-*`)."""
+    """Zero-PyTorch ONNX AI-generated image detector (`Tamarillo/ai-image-forensics-guard-*` v3)."""
 
     def __init__(
         self,
         model_id: str = "Tamarillo/ai-image-forensics-guard-tiny",
         onnx_filename: str = "onnx/model_fp16.onnx",
-        image_size: int = 224,
+        image_size: int | None = None,
         threads: int = 4,
     ) -> None:
         import onnxruntime as ort
         from huggingface_hub import hf_hub_download
 
         self.model_id = model_id
-        self.image_size = image_size
         onnx_path = hf_hub_download(model_id, onnx_filename)
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
         self.session = ort.InferenceSession(onnx_path, sess_options=opts, providers=["CPUExecutionProvider"])
-        self.input_name = self.session.get_inputs()[0].name
+        inp = self.session.get_inputs()[0]
+        self.input_name = inp.name
+        if image_size is not None:
+            self.image_size = int(image_size)
+        elif isinstance(inp.shape, (list, tuple)) and len(inp.shape) >= 4 and isinstance(inp.shape[2], int) and inp.shape[2] > 0:
+            self.image_size = int(inp.shape[2])
+        else:
+            self.image_size = 224 if "small" in model_id else 384
 
     def detect(self, image: Any, threshold: float = 0.50) -> ForensicsResult:
         pixel_values = preprocess_image_rgb(image, size=self.image_size)
