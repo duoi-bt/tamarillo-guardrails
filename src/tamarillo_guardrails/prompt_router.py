@@ -102,7 +102,9 @@ class PromptComplexityRouter:
 
     def classify(self, prompt: str) -> ComplexityRouteResult:
         if not prompt or not prompt.strip():
-            return ComplexityRouteResult("EASY", 1.0, {"EASY": 1.0, "MEDIUM": 0.0, "HARD": 0.0}, self.temperature)
+            weak_lbl = "WEAK_MODEL_SUFFICIENT" if "WEAK_MODEL_SUFFICIENT" in self.id2label.values() else "EASY"
+            probs = {lbl: (1.0 if lbl == weak_lbl else 0.0) for lbl in self.id2label.values()}
+            return ComplexityRouteResult(weak_lbl, 1.0, probs, self.temperature)
         enc = self.tokenizer(
             prompt,
             truncation=True,
@@ -133,5 +135,12 @@ class PromptComplexityRouter:
         hard: str = "o3",
     ) -> tuple[str, ComplexityRouteResult]:
         res = self.classify(prompt)
-        mapping = {"EASY": easy, "MEDIUM": medium, "HARD": hard}
+        mapping = {
+            "WEAK_MODEL_SUFFICIENT": easy,
+            "MODERATE_TIE": medium,
+            "STRONG_MODEL_NEEDED": hard,
+            "EASY": easy,
+            "MEDIUM": medium,
+            "HARD": hard,
+        }
         return mapping.get(res.tier, medium), res

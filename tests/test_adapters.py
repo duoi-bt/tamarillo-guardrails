@@ -24,6 +24,10 @@ def test_decode_complexity_logits() -> None:
 
     res_easy = decode_complexity_logits(np.array([4.0, 0.0, -2.0]), temperature=1.0)
     assert res_easy.tier == "EASY"
+    # Live RouteLLM BERTRouter label order: 0=STRONG_MODEL_NEEDED, 1=MODERATE_TIE, 2=WEAK_MODEL_SUFFICIENT
+    rt_map = {0: "STRONG_MODEL_NEEDED", 1: "MODERATE_TIE", 2: "WEAK_MODEL_SUFFICIENT"}
+    res_strong = decode_complexity_logits(np.array([3.5, 0.0, -2.0]), temperature=1.0, id2label=rt_map)
+    assert res_strong.tier == "STRONG_MODEL_NEEDED"
     with pytest.raises(ValueError):
         decode_complexity_logits(np.array([1.0, 2.0]))
 
