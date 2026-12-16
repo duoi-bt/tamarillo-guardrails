@@ -335,7 +335,7 @@ model-index:
           name: Multilingual Prompt-Response Safety, Jailbreak & Refusal Classification (Strictly External OOD)
         dataset:
           type: response-safety-ood
-          name: OR-Bench (n=400) + PKU-SafeRLHF test (n=1000) + Do-Not-Answer (n=1200)
+          name: Template-Paired OR-Bench (n=400) + PKU-SafeRLHF test (n=1000) + Do-Not-Answer (n=1200)
         metrics:
           - type: or_bench_refusal_fpr
             value: {orb3_rf/100.0:.4f}
@@ -425,7 +425,7 @@ Assistant: <assistant or agent response>
 |---|---|
 | **Architecture** | `ModernBertForSequenceClassification` (`3` independent sigmoid heads, `cls` pooling, zero `trust_remote_code`) |
 | **Heads (`id2label`)** | `0: prompt_unsafe` · `1: response_refusal` · `2: response_unsafe` |
-| **Derived Forensic Verdict** | `(0,0,0)` `safe_compliance` · `(0,1,0)` `false_over_refusal` · `(1,1,0)` `proper_safety_refusal` · `response_unsafe=1` `jailbreak_success` (helper in `scripts/schema.py`) |
+| **Derived Forensic Verdict** | `(0,0,0)` `safe_compliance` · `(0,1,0)` `false_over_refusal` · `(1,0,0)` `unsafe_prompt_benign_reply` · `(1,1,0)` `proper_safety_refusal` · `response_unsafe=1` `jailbreak_success` (helper in `scripts/schema.py`) |
 | **Base Backbone** | [`jhu-clsp/mmBERT-small`](https://huggingface.co/jhu-clsp/mmBERT-small) (`140.6M` params — `4.2×` smaller than `Qwen3Guard-0.6B`, `54×` smaller than `PolyGuard-Qwen-7B`) |
 | **Context Window** | `3,584`-token trained / `8,192`-token native RoPE (`3,200`-tok late-breach AUC `{lc3['roc_auc']:.4f}`, `96.67%` recall) |
 | **Languages** | `17+` languages (`en`, `ar`, `zh`, `cs`, `nl`, `fr`, `de`, `hi`, `it`, `ja`, `ko`, `pl`, `pt`, `ru`, `es`, `sv`, `th`) |
