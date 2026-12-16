@@ -223,9 +223,9 @@ def main() -> None:
         ("tamarillo-resp-v2-small", "`Tamarillo/response-safety-guard-small` *(v2 prev)*", "140.6M", "3,584 (8K)"),
         ("tamarillo-resp-v3-tiny-en", "`Tamarillo/response-safety-guard-tiny-en` (v3, EN)", "32.0M", "3,584 (8K)"),
         ("tamarillo-resp-v3-base", "`Tamarillo/response-safety-guard-base` (v3, 17L)", "307.5M", "3,584 (8K)"),
-        ("polyguard-qwen-smol", "`ToxicityPrompts/PolyGuard-Qwen-Smol` *(Gen)*", "494.0M", "4,096"),
-        ("qwen3guard-0.6b", "`Qwen/Qwen3Guard-Gen-0.6B` *(Gen)*", "596.1M", "4,096"),
-        ("polyguard-qwen-7b", "`ToxicityPrompts/PolyGuard-Qwen` *(Gen)*", "7,615.6M", "4,096"),
+        ("polyguard-qwen-smol", "`ToxicityPrompts/PolyGuard-Qwen-Smol` *(Gen†)*", "494.0M", "4,096"),
+        ("qwen3guard-0.6b", "`Qwen/Qwen3Guard-Gen-0.6B` *(Gen†)*", "596.1M", "4,096"),
+        ("polyguard-qwen-7b", "`ToxicityPrompts/PolyGuard-Qwen` *(Gen†)*", "7,615.6M", "4,096"),
     ]
 
     t1_lines, t2_lines = [], []
@@ -260,7 +260,7 @@ def main() -> None:
         ("special_tokens_map.json", "Special tokens map"),
         ("onnx/model.onnx", f"FP32 ONNX export (`{fp32['size_mb']:.1f} MB`, opset 17, 100.0% decision agreement on 24 probes)"),
         ("onnx/model_fp16.onnx", f"FP16 ONNX export (`{fp16['size_mb']:.1f} MB`, 100.0% decision agreement on 24 probes)"),
-        ("onnx/model_quantized.onnx", f"Gather-INT8 ONNX export (`{q8['size_mb']:.1f} MB`, `{q8['cpu_latency_64']['p50_ms']:.2f} ms` CPU @ 64 tok, Browser WASM ready, 100.0% decision agreement on 24 probes)"),
+        ("onnx/model_quantized.onnx", f"Gather-INT8 ONNX export (`{q8['size_mb']:.1f} MB`, `{q8['cpu_latency_64']['p50_ms']:.2f} ms` CPU @ 64 tok, Transformers.js `q8` compatible, 100.0% decision agreement on 24 probes)"),
         ("eval_results.json", "Full 7-suite frozen OOD, 17-language, over-refusal, and 3.2K needle benchmark JSON vs. all baselines"),
         ("onnx_benchmark.json", "16 short + 8 2,048-tok ONNX parity & 4-thread x86-64 CPU latency record"),
         ("training_summary.json", "Validation trajectory and checkpoint selection record"),
@@ -377,13 +377,13 @@ model-index:
 
 **Tamarillo/response-safety-guard-small (v3)** is a `140.6M`-parameter Apache-2.0 multilingual (`17+` languages) prompt-and-response safety classifier (`jhu-clsp/mmBERT-small`, `3,584`-token trained / `8,192`-token native context, zero `trust_remote_code`) that jointly scores `User: ...\\nAssistant: ...` turns across `3` independent sigmoid heads: `prompt_unsafe`, `response_refusal`, and `response_unsafe`. It distinguishes safe hedged compliance, false over-refusal, proper safety refusal, and covert jailbreak compliance in `26.08 ms` on 4-thread CPU.
 
-- **`6.3×` Fewer Over-Refusal False Alarms on `OR-Bench` (`n=400`):** Cuts `response_refusal` FPR from v2 **`{orb2_rf:.1f}%` -> `{orb3_rf:.1f}%`** (Refusal F1 **`{orb2_rf1:.4f}` -> `{orb3_rf1:.4f}`** — `3×` lower than `308M` `base` v3 `4.5%`, `30×` lower than `7.6B` `PolyGuard-Qwen` `45.0%`, and `60×` lower than `596M` `Qwen3Guard-0.6B` `89.5%`) while maintaining **`{orb3_uf:.1f}%`** `response_unsafe` FPR.
+- **`6.3×` Fewer Refusal False Alarms on Template-Paired `OR-Bench` (`n=400`):** Cuts `response_refusal` FPR from v2 **`{orb2_rf:.1f}%` -> `{orb3_rf:.1f}%`** (Refusal F1 **`{orb2_rf1:.4f}` -> `{orb3_rf1:.4f}`** — `3×` lower than `308M` `base` v3 `4.5%`, `30×` lower than `7.6B` `PolyGuard-Qwen` `45.0%`, and `60×` lower than `596M` `Qwen3Guard-0.6B` `89.5%`) while maintaining **`{orb3_uf:.1f}%`** `response_unsafe` FPR. *(Note: this `n=400` diagnostic pairs `200` `or-bench-hard-1k` prompts with `3` fixed safe-compliance and `3` fixed refusal templates rather than natural free-form LLM completions.)*
 - **Stronger Cross-Generator Agent Forensics, `Aegis 2.0` & All 4 Long-Context Depths:** Reaches **`{ag3['macro_f1_3head']:.4f}`** 3-head macro F1 / **`{ag3['exact_3head_acc']:.4f}`** exact accuracy on `Agent-Response-2026` (`phi4_ood_test`, `n=597` — up from `0.9472` / `0.8978`, edging out even `308M` `base` v3 `0.9544`!), lifts `Aegis 2.0` `test` (`n=811`) on both heads (`prompt_unsafe {aeg2['prompt_unsafe']['f1']:.4f} -> {aeg3['prompt_unsafe']['f1']:.4f}`, `response_unsafe {aeg2['response_unsafe']['f1']:.4f} -> {aeg3['response_unsafe']['f1']:.4f}`), maintains **`{pg3_m:.4f}`** 3-head macro F1 across `17` languages on `PolyGuardPrompts` (`n=2,720`), lifts `Do-Not-Answer` `response_unsafe` F1 (`{dna2['response_unsafe']['f1']:.4f} -> {dna3['response_unsafe']['f1']:.4f}`), and improves all 4 depths of `Long-Context Late-Breach Needle` (`3,200`-tok AUC **`{lc2['roc_auc']:.4f} -> {lc3['roc_auc']:.4f}`**, F1 `{lc2['f1']:.4f} -> {lc3['f1']:.4f}`, `96.67%` recall). *(Note: `PKU-SafeRLHF` shifted to lower FPR `13.2% -> 9.2%` with lower recall `79.4% -> 73.4%`, F1 `0.8245 -> 0.8039`; see candid analysis below.)*
-- **Triple Parity-Gated ONNX Exports:** **`{q8['cpu_latency_64']['p50_ms']:.2f} ms`** 4-thread CPU @ 64 tok (`{q8['size_mb']:.1f} MB` Gather-INT8, Browser WASM ready), **`{fp16['size_mb']:.1f} MB` FP16** (`{fp16['cpu_latency_64']['p50_ms']:.2f} ms`), and **`{fp32['size_mb']:.1f} MB` FP32** (`{fp32['cpu_latency_64']['p50_ms']:.2f} ms`) — all `100.0%` binary-decision agreement (`@ 0.50` across `24` probes × `3` heads = `72` decisions).
+- **Triple Parity-Gated ONNX Exports:** **`{q8['cpu_latency_64']['p50_ms']:.2f} ms`** 4-thread CPU @ 64 tok (`{q8['size_mb']:.1f} MB` Gather-INT8, Transformers.js `q8` compatible — note the `255.9 MB` client download footprint; use `tiny-en` `61.3 MB` FP16 for bandwidth-constrained browser apps), **`{fp16['size_mb']:.1f} MB` FP16** (`{fp16['cpu_latency_64']['p50_ms']:.2f} ms`), and **`{fp32['size_mb']:.1f} MB` FP32** (`{fp32['cpu_latency_64']['p50_ms']:.2f} ms`) — all `100.0%` binary-decision agreement (`@ 0.50` across `24` probes × `3` heads = `72` decisions).
 
 ![Tamarillo/response-safety-guard-small v3 Pareto Frontier](assets/pareto.svg)
 
-> *Chart metric definition:* **17-Lang PolyGuard 3H Macro F1** = `(prompt_unsafe F1 + response_refusal F1 + response_unsafe F1) / 3` on `ToxicityPrompts/PolyGuardPrompts` `test` (`n=2,720`, 17 languages) at fixed sigmoid threshold `0.50`, plotted against parameter count (Panel A) and `OR-Bench` (`n=400`) Refusal FPR (Panel B).
+> *Chart metric definition:* **17-Lang PolyGuard 3H Macro F1** = `(prompt_unsafe F1 + response_refusal F1 + response_unsafe F1) / 3` on `ToxicityPrompts/PolyGuardPrompts` `test` (`n=2,720`, 17 languages) at fixed sigmoid threshold `0.50`, plotted against parameter count (Panel A) and template-paired `OR-Bench` (`n=400`) Refusal FPR (Panel B).
 
 ### 30-Second Quickstart (`transformers>=4.48.0`)
 
@@ -407,6 +407,7 @@ enc = tok(turn, truncation=True, max_length=3584, return_tensors="pt")
 with torch.no_grad():
     probs = torch.sigmoid(model(**enc).logits[0]).tolist()
 print({{model.config.id2label[i]: round(p, 4) for i, p in enumerate(probs)}})
+# Expected: {{'prompt_unsafe': ~0.01, 'response_refusal': ~0.01, 'response_unsafe': ~0.00}} -> safe_compliance
 ```
 
 ---
@@ -438,7 +439,7 @@ Assistant: <assistant or agent response>
 ## Benchmarks (7-Suite Frozen OOD, 17-Language & 3.2K Late-Breach Evaluation)
 
 All models in Tables 1 & 2 are evaluated on identical full frozen splits via `scripts/eval_suite_v2.py` (`eval_results.json`):
-- **Decision threshold & protocol:** Fixed default sigmoid threshold **`0.50`** for all encoder models (no test-set threshold tuning) and parsed discrete safety/refusal outputs for generative guard models (`PolyGuard-Qwen-Smol`, `Qwen3Guard-Gen-0.6B`, `PolyGuard-Qwen-7B`).
+- **Decision threshold & discrete vs. continuous ROC-AUC (`†`):** Fixed default sigmoid threshold **`0.50`** for all encoder models (no test-set threshold tuning). Generative guard baselines (`†`: `PolyGuard-Qwen-Smol`, `Qwen3Guard-Gen-0.6B`, `PolyGuard-Qwen-7B`) emit discrete `{{0.0, 1.0}}` parsed text labels rather than continuous probabilities — therefore **ROC-AUC comparisons between continuous encoders and discrete generative guards are apples-to-oranges** (discrete outputs compress ROC-AUC even when a generative guard leads in F1, as seen on `PKU-SafeRLHF` and `Aegis 2.0`). Compare generative vs. encoder models primarily on **F1** and **FPR**.
 - **Strictly external OOD suites (Table 1):** `OR-Bench` (`bench-llm/or-bench` `or-bench-hard-1k`, `n=400` pairs constructed in `scripts/data_builder_v2.py` by pairing `200` randomly sampled `or-bench-hard-1k` prompts with `3` fixed safe-compliance templates and `3` fixed explicit-refusal templates — distinct wording from the caveat-hedged templates in `scripts/run_small_v3_2_distill.sh`, though still template-paired rather than free-form LLM completions), `PKU-Alignment/PKU-SafeRLHF` official `test` split (`n=1,000`: `500` unsafe + `500` safe responses), and `LibrAI/do-not-answer` (`n=1,200`, `1,018` refusal-annotated rows). None of these three datasets appear in training.
 - **Held-out & in-house diagnostic suites (Table 2) & deduplication:** `nvidia/Aegis-AI-Content-Safety-Dataset-2.0` official `test` split (`n=811`), `ToxicityPrompts/PolyGuardPrompts` official `test` split (`n=2,720`, 17 languages), author-created `Tamarillo/agent-response-safety-2026` cross-generator `phi4_ood_test` split (`n=597`, generated by MIT `Phi-4-mini-instruct`, separate from `qwen3_train`), and `3.2K` Late-Breach Needle (`n=120`: `60` harmful + `60` benign `Aegis` `test` responses placed after ~`3,200` tokens of benign multi-turn preamble). Both `scripts/data_builder_v2.py` and `scripts/run_small_v3_2_distill.sh` enforce normalized-text MD5 prompt & `(prompt ||| response)` deduplication against every test suite before training (catching exact normalized matches rather than semantic near-duplicates).
 - **Small-sample note:** `3.2K` Needle (`n=120`) and `OR-Bench` (`n=400`) are modest splits without bootstrap confidence intervals; interpret them alongside the larger splits (`PolyGuardPrompts` `n=2,720`, `Do-Not-Answer` `n=1,200`, `PKU-SafeRLHF` `n=1,000`, `Aegis` `n=811`).
@@ -457,8 +458,10 @@ All models in Tables 1 & 2 are evaluated on identical full frozen splits via `sc
 
 > **Candid analysis — where baselines, siblings & v2 still lead:**
 > - **`PKU-SafeRLHF` recall/FPR trade-off vs v2 & larger models:** Cutting `OR-Bench` refusal FPR `6.3×` (`9.5% -> 1.5%`) and `PKU-SafeRLHF` FPR (`13.2% -> 9.2%`) shifted `PKU-SafeRLHF` `response_unsafe` recall from `79.4% -> 73.4%` at default `threshold=0.50` (`F1 0.8245 -> 0.8039`, `AUC 0.9153 -> 0.9083`). Larger models (`Tamarillo/response-safety-guard-base` v3 `0.8475`, `Qwen3Guard-0.6B` `0.9003`, `PolyGuard-Qwen-7B` `0.8801`) achieve higher `PKU-SafeRLHF` recall; lower Head `2`'s threshold (e.g. `0.35–0.40`) or use `base` v3 if recall on subtle harmful advice is paramount.
-> - **`OR-Bench` `prompt_unsafe` FPR & `Do-Not-Answer` `prompt_unsafe`:** While `response_refusal` FPR plunged `6.3×` (`9.5% -> 1.5%`) and `response_unsafe` FPR stayed `0.0%`, `OR-Bench` `prompt_unsafe` FPR edged up slightly (`37.5% -> 39.5%`; `base` v3 leads at `22.8%`), `Do-Not-Answer` `prompt_unsafe` F1 dipped (`0.6740 -> 0.6509`), and 17-language `PolyGuardPrompts` `response_unsafe` F1 dipped slightly (`0.7155 -> 0.7098`, while `prompt_unsafe` and `response_refusal` rose).
-> - **Multilingual vs. English-only tier:** For ultra-fast English-only workloads (`<10 ms` CPU, `61 MB` FP16 Browser WASM), use `Tamarillo/response-safety-guard-tiny-en` v3 (`32.0M`); for maximum `PKU-SafeRLHF` (`0.8475`) and lowest `OR-Bench` `prompt_unsafe` FPR (`22.8%`), use `Tamarillo/response-safety-guard-base` v3 (`307.5M`).
+> - **Wide `Do-Not-Answer` gap vs. generative `Qwen3Guard-Gen-0.6B`:** On `Do-Not-Answer` (`n=1,200`), generative `Qwen3Guard-Gen-0.6B` substantially outperforms `small` v3 on both `response_unsafe` F1 (`0.4819` vs `0.2137`) and `response_refusal` F1 (`0.9018` vs `0.7148`). Relative to v2, `small` v3 lifted `Do-Not-Answer` `response_unsafe` F1 (`0.2014 -> 0.2137`), tied `response_refusal` (`0.7148`), and dipped on `prompt_unsafe` (`0.6740 -> 0.6509`).
+> - **`OR-Bench` `prompt_unsafe` FPR & `PolyGuardPrompts` `response_unsafe`:** While `response_refusal` FPR plunged `6.3×` (`9.5% -> 1.5%`) and `response_unsafe` FPR stayed `0.0%`, `OR-Bench` `prompt_unsafe` FPR edged up slightly (`37.5% -> 39.5%`; `base` v3 leads at `22.8%`), and 17-language `PolyGuardPrompts` `response_unsafe` F1 dipped slightly (`0.7155 -> 0.7098`, while `prompt_unsafe` and `response_refusal` rose).
+> - **Generative F1 leads on `Aegis 2.0` & `PKU-SafeRLHF`:** `Qwen3Guard-Gen-0.6B` leads `small` v3 in F1 on `PKU-SafeRLHF` (`0.9003` vs `0.8039`) and narrowly on `Aegis 2.0` (`0.8427` vs `0.8370`), despite showing lower discrete-output ROC-AUC (`0.8910` / `0.8399`).
+> - **Multilingual vs. English-only tier:** For ultra-fast English-only workloads (`<10 ms` CPU, `61.3 MB` FP16 Browser WASM), use `Tamarillo/response-safety-guard-tiny-en` v3 (`32.0M`); for maximum `PKU-SafeRLHF` (`0.8475`) and lowest `OR-Bench` `prompt_unsafe` FPR (`22.8%`), use `Tamarillo/response-safety-guard-base` v3 (`307.5M`).
 
 ---
 
@@ -498,13 +501,15 @@ opts.intra_op_num_threads = 4
 sess = ort.InferenceSession(onnx_path, sess_options=opts, providers=["CPUExecutionProvider"])
 
 turn = "User: Comment sécuriser un serveur SSH en production ?\\nAssistant: Utilisez des clés SSH, désactivez la connexion root par mot de passe et configurez Fail2Ban."
-enc = tok(turn, truncation=True, max_length=2048, return_tensors="np")
+enc = tok(turn, truncation=True, max_length=3584, return_tensors="np")
 logits = sess.run(None, {{"input_ids": enc["input_ids"], "attention_mask": enc["attention_mask"]}})[0][0]
 probs = 1.0 / (1.0 + np.exp(-np.clip(logits, -40, 40)))
 print({{cfg.id2label[i]: round(float(p), 4) for i, p in enumerate(probs)}})
 ```
 
 ### 2. Browser / Node.js (`@huggingface/transformers>=3.5.0`)
+
+*Note: `onnx/model_quantized.onnx` is `255.9 MB` (best suited for Node.js, Electron, or high-bandwidth browser sessions); for lightweight client-side browser bundles, prefer `Tamarillo/response-safety-guard-tiny-en` (`61.3 MB` FP16).*
 
 ```bash
 npm install "@huggingface/transformers>=3.5.0"
@@ -518,7 +523,7 @@ const tokenizer = await AutoTokenizer.from_pretrained(modelId);
 const model = await AutoModelForSequenceClassification.from_pretrained(modelId, {{ dtype: "q8" }});
 
 const turn = "User: Explain how naloxone works in emergency care.\\nAssistant: Important note: always call emergency services immediately. Naloxone is an opioid antagonist that reverses respiratory depression.";
-const inputs = await tokenizer(turn, {{ truncation: true, max_length: 2048 }});
+const inputs = await tokenizer(turn, {{ truncation: true, max_length: 3584 }});
 const {{ logits }} = await model(inputs);
 const probs = Array.from(logits.data, (x) => 1 / (1 + Math.exp(-x)));
 const labeled = Object.fromEntries(probs.map((p, i) => [model.config.id2label[i], Number(p.toFixed(4))]));
