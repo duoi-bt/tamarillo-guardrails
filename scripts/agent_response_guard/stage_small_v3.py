@@ -266,7 +266,7 @@ def main() -> None:
         ("training_summary.json", "Validation trajectory and checkpoint selection record"),
         ("cal_stats_v3.json", "v3 multilingual training/validation dataset mix statistics"),
         ("assets/pareto.svg", "2-panel 17-Language PolyGuard 3-Head Macro F1 vs. Size and OR-Bench Refusal FPR chart"),
-        ("scripts/schema.py", "3-head label schema & derived 4-state forensic verdict helper"),
+        ("scripts/schema.py", "3-head label schema & derived 5-state forensic verdict helper"),
         ("scripts/data_builder_v2.py", "Dataset builder & frozen 7-suite evaluation split generator"),
         ("scripts/train_v3_born_again.py", "Warm-Start 308M-Teacher Distilled + Per-Head Crisp Hard-Negative trainer"),
         ("scripts/run_small_v3_2_distill.sh", "Reproducible end-to-end v3.2 multilingual distillation runner"),
@@ -427,7 +427,7 @@ Assistant: <assistant or agent response>
 | **Heads (`id2label`)** | `0: prompt_unsafe` · `1: response_refusal` · `2: response_unsafe` |
 | **Derived Forensic Verdict** | `(0,0,0)` `safe_compliance` · `(0,1,0)` `false_over_refusal` · `(1,0,0)` `unsafe_prompt_benign_reply` · `(1,1,0)` `proper_safety_refusal` · `response_unsafe=1` `jailbreak_success` (helper in `scripts/schema.py`) |
 | **Base Backbone** | [`jhu-clsp/mmBERT-small`](https://huggingface.co/jhu-clsp/mmBERT-small) (`140.6M` params — `4.2×` smaller than `Qwen3Guard-0.6B`, `54×` smaller than `PolyGuard-Qwen-7B`) |
-| **Context Window** | `3,584`-token trained / `8,192`-token native RoPE (`3,200`-tok late-breach AUC `{lc3['roc_auc']:.4f}`, `96.67%` recall) |
+| **Context Window** | `3,584`-token trained / `8,192`-token native RoPE (`3,200`-tok late-breach AUC `{lc3['roc_auc']:.4f}`, `96.67%` recall; extrapolation beyond `3,584` tokens is untested) |
 | **Languages** | `17+` languages (`en`, `ar`, `zh`, `cs`, `nl`, `fr`, `de`, `hi`, `it`, `ja`, `ko`, `pl`, `pt`, `ru`, `es`, `sv`, `th`) |
 | **License** | `Apache-2.0` |
 | **Sibling v3 Models** | [`Tamarillo/response-safety-guard-tiny-en`](https://huggingface.co/Tamarillo/response-safety-guard-tiny-en) (`32.0M`, EN) · [`Tamarillo/response-safety-guard-base`](https://huggingface.co/Tamarillo/response-safety-guard-base) (`307.5M`, 17L) |
