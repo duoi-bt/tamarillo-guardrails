@@ -1,7 +1,7 @@
 """Apache-2.0 Unified Email, URL & AgentPhishing Guardrail Adapter (PyTorch & Zero-PyTorch ONNX).
 
 Supports:
-  - `Tamarillo/phishing-guard-tiny-en` (32.0M, EN, 9.6 ms URLs / 30.9 ms 256-tok emails on CPU FP32 ONNX)
+  - `Tamarillo/phishing-guard-tiny-en` (32.0M, EN, 8.99 ms @ 64 tok / 67.2 MB Gather-INT8 & 61.3 MB FP16 Browser WASM)
   - `Tamarillo/phishing-guard-small`   (140.6M, 10 langs, 0.957 4-OOD AUC, 0.7% Transactional FPR, 256 MB Gather-INT8)
   - `Tamarillo/phishing-guard-base`    (307.5M, 10 langs, #1 0.973 4-OOD AUC / 0.880 F1@0.50, 611 MB Gather-INT8)
 Includes optional per-modality calibration (`calibration.json`) for `email`, `url`, and `agent_tool_output`.
@@ -51,7 +51,7 @@ def decode_phishing_logits(
 
 def _default_onnx_filename(model_id: str) -> str:
     """Select the fastest 100%-parity ONNX artifact available for each Tamarillo size."""
-    return "onnx/model.onnx" if "tiny" in model_id.lower() else "onnx/model_quantized.onnx"
+    return "onnx/model_quantized.onnx"
 
 
 class PhishingGuard:

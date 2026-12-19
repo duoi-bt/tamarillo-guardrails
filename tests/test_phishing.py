@@ -62,7 +62,7 @@ class TestPhishingAdapter(unittest.TestCase):
         self.assertEqual(res.phishing_prob, 0.0)
 
     def test_default_onnx_filename_per_size(self) -> None:
-        self.assertEqual(_default_onnx_filename("Tamarillo/phishing-guard-tiny-en"), "onnx/model.onnx")
+        self.assertEqual(_default_onnx_filename("Tamarillo/phishing-guard-tiny-en"), "onnx/model_quantized.onnx")
         self.assertEqual(_default_onnx_filename("Tamarillo/phishing-guard-small"), "onnx/model_quantized.onnx")
         self.assertEqual(_default_onnx_filename("Tamarillo/phishing-guard-base"), "onnx/model_quantized.onnx")
 

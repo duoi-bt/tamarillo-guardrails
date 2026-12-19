@@ -66,7 +66,7 @@ def main() -> None:
 
     # Panel A
     lines.append(f'<text x="{x_left+pw/2:.1f}" y="{mt-22:.1f}" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="13" font-weight="700">A. Strict 4-OOD Mean AUC vs. Params (log)</text>')
-    lines.append(f'<text x="{x_left+pw/2:.1f}" y="{mt-7:.1f}" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10">Top-left is best (10 langs, 2K trained / 8K RoPE)</text>')
+    lines.append(f'<text x="{x_left+pw/2:.1f}" y="{mt-7:.1f}" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10">Top-left is best (1,536 trained / 8K RoPE)</text>')
     for yv in [0.60, 0.70, 0.80, 0.90, 0.98]:
         yy = sy1(yv)
         lines.append(f'<line x1="{x_left:.1f}" y1="{yy:.1f}" x2="{x_left+pw:.1f}" y2="{yy:.1f}" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>')
