@@ -4,11 +4,40 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tamarillo-guardrails"
-version = "0.3.1"
-description = "Apache-2.0, zero-trust_remote_code drop-in adapters and reproducible training recipes for Tamarillo AI agent security, forensics, RAG groundedness, and observability models."
-readme = "README.md"
+version = "0.4.0"
+description = "Apache-2.0, zero-trust_remote_code ONNX & PyTorch adapters for Tamarillo AI agent security, forensics, RAG groundedness, and observability models."
+readme = { file = "README.md", content-type = "text/markdown" }
 license = { text = "Apache-2.0" }
+authors = [{ name = "Tamarillo Open-Model Lab", email = "steven@tamarillo.ai" }]
 requires-python = ">=3.9"
+keywords = [
+    "guardrails",
+    "ai-security",
+    "prompt-injection",
+    "pii-detection",
+    "hallucination-detection",
+    "phishing-detection",
+    "deepfake-detection",
+    "prompt-compression",
+    "llm-routing",
+    "onnx",
+    "presidio",
+    "litellm",
+    "mcp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+]
 dependencies = [
     "numpy>=1.24",
     "transformers>=4.48.0",
@@ -26,6 +55,8 @@ all = ["onnxruntime>=1.18.0", "torch>=2.1.0", "pillow>=10.0.0", "presidio-analyz
 [project.urls]
 Homepage = "https://huggingface.co/Tamarillo"
 Repository = "https://github.com/duoi-bt/tamarillo-guardrails"
+Issues = "https://github.com/duoi-bt/tamarillo-guardrails/issues"
+Documentation = "https://github.com/duoi-bt/tamarillo-guardrails#readme"
 
 [tool.setuptools.packages.find]
 where = ["src"]

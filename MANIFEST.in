@@ -1,0 +1,8 @@
+include LICENSE README.md pyproject.toml
+recursive-include src *.py
+recursive-include tests *.py
+prune training
+prune scripts
+prune examples
+prune integrations
+global-exclude __pycache__ *.py[cod]
