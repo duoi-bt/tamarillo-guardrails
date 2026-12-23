@@ -5,11 +5,13 @@ import numpy as np
 import pytest
 
 from tamarillo_guardrails import (
+    AITextForensicsGuard,
     decode_binary_forensics,
     decode_complexity_logits,
     decode_factcheck_logits,
     decode_nli_entailment,
     decode_refusal_logits,
+    default_text_forensics_onnx_filename,
     extract_injection_spans,
     normalize_waveform_16k,
     topk_lme_score,
@@ -85,6 +87,16 @@ def test_decode_binary_forensics_and_audio_norm() -> None:
 
     with pytest.raises(ValueError):
         normalize_waveform_16k(np.array([], dtype=np.float32))
+
+
+def test_text_forensics_tier_and_onnx_defaults() -> None:
+    assert AITextForensicsGuard.MODELS["multilingual"] == "Tamarillo/ai-text-forensics-guard-small"
+    assert AITextForensicsGuard.MODELS["small"] == "Tamarillo/ai-text-forensics-guard-small"
+    assert default_text_forensics_onnx_filename("Tamarillo/ai-text-forensics-guard-tiny-en") == "onnx/model_fp16.onnx"
+    assert default_text_forensics_onnx_filename("Tamarillo/ai-text-forensics-guard-small") == "onnx/model_quantized.onnx"
+    assert default_text_forensics_onnx_filename("Tamarillo/ai-text-forensics-guard-base-en") == "onnx/model_quantized.onnx"
+    with pytest.raises(ValueError):
+        AITextForensicsGuard.from_tier("nonexistent-tier")
 
 
 def test_topk_lme_and_injection_span_extraction() -> None:

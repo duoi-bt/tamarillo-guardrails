@@ -71,7 +71,7 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 
 ---
 
-## Drop-In Ecosystem Adapters (`v0.4.0`)
+## Drop-In Ecosystem Adapters (`v0.4.1`)
 
 | Adapter | File | What It Solves |
 |---|---|---|
@@ -79,7 +79,7 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 | **Prompt Complexity Router (PyTorch / ONNX)** | [`src/tamarillo_guardrails/prompt_router.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/prompt_router.py) | Calibrated `STRONG`/`MODERATE`/`WEAK` LLM router (`Tamarillo/prompt-complexity-router-{tiny-en,small}` v3 + `base` v2) with `route_model()` helper |
 | **Fact-Check Claim Gate (PyTorch / ONNX)** | [`src/tamarillo_guardrails/factcheck_gate.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/factcheck_gate.py) | Calibrated `FACTCHECK_NEEDED` routing gate (`Tamarillo/factcheck-gate-guard` v2; 0.42%–0.83% code/math FPR) |
 | **Zero-Shot Policy NLI Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/zeroshot_policy.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/zeroshot_policy.py) | 1-line drop-in multi-policy classifier (`Tamarillo/zeroshot-policy-guard` v3) |
-| **Multimodal AI Forensics (Text / Image / Voice)** | [`src/tamarillo_guardrails/forensics.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/forensics.py) | Zero-PyTorch ONNX `AITextForensicsGuard`, `AIImageForensicsGuard` (`44 MB` FP16), and `VoiceDeepfakeGuard` (`23 ms` INT8) |
+| **Multimodal AI Forensics (Text / Image / Voice)** | [`src/tamarillo_guardrails/forensics.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/forensics.py) | Zero-PyTorch ONNX `AITextForensicsGuard` (English `tiny-en` + NEW 10-language `AITextForensicsGuard.from_tier("multilingual")` Gather-INT8), `AIImageForensicsGuard` (`44 MB` FP16), and `VoiceDeepfakeGuard` (`23 ms` INT8) |
 | **RAG Groundedness (PyTorch / ONNX)** | [`src/tamarillo_guardrails/groundedness.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/groundedness.py) | Zero-`trust_remote_code` token-span verifier replacing `vectara/hhem` with ONNX CPU & browser support |
 | **Surgical Injection Span Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/injection_span.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/injection_span.py) | Top-4 LME + contiguous BIO span sanitizer (`Tamarillo/injection-span-guard-{tiny-en,small,base}` v3 — `small` v3 hits `0.865` OOD BIPIA AUC, `3.2%` NotInject FPR, `98.8%` benign chars kept!) |
 | **Refusal vs. Compliance Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/refusal.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/refusal.py) · [`examples/garak_2197_benchmark.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/examples/garak_2197_benchmark.py) | 1-line `NVIDIA/garak` drop-in & zero-PyTorch ONNX refusal detector solving BOTH `garak#2197` (disclaimer/apology FPR) AND `garak#2633` (`0.0%` short-output FPR vs. `garak-refusal-detector` `59.1%` FPR!) |

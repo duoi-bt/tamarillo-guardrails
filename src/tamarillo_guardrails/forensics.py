@@ -1,9 +1,10 @@
 """Apache-2.0 Multimodal AI Forensics Adapters (Text, Image & Voice Deepfake — PyTorch & ONNX).
 
 Covers:
-  - `AITextForensicsGuard` (`Tamarillo/ai-text-forensics-guard-{tiny-en,small-en,base-en}` v2)
-  - `AIImageForensicsGuard` (`Tamarillo/ai-image-forensics-guard-{tiny,small,base}` v2)
-  - `VoiceDeepfakeGuard` (`Tamarillo/voice-deepfake-guard-{tiny-en,small-en,base}` v2)
+  - `AITextForensicsGuard` (`Tamarillo/ai-text-forensics-guard-{tiny-en,small-en,base-en}` v3/v2
+    + 10-language `Tamarillo/ai-text-forensics-guard-small`)
+  - `AIImageForensicsGuard` (`Tamarillo/ai-image-forensics-guard-{tiny,small,base}` v3)
+  - `VoiceDeepfakeGuard` (`Tamarillo/voice-deepfake-guard-{tiny-en,small-en,base}` v3)
 """
 from __future__ import annotations
 
@@ -75,27 +76,69 @@ def normalize_waveform_16k(waveform: np.ndarray, max_samples: int = 64000) -> np
     return x[None, :].astype(np.float32)
 
 
+def default_text_forensics_onnx_filename(model_id: str) -> str:
+    """Choose the recommended CPU ONNX file for a Tamarillo AI-text forensics checkpoint."""
+    low = model_id.lower()
+    if low.endswith("-small") or low.endswith("-base") or low.endswith("-base-en"):
+        return "onnx/model_quantized.onnx"
+    return "onnx/model_fp16.onnx"
+
+
 class AITextForensicsGuard:
-    """Zero-PyTorch ONNX or PyTorch AI-generated text detector (`Tamarillo/ai-text-forensics-guard-*`)."""
+    """Zero-PyTorch ONNX or PyTorch AI-generated text detector (`Tamarillo/ai-text-forensics-guard-*`).
+
+    Supports English (`tiny-en`, `small-en`, `base-en`) and 10-language multilingual (`small`,
+    covering `en, de, es, fr, pt, ru, ar, hi, ja, zh` plus strong zero-shot transfer).
+    """
+
+    MODELS: dict[str, str] = {
+        "tiny-en": "Tamarillo/ai-text-forensics-guard-tiny-en",
+        "small": "Tamarillo/ai-text-forensics-guard-small",
+        "multilingual": "Tamarillo/ai-text-forensics-guard-small",
+        "small-en": "Tamarillo/ai-text-forensics-guard-small-en",
+        "base-en": "Tamarillo/ai-text-forensics-guard-base-en",
+    }
+
+    @classmethod
+    def from_tier(
+        cls,
+        tier: str = "tiny-en",
+        backend: str = "onnx",
+        onnx_filename: str | None = None,
+        max_length: int = 2048,
+        threads: int = 4,
+    ) -> AITextForensicsGuard:
+        """Instantiate from a shorthand tier (`tiny-en`, `small` / `multilingual`, `small-en`, `base-en`)."""
+        if tier not in cls.MODELS:
+            raise ValueError(f"Unknown tier {tier!r}. Choose from {sorted(cls.MODELS)}.")
+        return cls(
+            model_id=cls.MODELS[tier],
+            backend=backend,
+            onnx_filename=onnx_filename,
+            max_length=max_length,
+            threads=threads,
+        )
 
     def __init__(
         self,
         model_id: str = "Tamarillo/ai-text-forensics-guard-tiny-en",
         backend: str = "onnx",
-        onnx_filename: str = "onnx/model_fp16.onnx",
+        onnx_filename: str | None = None,
         max_length: int = 2048,
         threads: int = 4,
     ) -> None:
         from huggingface_hub import hf_hub_download
         from transformers import AutoTokenizer
 
-        self.model_id = model_id
+        self.model_id = self.MODELS.get(model_id, model_id)
         self.backend = backend
         self.max_length = max_length
-        self.tokenizer = AutoTokenizer.from_pretrained(model_id, use_fast=True)
+        resolved_onnx = onnx_filename or default_text_forensics_onnx_filename(self.model_id)
+        self.onnx_filename = resolved_onnx
+        self.tokenizer = AutoTokenizer.from_pretrained(self.model_id, use_fast=True)
         self.temperature = 1.0
         try:
-            cal_p = hf_hub_download(model_id, "calibration.json")
+            cal_p = hf_hub_download(self.model_id, "calibration.json")
             self.temperature = float(json.loads(open(cal_p, encoding="utf-8").read()).get("temperature", 1.0))
         except Exception:
             pass
@@ -103,7 +146,7 @@ class AITextForensicsGuard:
         if backend == "onnx":
             import onnxruntime as ort
 
-            onnx_path = hf_hub_download(model_id, onnx_filename)
+            onnx_path = hf_hub_download(self.model_id, resolved_onnx)
             opts = ort.SessionOptions()
             opts.intra_op_num_threads = threads
             self.session = ort.InferenceSession(onnx_path, sess_options=opts, providers=["CPUExecutionProvider"])
@@ -112,7 +155,7 @@ class AITextForensicsGuard:
             from transformers import AutoModelForSequenceClassification
 
             self.model = AutoModelForSequenceClassification.from_pretrained(
-                model_id, attn_implementation="eager"
+                self.model_id, attn_implementation="eager"
             ).eval()
             self.session = None
         else:
