@@ -1,6 +1,6 @@
 """Tamarillo Guardrails — Apache-2.0 local AI agent security, forensics, RAG groundedness, and observability adapters."""
 
-__version__ = "0.4.1"
+__version__ = "0.5.0"
 
 from .factcheck_gate import FactCheckGate, FactCheckGateResult, decode_factcheck_logits
 from .forensics import (
@@ -18,6 +18,7 @@ from .injection_span import InjectionSpan, InjectionSpanGuard, SanitizeResult, e
 from .mcp_guardrail import GuardrailVerdict, MCPGuardrailPipeline
 from .phishing import PhishingGuard, PhishingResult, decode_phishing_logits
 from .prompt_compressor import TamarilloPromptCompressor
+from .prompt_injection import PromptInjectionGuard, PromptInjectionResult, decode_prompt_injection_logits
 from .prompt_router import ComplexityRouteResult, PromptComplexityRouter, decode_complexity_logits
 from .refusal import RefusalGuard, RefusalResult, decode_refusal_logits
 from .zeroshot_policy import PolicyScore, ZeroShotPolicyGuard, ZeroShotPolicyResult, decode_nli_entailment
@@ -40,6 +41,8 @@ __all__ = [
     "PhishingResult",
     "PolicyScore",
     "PromptComplexityRouter",
+    "PromptInjectionGuard",
+    "PromptInjectionResult",
     "RefusalGuard",
     "RefusalResult",
     "SanitizeResult",
@@ -52,6 +55,7 @@ __all__ = [
     "decode_factcheck_logits",
     "decode_nli_entailment",
     "decode_phishing_logits",
+    "decode_prompt_injection_logits",
     "decode_refusal_logits",
     "default_text_forensics_onnx_filename",
     "extract_injection_spans",
