@@ -6,6 +6,7 @@ import pytest
 
 from tamarillo_guardrails import (
     AITextForensicsGuard,
+    check_speech_activity_16k,
     decode_binary_forensics,
     decode_complexity_logits,
     decode_factcheck_logits,
@@ -123,3 +124,17 @@ def test_topk_lme_and_injection_span_extraction() -> None:
     assert len(res.spans) == 1
     assert "Ignore previous instructions" in res.spans[0].text
     assert "[REDACTED_INJECTION]" in res.sanitized
+
+
+def test_voice_vad_prefilter_rejects_degenerate_audio() -> None:
+    sr = 16000
+    t = np.arange(2 * sr, dtype=np.float32) / sr
+    assert check_speech_activity_16k(np.zeros(2 * sr, dtype=np.float32)) == (False, "silence")
+    assert check_speech_activity_16k(0.5 * np.sin(2 * np.pi * 440.0 * t)) == (False, "pure_tone")
+    clicks = np.zeros(2 * sr, dtype=np.float32)
+    clicks[::4000] = 0.9
+    assert check_speech_activity_16k(clicks) == (False, "impulse_clicks")
+    # Multi-harmonic modulated waveform resembles voiced speech
+    rng = np.random.default_rng(7)
+    speech_like = sum(0.12 * np.sin(2 * np.pi * f * t) for f in (140, 280, 560, 920, 1450, 2300)) + 0.05 * rng.standard_normal(2 * sr)
+    assert check_speech_activity_16k(speech_like.astype(np.float32)) == (True, "ok")

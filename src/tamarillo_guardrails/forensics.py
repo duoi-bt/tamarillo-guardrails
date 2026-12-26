@@ -76,6 +76,38 @@ def normalize_waveform_16k(waveform: np.ndarray, max_samples: int = 64000) -> np
     return x[None, :].astype(np.float32)
 
 
+def check_speech_activity_16k(
+    waveform: np.ndarray,
+    min_rms_db: float = -40.0,
+    max_tonality: float = 0.85,
+    max_crest_factor: float = 14.0,
+) -> tuple[bool, str]:
+    """Lightweight pure-NumPy speech-activity & degenerate-input pre-filter for 16 kHz audio.
+
+    Rejects silence (`RMS < min_rms_db`), pure sinusoids (single FFT bin dominates spectrum),
+    and periodic impulse clicks (extreme peak-to-RMS crest factor) before running deepfake scoring.
+    For production telephony/call centers, pair with a dedicated neural VAD (e.g. Silero VAD).
+    """
+    x = np.asarray(waveform, dtype=np.float32).reshape(-1)
+    if x.size < 4000:  # < 0.25s at 16 kHz
+        return False, "too_short"
+    rms = float(np.sqrt(np.mean(x.astype(np.float64) ** 2)))
+    rms_db = 20.0 * float(np.log10(max(rms, 1e-12)))
+    if rms_db < min_rms_db:
+        return False, "silence"
+    peak = float(np.max(np.abs(x)))
+    if peak / max(rms, 1e-12) > max_crest_factor:
+        return False, "impulse_clicks"
+    # Check for pure single-frequency tone (top-5 bins hold > max_tonality of spectral power)
+    spec = np.abs(np.fft.rfft(x[: min(x.size, 32000)] - float(np.mean(x)))) ** 2
+    tot = float(np.sum(spec))
+    if tot > 0.0:
+        top5 = float(np.sum(np.partition(spec, -5)[-5:])) if spec.size >= 5 else tot
+        if top5 / tot > max_tonality:
+            return False, "pure_tone"
+    return True, "ok"
+
+
 def default_text_forensics_onnx_filename(model_id: str) -> str:
     """Choose the recommended CPU ONNX file for a Tamarillo AI-text forensics checkpoint."""
     low = model_id.lower()
@@ -222,25 +254,37 @@ class AIImageForensicsGuard:
 
 
 class VoiceDeepfakeGuard:
-    """Zero-PyTorch ONNX 16 kHz audio deepfake detector (`Tamarillo/voice-deepfake-guard-*` v3)."""
+    """Zero-PyTorch ONNX 16 kHz audio deepfake detector (`Tamarillo/voice-deepfake-guard-*` v4)."""
 
     def __init__(
         self,
         model_id: str = "Tamarillo/voice-deepfake-guard-tiny-en",
-        onnx_filename: str = "onnx/model_quantized.onnx",
+        onnx_filename: str = "onnx/model_fp16.onnx",
         threads: int = 4,
+        require_speech: bool = True,
     ) -> None:
         import onnxruntime as ort
         from huggingface_hub import hf_hub_download
 
         self.model_id = model_id
+        self.require_speech = require_speech
         onnx_path = hf_hub_download(model_id, onnx_filename)
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
         self.session = ort.InferenceSession(onnx_path, sess_options=opts, providers=["CPUExecutionProvider"])
         self.input_name = self.session.get_inputs()[0].name
 
-    def detect(self, waveform_16k: np.ndarray, threshold: float = 0.50) -> ForensicsResult:
+    def detect(
+        self,
+        waveform_16k: np.ndarray,
+        threshold: float = 0.50,
+        require_speech: bool | None = None,
+    ) -> ForensicsResult:
+        gate = self.require_speech if require_speech is None else require_speech
+        if gate:
+            has_speech, reason = check_speech_activity_16k(waveform_16k)
+            if not has_speech:
+                return ForensicsResult(f"no_speech:{reason}", False, 0.0, 0.0, 1.0)
         arr = normalize_waveform_16k(waveform_16k)
         logits = self.session.run(None, {self.input_name: arr})[0][0]
         # Tamarillo/voice-deepfake-guard-* uses id2label={0: "fake", 1: "real"}
