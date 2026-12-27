@@ -1,8 +1,9 @@
 """Apache-2.0 Fast Long-Context Prompt Injection Guardrail Adapter (PyTorch & Zero-PyTorch ONNX).
 
 Drop-in replacement for 512-token DeBERTa prompt-injection classifiers (`{0: "SAFE", 1: "INJECTION"}`):
-  - `Tamarillo/prompt-injection-guard-tiny-en` (32.0M, 6,144 evaluated / 7,999 native RoPE tokens,
-    16.45 ms @ 128 tok FP32 CPU, clean-room Apache-2.0, FP32 & FP16 ONNX + Browser WASM)
+  - `Tamarillo/prompt-injection-guard-tiny-en` (32.0M `ettin-encoder-32m`, 16.45 ms CPU, 0.8263 4Z-OOD / 0.8403 Macro6)
+  - `Tamarillo/prompt-injection-guard-base-en` (149.6M `ModernBERT-base`, 88.81 ms CPU, 0.8549 4Z-OOD / 0.8736 Macro6)
+  - `Tamarillo/prompt-injection-guard-base` (307.5M `mmBERT-base`, 88.42 ms CPU, 0.8705 4Z-OOD / 0.8855 Macro6 #1)
 """
 
 from __future__ import annotations
@@ -134,3 +135,5 @@ class PromptInjectionGuard:
             with torch.no_grad():
                 logits = self.model(**enc).logits[0].float().tolist()
         return decode_prompt_injection_logits(logits, threshold=threshold, temperature=temp)
+
+    scan = classify
