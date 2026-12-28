@@ -23,6 +23,16 @@ class ForensicsResult:
     authentic_prob: float
     temperature: float = 1.0
 
+    @property
+    def ai_prob(self) -> float:
+        """Convenience alias for `synthetic_prob`."""
+        return self.synthetic_prob
+
+    @property
+    def human_prob(self) -> float:
+        """Convenience alias for `authentic_prob`."""
+        return self.authentic_prob
+
 
 def decode_binary_forensics(
     logits: np.ndarray,
@@ -109,10 +119,10 @@ def check_speech_activity_16k(
 
 
 def default_text_forensics_onnx_filename(model_id: str) -> str:
-    """Choose the recommended CPU ONNX file for a Tamarillo AI-text forensics checkpoint."""
+    """Choose the fastest 200-doc OOD parity-verified CPU ONNX file for each AI-text forensics tier."""
     low = model_id.lower()
     if low.endswith("-small") or low.endswith("-base") or low.endswith("-base-en"):
-        return "onnx/model_quantized.onnx"
+        return "onnx/model.onnx"
     return "onnx/model_fp16.onnx"
 
 

@@ -94,8 +94,8 @@ def test_text_forensics_tier_and_onnx_defaults() -> None:
     assert AITextForensicsGuard.MODELS["multilingual"] == "Tamarillo/ai-text-forensics-guard-small"
     assert AITextForensicsGuard.MODELS["small"] == "Tamarillo/ai-text-forensics-guard-small"
     assert default_text_forensics_onnx_filename("Tamarillo/ai-text-forensics-guard-tiny-en") == "onnx/model_fp16.onnx"
-    assert default_text_forensics_onnx_filename("Tamarillo/ai-text-forensics-guard-small") == "onnx/model_quantized.onnx"
-    assert default_text_forensics_onnx_filename("Tamarillo/ai-text-forensics-guard-base-en") == "onnx/model_quantized.onnx"
+    assert default_text_forensics_onnx_filename("Tamarillo/ai-text-forensics-guard-small") == "onnx/model.onnx"
+    assert default_text_forensics_onnx_filename("Tamarillo/ai-text-forensics-guard-base-en") == "onnx/model.onnx"
     with pytest.raises(ValueError):
         AITextForensicsGuard.from_tier("nonexistent-tier")
 
