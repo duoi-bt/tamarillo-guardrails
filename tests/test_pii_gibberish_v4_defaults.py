@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from tamarillo_guardrails import (
+    FactCheckGate,
     GIBBERISH_LABELS,
     GibberishGuard,
     GibberishResult,
@@ -25,6 +26,8 @@ def test_v4_default_onnx_filenames_avoid_withheld_q8() -> None:
     assert zs_sig.parameters["onnx_filename"].default == "onnx/model.onnx"
     gib_sig = inspect.signature(GibberishGuard.__init__)
     assert gib_sig.parameters["onnx_filename"].default == "onnx/model.onnx"
+    fc_sig = inspect.signature(FactCheckGate.__init__)
+    assert fc_sig.parameters["onnx_filename"].default == "onnx/model.onnx"
     assert default_pii_onnx_filename("Tamarillo/pii-secrets-guard-tiny-en") == "onnx/model.onnx"
     assert default_pii_onnx_filename("Tamarillo/pii-secrets-guard-small") == "onnx/model_quantized.onnx"
 

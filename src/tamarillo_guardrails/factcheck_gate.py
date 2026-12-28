@@ -52,7 +52,7 @@ class FactCheckGate:
         self,
         model_id: str = "Tamarillo/factcheck-gate-guard-tiny-en",
         backend: str = "onnx",
-        onnx_filename: str = "onnx/model_int8.onnx",
+        onnx_filename: str = "onnx/model.onnx",
         max_length: int = 2048,
         threads: int = 4,
     ) -> None:
