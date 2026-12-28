@@ -62,16 +62,21 @@ def decode_binary_forensics(
     )
 
 
-def preprocess_image_rgb(image: Any, size: int = 224) -> np.ndarray:
-    """Resize/normalize PIL Image or file path to NCHW float32 tensor (ImageNet mean/std)."""
+def preprocess_image_rgb(
+    image: Any,
+    size: int = 224,
+    mean: tuple[float, float, float] = (0.5, 0.5, 0.5),
+    std: tuple[float, float, float] = (0.5, 0.5, 0.5),
+) -> np.ndarray:
+    """Resize/normalize PIL Image or file path to NCHW float32 tensor matching `preprocessor_config.json`."""
     from PIL import Image
 
     img = Image.open(image).convert("RGB") if isinstance(image, (str, bytes)) or hasattr(image, "__fspath__") else image.convert("RGB")
     img = img.resize((size, size), Image.BICUBIC)
     arr = np.asarray(img, dtype=np.float32) / 255.0
-    mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
-    std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
-    arr = (arr - mean) / std
+    m = np.array(mean, dtype=np.float32)
+    s = np.array(std, dtype=np.float32)
+    arr = (arr - m) / s
     return np.transpose(arr, (2, 0, 1))[None, ...].astype(np.float32)
 
 
@@ -230,7 +235,7 @@ class AITextForensicsGuard:
 
 
 class AIImageForensicsGuard:
-    """Zero-PyTorch ONNX AI-generated image detector (`Tamarillo/ai-image-forensics-guard-*` v3)."""
+    """Zero-PyTorch ONNX AI-generated image detector (`Tamarillo/ai-image-forensics-guard-*` v4)."""
 
     def __init__(
         self,
@@ -243,6 +248,23 @@ class AIImageForensicsGuard:
         from huggingface_hub import hf_hub_download
 
         self.model_id = model_id
+        self.image_mean: tuple[float, float, float] = (0.5, 0.5, 0.5)
+        self.image_std: tuple[float, float, float] = (0.5, 0.5, 0.5)
+        cfg_size: int | None = None
+        try:
+            pp_p = hf_hub_download(model_id, "preprocessor_config.json")
+            pp = json.loads(open(pp_p, encoding="utf-8").read())
+            if isinstance(pp.get("image_mean"), (list, tuple)) and len(pp["image_mean"]) == 3:
+                self.image_mean = tuple(float(v) for v in pp["image_mean"])  # type: ignore[assignment]
+            if isinstance(pp.get("image_std"), (list, tuple)) and len(pp["image_std"]) == 3:
+                self.image_std = tuple(float(v) for v in pp["image_std"])  # type: ignore[assignment]
+            sz = pp.get("size")
+            if isinstance(sz, dict) and sz.get("height"):
+                cfg_size = int(sz["height"])
+            elif isinstance(sz, int) and sz > 0:
+                cfg_size = int(sz)
+        except Exception:
+            pass
         onnx_path = hf_hub_download(model_id, onnx_filename)
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
@@ -251,13 +273,15 @@ class AIImageForensicsGuard:
         self.input_name = inp.name
         if image_size is not None:
             self.image_size = int(image_size)
+        elif cfg_size is not None:
+            self.image_size = cfg_size
         elif isinstance(inp.shape, (list, tuple)) and len(inp.shape) >= 4 and isinstance(inp.shape[2], int) and inp.shape[2] > 0:
             self.image_size = int(inp.shape[2])
         else:
             self.image_size = 224 if "small" in model_id else 384
 
     def detect(self, image: Any, threshold: float = 0.50) -> ForensicsResult:
-        pixel_values = preprocess_image_rgb(image, size=self.image_size)
+        pixel_values = preprocess_image_rgb(image, size=self.image_size, mean=self.image_mean, std=self.image_std)
         logits = self.session.run(None, {self.input_name: pixel_values})[0][0]
         # Tamarillo/ai-image-forensics-guard-* uses id2label={0: "artificial", 1: "human"}
         return decode_binary_forensics(logits, "artificial", "human", 1.0, threshold, pos_idx=0)
