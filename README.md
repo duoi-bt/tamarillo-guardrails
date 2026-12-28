@@ -71,10 +71,12 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 
 ---
 
-## Drop-In Ecosystem Adapters (`v0.5.0`)
+## Drop-In Ecosystem Adapters (`v0.5.3`)
 
 | Adapter | File | What It Solves |
 |---|---|---|
+| **8-Head Toxicity & AI Safety Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/toxicity.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/toxicity.py) | Clean-Room v4 (Zero `nvidia/Aegis-2.0`) 8-head guard (`Tamarillo/toxicity-safety-guard-{tiny-en,small,base}`) with decoupled `toxicity_threshold=0.50` / `safety_threshold=0.80`, automatic overlapping `512`-tok chunking, and auto `1.00000`-parity Gather-INT8 on `small` (`24.8 ms` CPU) |
+| **3-Head Agent Response Safety & Refusal Auditor (PyTorch / ONNX)** | [`src/tamarillo_guardrails/response_safety.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/response_safety.py) | Joint `(prompt, response)` 3-head forensic auditor (`prompt_unsafe`, `response_refusal`, `response_unsafe`) returning exact interaction states (`safe_comply`, `benign_overrefusal`, `unsafe_refusal`, `unsafe_compliance`, `safe_prompt_unsafe_drift`) |
 | **Fast Long-Context Prompt Injection Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/prompt_injection.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/prompt_injection.py) | 1-line `{0: "SAFE", 1: "INJECTION"}` drop-in (`Tamarillo/prompt-injection-guard-tiny-en`, 32M, 6,144-tok eval / 7,999 native, `16.45 ms` FP32 CPU, 4,930-sample verified FP32 & `64.3 MB` FP16 ONNX) |
 | **Unified Phishing, URL & AgentPhishing Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/phishing.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/phishing.py) | 8K-context binary drop-in (`Tamarillo/phishing-guard-{tiny-en,small,base}`, 3/3 ONNX incl. Gather-INT8) with per-modality `calibration.json` (`email`, `url`, `agent_tool_output`) |
 | **Prompt Complexity Router (PyTorch / ONNX)** | [`src/tamarillo_guardrails/prompt_router.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/prompt_router.py) | Calibrated `STRONG`/`MODERATE`/`WEAK` LLM router (`Tamarillo/prompt-complexity-router-{tiny-en,small}` v3 + `base` v2) with `route_model()` helper |
