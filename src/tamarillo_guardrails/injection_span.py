@@ -87,7 +87,7 @@ class InjectionSpanGuard:
         self,
         model_id: str = "Tamarillo/injection-span-guard-small",
         backend: str = "onnx",
-        onnx_filename: str = "onnx/model_quantized.onnx",
+        onnx_filename: str = "onnx/model.onnx",
         max_length: int = 2048,
         threads: int = 4,
     ) -> None:

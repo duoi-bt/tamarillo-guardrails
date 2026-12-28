@@ -45,7 +45,7 @@ from tamarillo_guardrails import GroundednessGuard
 guard = GroundednessGuard(
     model_id="Tamarillo/groundedness-guard-small",
     backend="onnx",
-    onnx_filename="onnx/model_quantized.onnx",  # 256 MB Gather-INT8, 1.0000 parity
+    onnx_filename="onnx/model.onnx",  # 1.00000 200-doc OOD FP32 parity (or onnx/model_fp16.onnx for half size)
 )
 res = guard.verify(
     context="Q3 revenue rose 8% YoY to $4.2 million. Policy excludes flood damage.",
@@ -71,10 +71,12 @@ Upgraded on our `3.4×`-scaled [`Tamarillo/prompt-compression-corpus-2026`](http
 
 ---
 
-## Drop-In Ecosystem Adapters (`v0.5.3`)
+## Drop-In Ecosystem Adapters (`v0.5.4` — 16/16 Model Families Covered!)
 
 | Adapter | File | What It Solves |
 |---|---|---|
+| **PII & Developer Secrets Surgical Redactor (PyTorch / ONNX)** | [`src/tamarillo_guardrails/pii_secrets.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/pii_secrets.py) | 21-entity BIO PII + cloud/API secrets NER & surgical `[REDACTED_<ENTITY>]` redaction (`Tamarillo/pii-secrets-guard-{tiny-en,small,base}`, auto verified ONNX) |
+| **Gibberish, GCG Suffix & Repetition-Loop Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/gibberish.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/gibberish.py) | Clean-Room v4.1 4-class guard (`clean`, `mild gibberish`, `noise`, `word salad`) with `0.0%` Code FPR, `0.0%–0.5%` Multilingual FPR, and `0.990–1.000` GCG AUC |
 | **8-Head Toxicity & AI Safety Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/toxicity.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/toxicity.py) | Clean-Room v4 (Zero `nvidia/Aegis-2.0`) 8-head guard (`Tamarillo/toxicity-safety-guard-{tiny-en,small,base}`) with decoupled `toxicity_threshold=0.50` / `safety_threshold=0.80`, automatic overlapping `512`-tok chunking, and auto `1.00000`-parity Gather-INT8 on `small` (`24.8 ms` CPU) |
 | **3-Head Agent Response Safety & Refusal Auditor (PyTorch / ONNX)** | [`src/tamarillo_guardrails/response_safety.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/response_safety.py) | Joint `(prompt, response)` 3-head forensic auditor (`prompt_unsafe`, `response_refusal`, `response_unsafe`) returning exact interaction states (`safe_comply`, `benign_overrefusal`, `unsafe_refusal`, `unsafe_compliance`, `safe_prompt_unsafe_drift`) |
 | **Fast Long-Context Prompt Injection Guard (PyTorch / ONNX)** | [`src/tamarillo_guardrails/prompt_injection.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/prompt_injection.py) | 1-line `{0: "SAFE", 1: "INJECTION"}` drop-in (`Tamarillo/prompt-injection-guard-tiny-en`, 32M, 6,144-tok eval / 7,999 native, `16.45 ms` FP32 CPU, 4,930-sample verified FP32 & `64.3 MB` FP16 ONNX) |
