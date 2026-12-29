@@ -1,6 +1,6 @@
 """Tamarillo Guardrails — Apache-2.0 local AI agent security, forensics, RAG groundedness, and observability adapters."""
 
-__version__ = "0.5.8"
+__version__ = "0.5.9"
 
 from .factcheck_gate import FactCheckGate, FactCheckGateResult, decode_factcheck_logits
 from .forensics import (
