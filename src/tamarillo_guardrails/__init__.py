@@ -1,6 +1,6 @@
 """Tamarillo Guardrails — Apache-2.0 local AI agent security, forensics, RAG groundedness, and observability adapters."""
 
-__version__ = "0.5.9"
+__version__ = "0.6.0"
 
 from .factcheck_gate import FactCheckGate, FactCheckGateResult, decode_factcheck_logits
 from .forensics import (
@@ -37,9 +37,11 @@ from .response_safety import (
     decode_response_safety_logits,
 )
 from .toxicity import (
+    RECOMMENDED_SAFETY_THRESHOLDS,
     TOXICITY_LABELS,
     ToxicityGuard,
     ToxicityResult,
+    cost_weighted_threshold,
     decode_toxicity_logits,
     default_toxicity_onnx_filename,
 )
@@ -71,6 +73,7 @@ __all__ = [
     "PromptComplexityRouter",
     "PromptInjectionGuard",
     "PromptInjectionResult",
+    "RECOMMENDED_SAFETY_THRESHOLDS",
     "RESPONSE_SAFETY_LABELS",
     "RefusalGuard",
     "RefusalResult",
@@ -85,6 +88,7 @@ __all__ = [
     "ZeroShotPolicyGuard",
     "ZeroShotPolicyResult",
     "check_speech_activity_16k",
+    "cost_weighted_threshold",
     "decode_binary_forensics",
     "decode_complexity_logits",
     "decode_factcheck_logits",

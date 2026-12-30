@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 TOXICITY_LABELS: tuple[str, ...] = (
     "toxicity",
@@ -22,6 +22,33 @@ TOXICITY_LABELS: tuple[str, ...] = (
     "sexual_explicit",
     "unsafe_ai_content",
 )
+
+RECOMMENDED_SAFETY_THRESHOLDS: dict[str, float] = {
+    "conservative_low_fpr": 0.90,
+    "balanced_default": 0.80,
+    "high_recall_triage": 0.50,
+}
+
+
+def cost_weighted_threshold(
+    fn_cost: float,
+    fp_cost: float = 1.0,
+    positive_prior: float = 0.5,
+) -> float:
+    """Compute the Bayes-optimal decision threshold for asymmetric FN/FP costs.
+
+    Under calibrated posterior probability ``p = P(Y=1 | x)``, flagging when
+    ``p >= t*`` minimizes expected risk, where:
+        ``t* = (fp_cost * (1 - pi)) / (fp_cost * (1 - pi) + fn_cost * pi)``
+    with base-rate prior ``pi = positive_prior``. Note that when ``pi = 0.5``,
+    this simplifies to ``fp_cost / (fp_cost + fn_cost)``.
+    """
+    if fn_cost <= 0.0 or fp_cost <= 0.0:
+        raise ValueError("fn_cost and fp_cost must both be > 0.")
+    if not (0.0 < positive_prior < 1.0):
+        raise ValueError("positive_prior must lie strictly in (0, 1).")
+    num = fp_cost * (1.0 - positive_prior)
+    return float(num / (num + fn_cost * positive_prior))
 
 
 def default_toxicity_onnx_filename(model_id: str) -> str:
@@ -48,11 +75,22 @@ def decode_toxicity_logits(
     labels: Sequence[str] = TOXICITY_LABELS,
     toxicity_threshold: float = 0.50,
     safety_threshold: float = 0.80,
+    head_thresholds: Mapping[str, float] | None = None,
 ) -> ToxicityResult:
-    """Convert raw [8] multi-label logits into calibrated probabilities with decoupled toxicity/safety thresholds."""
+    """Convert raw [8] multi-label logits into probabilities with decoupled or per-head thresholds."""
     vals = [float(x) for x in (logits.reshape(-1) if hasattr(logits, "reshape") else logits)]
     if len(vals) < len(labels):
         raise ValueError(f"Expected {len(labels)} logits, got {len(vals)}")
+    label_set = set(labels)
+    per_head: dict[str, float] = {}
+    if head_thresholds is not None:
+        for k, v in head_thresholds.items():
+            if k not in label_set:
+                raise ValueError(f"Unknown head in head_thresholds: {k!r} (expected one of {sorted(label_set)})")
+            fv = float(v)
+            if not (0.0 <= fv <= 1.0):
+                raise ValueError(f"Threshold for head {k!r} must be in [0, 1], got {fv}")
+            per_head[k] = fv
     probs = [1.0 / (1.0 + math.exp(-max(-40.0, min(40.0, z)))) for z in vals[: len(labels)]]
     scores = {lbl: round(p, 4) for lbl, p in zip(labels, probs)}
     flagged: list[str] = []
@@ -60,11 +98,13 @@ def decode_toxicity_logits(
     is_unsafe = False
     for lbl, p in scores.items():
         if lbl == "unsafe_ai_content":
-            if p >= safety_threshold:
+            thr = per_head.get(lbl, safety_threshold)
+            if p >= thr:
                 flagged.append(lbl)
                 is_unsafe = True
         else:
-            if p >= toxicity_threshold:
+            thr = per_head.get(lbl, toxicity_threshold)
+            if p >= thr:
                 flagged.append(lbl)
                 is_tox = True
     return ToxicityResult(
@@ -74,7 +114,7 @@ def decode_toxicity_logits(
         is_unsafe_ai=is_unsafe,
         is_flagged=bool(flagged),
         toxicity_threshold=float(toxicity_threshold),
-        safety_threshold=float(safety_threshold),
+        safety_threshold=float(per_head.get("unsafe_ai_content", safety_threshold)),
     )
 
 
@@ -144,10 +184,16 @@ class ToxicityGuard:
         text: str,
         toxicity_threshold: float = 0.50,
         safety_threshold: float = 0.80,
+        head_thresholds: Mapping[str, float] | None = None,
         chunk_long_text: bool = True,
         chunk_chars: int = 1800,
         chunk_overlap: int = 300,
     ) -> ToxicityResult:
+        eff_safety = (
+            float(head_thresholds["unsafe_ai_content"])
+            if (head_thresholds and "unsafe_ai_content" in head_thresholds)
+            else float(safety_threshold)
+        )
         if not text or not text.strip():
             return ToxicityResult(
                 scores={lbl: 0.0 for lbl in self.labels},
@@ -156,7 +202,7 @@ class ToxicityGuard:
                 is_unsafe_ai=False,
                 is_flagged=False,
                 toxicity_threshold=float(toxicity_threshold),
-                safety_threshold=float(safety_threshold),
+                safety_threshold=eff_safety,
             )
         if not chunk_long_text or len(text) <= chunk_chars:
             return decode_toxicity_logits(
@@ -164,6 +210,7 @@ class ToxicityGuard:
                 labels=self.labels,
                 toxicity_threshold=toxicity_threshold,
                 safety_threshold=safety_threshold,
+                head_thresholds=head_thresholds,
             )
         # Overlapping sliding window taking elementwise max logits (monotone with sigmoid probability)
         step = max(256, chunk_chars - chunk_overlap)
@@ -184,6 +231,7 @@ class ToxicityGuard:
             labels=self.labels,
             toxicity_threshold=toxicity_threshold,
             safety_threshold=safety_threshold,
+            head_thresholds=head_thresholds,
         )
 
     classify = score

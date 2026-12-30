@@ -57,7 +57,7 @@ print(ver.consistent_score, [(s.text, s.max_prob) for s in ver.hallucinated_span
 
 ---
 
-## Drop-In Ecosystem Adapters (`v0.5.8` — All 16/16 Model Families Covered)
+## Drop-In Ecosystem Adapters (`v0.6.0` — All 16/16 Model Families Covered)
 
 | Adapter | File | What It Solves |
 |---|---|---|
@@ -65,7 +65,7 @@ print(ver.consistent_score, [(s.text, s.max_prob) for s in ver.hallucinated_span
 | **Multimodal AI Forensics (Text / Image / Voice)** | [`src/tamarillo_guardrails/forensics.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/forensics.py) | Zero-PyTorch ONNX `AITextForensicsGuard` (`tiny-en` v4, `small-en` v3 `2.9%` ESL FPR, `small` v2.1 10-lang), `AIImageForensicsGuard` (auto `preprocessor_config.json` loading, v4 Clean-Room), and `VoiceDeepfakeGuard` (v4 + built-in `check_speech_activity_16k()` VAD gate) |
 | **Fast Long-Context Prompt Injection Guard** | [`src/tamarillo_guardrails/prompt_injection.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/prompt_injection.py) | 1-line `{0: "SAFE", 1: "INJECTION"}` drop-in (`Tamarillo/prompt-injection-guard-{tiny-en,base-en,base}`) |
 | **Surgical Injection Span Guard (v4 Clean-Room)** | [`src/tamarillo_guardrails/injection_span.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/injection_span.py) | Top-4 LME + contiguous BIO span sanitizer (`Tamarillo/injection-span-guard-{tiny-en,small,base}` v4) |
-| **8-Head Toxicity & AI Safety Guard (v4 Clean-Room)** | [`src/tamarillo_guardrails/toxicity.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/toxicity.py) | Zero-Aegis v4 8-head guard (`Tamarillo/toxicity-safety-guard-{tiny-en,small,base}`) with decoupled toxicity/safety thresholds & overlapping 512-tok chunking |
+| **8-Head Toxicity & AI Safety Guard (v4 Clean-Room)** | [`src/tamarillo_guardrails/toxicity.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/toxicity.py) | Zero-Aegis v4 8-head guard (`Tamarillo/toxicity-safety-guard-{tiny-en,small,base}`) with decoupled toxicity/safety & per-head `head_thresholds`, `cost_weighted_threshold()`, and overlapping 512-tok chunking |
 | **3-Head Agent Response Safety & Refusal Auditor (v4)** | [`src/tamarillo_guardrails/response_safety.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/response_safety.py) | Joint `(prompt, response)` 3-head forensic auditor (`prompt_unsafe`, `response_refusal`, `response_unsafe`) |
 | **RAG Groundedness Guard (v4 Clean-Room)** | [`src/tamarillo_guardrails/groundedness.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/groundedness.py) | Zero-`trust_remote_code` token-span verifier replacing `vectara/hhem` with ONNX CPU & browser WASM support |
 | **Zero-Shot Policy NLI Guard (v4 Clean-Room)** | [`src/tamarillo_guardrails/zeroshot_policy.py`](https://github.com/duoi-bt/tamarillo-guardrails/blob/main/src/tamarillo_guardrails/zeroshot_policy.py) | 1-line drop-in multi-policy NLI classifier (`Tamarillo/zeroshot-policy-guard-{tiny-en,small,base}` v4) |
